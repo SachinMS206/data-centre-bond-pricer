@@ -21,6 +21,15 @@ Three numbers explain 76% of the differences between 17 of these bonds on 21 Dec
 
 Pricing each bond from the other 16 misses by 3.2 points on average. Guessing the average spread misses by 5.5.
 
+## The desk view
+
+- **Where the losses came from.** Fifteen bonds lost $2.2bn between 31 August and 21 December. About $1.5bn was the price of delay, $0.5bn tenants' credit and $0.4bn rates and time. The base premium gave back $0.4bn, and $0.2bn is unexplained.
+- **Who owns them.** 585 US funds report $9.7bn. 327 of them own five or more of these bonds, and 90% of the Nvidia bonds they hold sit with funds that also own CoreWeave landlords. Trouble at CoreWeave can reach Nvidia's bonds through selling alone. Filings cover about a quarter of the bonds.
+- **What you would get back.** Peru Ridge owes $23.0m for each megawatt and South Valley $19.0m, against $5.6m to $13.5m elsewhere. At a sale value of $10m a megawatt, Peru Ridge returns 43 and Galaxy 74.
+- **What to watch.** `data/calendar.json` lists the dates that could move each bond.
+
+None of this is fitted, so none of it adds to the risk of finding patterns by luck.
+
 ## What finish date is the market expecting?
 
 Turned around, a bond's price implies when its site will open. `study/implied_dates.py` does this for every bond, using only the others.
@@ -73,7 +82,7 @@ Not better than a guess, so far. For four bonds priced between July and December
 
 ## The trade
 
-**Buy Nvidia-leased Peru Ridge, sell CoreWeave-leased Galaxy.** Both finish in 2028, but the market pays only 109bp for the difference in tenant. It is a fairly priced bet on CoreWeave trouble, not free money. [TRADES.md](TRADES.md) has the numbers, and the earlier trade this model proved wrong.
+**Buy Nvidia-leased Peru Ridge, sell CoreWeave-leased Galaxy.** Both finish in 2028, but the market pays only 109bp for the difference in tenant. It is a view on what Galaxy's half-built site is worth: in a CoreWeave default it pays only if that is below about $10.5m a megawatt. [TRADES.md](TRADES.md) has the numbers, and the earlier trade this model proved wrong.
 
 ## What it leaves out
 
@@ -92,7 +101,7 @@ Not better than a guess, so far. For four bonds priced between July and December
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades page_data; do python study/$f.py; done
+for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk holders page_data; do python study/$f.py; done
 python -m pytest
 ```
 

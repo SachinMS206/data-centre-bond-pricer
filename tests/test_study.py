@@ -75,3 +75,18 @@ def test_every_priced_bond_has_a_power_entry_with_a_source():
     for b in pd.read_csv(ROOT / "study/today.csv").bond:
         assert p[b][0] == "live" or len(p[b][0]) == 10
         assert p[b][2].startswith("https://"), b
+
+
+def test_desk_numbers_quoted():
+    d, h = (json.loads((ROOT / f"study/{n}.json").read_text()) for n in ("desk", "holders"))
+    text = (ROOT / "README.md").read_text()
+    assert f"lost ${-d['loss_bn']:.1f}bn" in text and f"${-d['loss_by_cause_bn']['delay']:.1f}bn was the price of delay" in text
+    assert sum(d["loss_by_cause_bn"].values()) == pytest.approx(d["loss_bn"], abs=0.002)
+    assert f"{h['funds']} US funds report ${h['value_bn']:.1f}bn" in text
+    assert f"{h['nevada_owned_by_coreweave_holders_pct']:.0f}% of the Nvidia bonds" in text
+
+
+def test_recovery_is_value_over_debt():
+    r = pd.read_csv(ROOT / "study/recovery.csv").set_index("bond")
+    assert r.at_10["GALAXY"] == pytest.approx(100 * 10 / (3500 / 260), abs=0.02)
+    assert (r.filter(like="at_").max() <= 100).all()

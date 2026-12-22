@@ -23,6 +23,26 @@ Exit rights point the same way. Nvidia cannot leave for lateness before April 20
 
 **What it really is:** a bet on CoreWeave trouble that costs about 2.6 points to hold for six months. It breaks even if the chance of a CoreWeave default in that time is about 8%, with the first default outcome above. CoreWeave's own bonds imply about 8%. So it is fairly priced on default alone. The edge has to come from the gap widening too.
 
+## What it really rests on
+
+If CoreWeave defaults, what matters is what Galaxy's site would sell for. With Peru Ridge at 75:
+
+| Galaxy sells for, per MW | Galaxy bond worth | The pair makes |
+|---|---|---|
+| $6m | 45 | +30.9 |
+| $8m | 59 | +17.0 |
+| $10m | 74 | +3.2 |
+| $12m | 89 | -10.6 |
+
+It stops paying above about $10.5m a megawatt. TeraWulf guides to $8m to $10m a megawatt to build its own site, and AI sites can cost much more. **If you think a half-built Galaxy is worth $12m a megawatt, do not do this trade.**
+
+Peru Ridge carries $23.0m of debt per megawatt against Galaxy's $13.5m, so if the Nevada project itself failed, a sale at $10m a megawatt would return only 43. The Nvidia lease protects the bond. The site does not.
+
+And 90% of the Nvidia bonds held by the US funds in `study/holders.csv` sit with funds that also own CoreWeave landlords, so both sides could fall together in a sell-off.
+
+## Risk and exits
+
+- **Size and risk:** $10m of Peru Ridge against $9.3m of Galaxy. Each 1bp change in the gap is worth about $3,000.
 - **Get out:** gap below 50bp, or Nevada's temporary power plan is dropped.
 - **Take profit:** gap above 250bp.
 - **First date to watch:** Nevada's regulator must rule on NV Energy's supply plan by 31 December 2026.

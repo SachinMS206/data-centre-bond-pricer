@@ -1,0 +1,16 @@
+bond,name,total,rates_and_time,base,tenant,delay,other,dollars_bn
+PERURIDGE,Fleet Peru Ridge,-10.964,-0.835,1.043,-0.044,-7.384,-3.744,-0.504
+SOUTHVALLEY,Fleet South Valley,-10.503,-0.756,1.02,-0.043,-8.211,-2.514,-0.399
+GALAXY,Galaxy Helios II,-10.409,-1.25,1.11,-3.171,-6.79,-0.308,-0.364
+EDGED,Edged Compute (Chicago and Atlanta),-10.037,-1.019,1.029,-2.938,-9.545,2.436,-0.13
+ELKGROVE,Prime Elk Grove Village,-5.797,-1.097,1.162,-3.319,-0.0,-2.542,-0.052
+APLD3,APLD ComputeCo 3,-4.847,-1.06,1.132,-3.234,-2.559,0.875,-0.077
+APLD2,APLD ComputeCo 2,-4.498,-1.001,1.048,-1.801,-0.861,-1.882,-0.097
+MERIDIAN,Meridian Arc (Indiana),-3.975,-0.964,1.105,-0.404,-5.71,1.999,-0.227
+CORZ,Core Scientific Finance I,-3.567,-0.879,0.901,-2.572,-0.74,-0.276,-0.118
+APLD1,APLD ComputeCo,-3.203,-1.613,1.04,-2.971,0.218,0.123,-0.075
+WULF,WULF Compute (Lake Mariner),-2.423,-1.478,0.939,-0.343,-0.772,-0.769,-0.078
+FLASH,Flash Compute (Abernathy),-2.365,-1.227,1.013,-0.37,-0.832,-0.948,-0.031
+STINGRAY,Stingray Compute,-1.053,-1.099,1.146,-0.405,-1.504,0.809,-0.009
+BLACKPEARL,Black Pearl Compute,-0.938,-1.228,1.062,-0.375,-0.873,0.476,-0.019
+CIPHER,Cipher Compute (Barber Lake),-0.569,-1.28,0.96,-0.351,-0.789,0.891,-0.01

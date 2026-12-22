@@ -1,0 +1,29 @@
+{
+ "funds": 585,
+ "value_bn": 9.727257309349998,
+ "face_found_pct": 24.916780225658496,
+ "index_share_pct": 16.324364464931673,
+ "top_houses_m": {
+  "BlackRock": 1356.0,
+  "PGIM": 944.0,
+  "State Street": 780.0,
+  "Lord Abbett": 663.0,
+  "T. Rowe Price": 532.0,
+  "Fidelity": 493.0,
+  "PIMCO": 387.0,
+  "Capital Group": 331.0
+ },
+ "funds_with_five_or_more": 327,
+ "their_share_pct": 89.56217809244069,
+ "nevada_owned_by_coreweave_holders_pct": 90.35910613514304,
+ "largest_weights_pct": {
+  "Invesco BulletShares 2031 High Yield Corporate Bond ETF": 11.8,
+  "State Street(R) My2031 High Yield Corporate Bond ETF": 10.0,
+  "ProShares High Yield-Interest Rate Hedged": 8.0,
+  "BNY Mellon High Yield Strategies Fund": 6.9,
+  "Columbia Short Duration High Yield ETF": 6.8,
+  "High Yield Bond Portfolio": 6.6,
+  "BrandywineGLOBAL-Global Income Opportunities Fund Inc": 5.7,
+  "Corgi 0-5 Year High Yield Corporate Bond ETF": 5.3
+ }
+}
