@@ -1,0 +1,11 @@
+{
+ "about": "When each tenant may leave because the building is late, from public sources read on 22 December 2026. Most other leases are unfiled or have this date blacked out, so they are left out.",
+ "leave": {
+  "PERURIDGE": {"date": "2032-04-26", "basis": "stated", "contract_finish": "2030-05-31", "rule": "First 100 MW not delivered by 26 April 2032. Up to a year more for events outside the builder's control.", "sources": ["https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101682387", "https://measuredai.substack.com/p/nvidia-nevada-data-centers"], "note": "S&P puts the first 100 MW due on 26 April 2029. Measured AI says the full deadline is more than two years after the April 2028 target, without giving a date, so 31 May 2030 is the earliest it could be."},
+  "SOUTHVALLEY": {"date": "2031-03-31", "basis": "stated", "contract_finish": "2029-08-31", "rule": "First 100 MW not delivered by 31 March 2031. Up to a year more for events outside the builder's control.", "sources": ["https://measuredai.substack.com/p/nvidia-nevada-data-centers"], "note": "The June 2028 target is said to be about 14 months ahead of the contract."},
+  "GALAXY": {"days_after_target": 180, "basis": "estimated from the guided finish", "rule": "More than 180 days late, not counting events outside the builder's control.", "sources": ["https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3599839"]},
+  "WULF": {"days_after_target": 180, "basis": "estimated from the guided finish", "rule": "More than 180 days late.", "sources": ["https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101650969"]},
+  "EDGED": {"date": "2028-12-31", "basis": "estimated from press reports", "rule": "First hall about eight months after the new April 2028 date. The lease allowed 270 days when the bond was sold.", "sources": ["https://ca.marketscreener.com/news/fitch-expects-to-rate-edged-compute-llc-and-its-senior-secured-notes-bb-exp-outlook-stable-ce7f59dbd988f126", "https://dailyaibrief.com/news/edged-credit-rating-downgrade-chicago-data-center-delay-ZuYfRevF"]}
+ },
+ "trading": {"volume_bn": 92, "outstanding_bn": 46, "period": "January to September 2026", "days": 188, "source": "CREFC Data Center Primer, second edition, November 2026, citing Barclays and TRACE"}
+}

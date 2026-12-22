@@ -133,6 +133,21 @@ def main():
     a.set_xlim(-36, 28)
     save(f, a, "07_trade", h, left=.46, bottom=.25)
 
+    h = 4.3
+    f, a = start("Three tenants can leave after about six months. Nvidia must wait past maturity.", "Builder's target finish, the date the price implies, and when the tenant may leave. Some exits are estimates.", h)
+    year = lambda s: (lambda q: q.year + (q.timetuple().tm_yday - 1) / 365.25)(dt.date.fromisoformat(s))  # noqa: E731
+    r = load("exits")["rows"][::-1]
+    for i, x in enumerate(r):
+        a.plot([year(x["target"]), max(year(x["leaves"]), year(x["matures"]))], [i, i], color=LINE, linewidth=5, solid_capstyle="round", zorder=1)
+    for key, c, mark, n in (("target", GREY, "o", "Builder's target"), ("priced", BLUE, "o", "Date the price implies"), ("leaves", ORANGE, "D", "Tenant may leave"), ("matures", INK, "|", "Bond matures")):
+        a.scatter([year(x[key]) for x in r], range(len(r)), s=230 if mark == "|" else 85, marker=mark, color=c, label=n, zorder=3, linewidth=2.6 if mark == "|" else 0)
+    a.set_yticks(range(len(r)), [names[x["bond"]] for x in r])
+    a.set_xticks(range(2027, 2033))
+    a.set_ylim(-.6, len(r) - .4)
+    a.grid(True, axis="x")
+    a.legend(loc="upper center", bbox_to_anchor=(.42, -.12), ncol=4, frameon=False, handletextpad=.3, columnspacing=1.5)
+    save(f, a, "08_when_tenants_can_leave", h, bottom=.95)
+
 
 if __name__ == "__main__":
     main()

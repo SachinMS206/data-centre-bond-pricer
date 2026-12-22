@@ -26,6 +26,14 @@ The price of delay has more than tripled since August. It now fits about one sit
 
 ![Price of delay](charts/02_price_of_delay.png)
 
+**The exact number depends on which dates you trust.** I use builders' own targets. Using contract deadlines for the two Nvidia sites, the only ones I could find, cuts the cost of delay to about 161bp a year and improves the fit to 84%. It has still tripled since August, from 51bp. Lateness still matters most, but investors seem to read the contract, not the target.
+
+## What makes lateness dangerous
+
+If a site is late enough, the tenant can walk away. For three of the five bonds with public terms, that takes about six to eight months. Nvidia's exits come only after the bonds are due, so the danger there is refinancing, not losing the tenant early.
+
+![When tenants can leave](charts/08_when_tenants_can_leave.png)
+
 ## The warning
 
 Bonds the model called cheap did worse than the ones it called dear in three of four periods. When a bond pays more than the model says, the market has usually known something. I use the gap to decide what to investigate, not what to buy.
@@ -41,6 +49,8 @@ Bonds the model called cheap did worse than the ones it called dear in three of 
 **Didn't the high income protect holders?** No. Spreads on four bonds rose further in seven weeks than six months of income could cover.
 
 ![Cushion](charts/05_cushion.png)
+
+**How fast could you sell?** Data-centre high-yield bonds traded about $92bn in the first nine months of 2026, twice the amount outstanding. At a tenth of average daily volume, $10m of the bonds in my closest trade would take four to six days.
 
 **Why does an Nvidia-backed bond trade near 82?** Its sites open last and owe about twice as much per megawatt as most others. At today's yields, the rent would not cover a new loan.
 

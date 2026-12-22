@@ -56,3 +56,5 @@ Written after the clean test above and before these prices were pulled. Same fro
 **Audit, 22 December, before any later price was collected:** two finish dates now use the end of the company's stated window (Core Scientific to June 2027, Flash to December 2026), and two repayment rates use the ones the contracts imply. The delay number moved from 267bp to 257bp. The five cheap and five dear bonds in prediction 1 stay exactly as first written, even though the corrected ranking would swap Flash for ComputeCo 2 and Cipher for ComputeCo. Earlier test scores are unchanged.
 
 **A warning against my own prediction 1:** on past dates, ranked with same-day prices only, the cheap third did worse than the dear third in three of four periods, by 4.3 points in total. I am leaving the prediction in place, but I now expect it could fail.
+
+**Contract dates, 22 December, found after the results:** the builder's targets for the two Nvidia sites are earlier than their contract deadlines. With contract deadlines the delay number is 161bp, not 257bp, and the fit is 84%, not 74%. The live predictions keep the original dates.

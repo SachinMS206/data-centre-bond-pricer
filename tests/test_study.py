@@ -160,7 +160,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 7 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 8 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -168,3 +168,14 @@ def test_price_quality_quoted():
     lo, hi = x["noise"]["1.0"]
     assert f"{lo:.0f} to {hi:.0f}bp" in text and f"marked {x['error_that_halves_delay']:.1f} points too low" in text
     assert x["levels_median"] == 3 and f"{x['source_gap_abs']:.2f} points from the typical fund" in text
+
+
+def test_exit_dates_and_contract_result_quoted():
+    x, text = json.loads((ROOT / "study/exits.json").read_text()), quoted()
+    assert f"about {x['contract_dates'][2]:.0f}bp a year" in text and f"fit to {100 * x['contract_dates'][3]:.0f}%" in text
+    r = {i["bond"]: i for i in x["rows"]}
+    assert r["SOUTHVALLEY"]["after_maturity_days"] == 30 and 330 < r["PERURIDGE"]["after_maturity_days"] < 366
+    assert all(r[b]["after_maturity_days"] < 0 and 5 < r[b]["room_months"] < 8 for b in ("GALAXY", "WULF", "EDGED"))
+    assert {b: round(v) for b, v in x["days_to_sell_10m"].items()} == {"APLD2": 4, "APLD3": 6, "PERURIDGE": 2}
+    o = {i["date"]: i["contract"] for i in x["over_time"]}
+    assert "tripled since August, from 51bp" in text and round(o["2026-08-31"]) == 51 and o["2026-12-21"] / o["2026-08-31"] > 3

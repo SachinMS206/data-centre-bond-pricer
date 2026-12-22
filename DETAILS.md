@@ -35,6 +35,25 @@ Pricing each bond from the other 16 misses by 3.5 points on average. Guessing th
 
 Cheap lost in three of four periods. When a bond pays more than the model says, the market has usually known something. So I use the gap as a question to investigate, not a signal to buy. That is a large part of why there is no trade below.
 
+## When can the tenant walk away?
+
+Most leases let the tenant leave if the building is late enough. Usually the date is blacked out or the lease is not filed. These are the five I could find.
+
+| Bond | Tenant | Builder's target | Date the price implies | Tenant may leave | Bond matures |
+|---|---|---|---|---|---|
+| Peru Ridge | Nvidia | Apr 2028 | May 2029 | 26 Apr 2032 | May 2031 |
+| South Valley | Nvidia | Jun 2028 | Jan 2029 | 31 Mar 2031 | Mar 2031 |
+| Galaxy | CoreWeave | Feb 2028 | Sep 2028 | about Aug 2028 | Aug 2031 |
+| Edged | CoreWeave | Jun 2028 | Jan 2028 | about Dec 2028 | Apr 2031 |
+| WULF | Fluidstack, backed by Google | Mar 2027 | Feb 2027 | about Sep 2027 | Oct 2030 |
+
+- **Two different risks share one price.** At Galaxy, six months of delay could cost the tenant itself. Nvidia's exits fall 30 days and almost a year after its bonds mature, so whoever refinances them takes on that risk.
+- **Galaxy is priced close to its exit date.** The gap is one month, and the reading is off by about six months on average, so I would not lean on it.
+- **Builders' targets run ahead of the contracts.** S&P gives 26 April 2029 for Peru Ridge's first 100 MW, close to the May 2029 its price implies. Using contract deadlines for full delivery at both Nvidia sites, a year of delay costs 161bp instead of 257bp, and the fit improves from 74% to 84%. The rise survives: 51bp on 31 August, 87bp on 31 October, 161bp on 21 December. At 161bp, the historical comparison is about one site in 18 failing each year, not one in 12.
+- **I have not switched the headline.** I found contract dates for only two of the 17 bonds, after seeing the results, and Peru Ridge's full deadline is the earliest it could be.
+
+`data/exits.json` has each source and marks every estimate. The S&P page would only load as a search extract, so check it before quoting it.
+
 ## What finish date is the market expecting?
 
 Turned around, a bond's price implies when its site will open. On 21 December the market priced Peru Ridge about 12 months behind its April 2028 guidance, and South Valley and Galaxy about 7.
@@ -75,6 +94,10 @@ The 17 bonds have a face value of $42bn. If the three numbers are right:
 
 If delay went back to its August price, they would gain $2.0bn.
 
+## How fast could you sell?
+
+Data-centre high-yield bonds traded about $92bn from January to September 2026, against $46bn outstanding (Barclays and TRACE figures in the CREFC Data Center Primer, November 2026). That is about 1.1% of the bonds a day. At a tenth of average volume, $10m would take 4 days in ComputeCo 2, 6 in ComputeCo 3 and 2 in Peru Ridge. This is an average across the market in a busy year, not a count for each bond, and volume can vanish under stress.
+
 ## The trade: none yet
 
 I tested six ideas, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It can probably be done: funds had lent out 34% of their ComputeCo 3 in August, so the bond can be borrowed. At half my assumed trading costs, the average result runs from +0.3 to -1.1 points, depending on what the site would sell for. That is still not a trade. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
@@ -83,7 +106,8 @@ I tested six ideas, and none makes money on average after trading costs. The clo
 
 | Check | Cost of a year's delay |
 |---|---|
-| As reported | 257bp |
+| As reported, using builders' target dates | 257bp |
+| Contract deadlines for the two Nvidia sites | 161bp |
 | Only bonds with confirmed dates (10) | 320bp |
 | Dates wrong by about three months at random | 189 to 276bp |
 | Leaving out any one bond | 225 to 286bp |
@@ -141,7 +165,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

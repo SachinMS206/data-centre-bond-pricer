@@ -1,0 +1,134 @@
+{
+ "rows": [
+  {
+   "bond": "PERURIDGE",
+   "name": "Fleet Peru Ridge",
+   "tenant": "NVIDIA",
+   "target": "2028-04-30",
+   "priced": "2029-05-01",
+   "leaves": "2032-04-26",
+   "matures": "2031-05-01",
+   "basis": "stated",
+   "room_months": 47.92763157894737,
+   "priced_late_months": 12.024000000000001,
+   "after_maturity_days": 361
+  },
+  {
+   "bond": "SOUTHVALLEY",
+   "name": "Fleet South Valley",
+   "tenant": "NVIDIA",
+   "target": "2028-06-30",
+   "priced": "2029-01-26",
+   "leaves": "2031-03-31",
+   "matures": "2031-03-01",
+   "basis": "stated",
+   "room_months": 33.026315789473685,
+   "priced_late_months": 6.888,
+   "after_maturity_days": 30
+  },
+  {
+   "bond": "GALAXY",
+   "name": "Galaxy Helios II",
+   "tenant": "COREWEAVE",
+   "target": "2028-02-29",
+   "priced": "2028-09-28",
+   "leaves": "2028-08-27",
+   "matures": "2031-08-01",
+   "basis": "estimated from the guided finish",
+   "room_months": 5.921052631578948,
+   "priced_late_months": 6.9719999999999995,
+   "after_maturity_days": -1069
+  },
+  {
+   "bond": "WULF",
+   "name": "WULF Compute (Lake Mariner)",
+   "tenant": "ALPHABET",
+   "target": "2027-03-31",
+   "priced": "2027-02-25",
+   "leaves": "2027-09-27",
+   "matures": "2030-10-15",
+   "basis": "estimated from the guided finish",
+   "room_months": 5.921052631578948,
+   "priced_late_months": -1.104,
+   "after_maturity_days": -1114
+  },
+  {
+   "bond": "EDGED",
+   "name": "Edged Compute (Chicago and Atlanta)",
+   "tenant": "COREWEAVE",
+   "target": "2028-06-30",
+   "priced": "2028-01-17",
+   "leaves": "2028-12-31",
+   "matures": "2031-04-30",
+   "basis": "estimated from press reports",
+   "room_months": 6.052631578947369,
+   "priced_late_months": -5.412,
+   "after_maturity_days": -850
+  }
+ ],
+ "headline": [
+  175.50209434225968,
+  0.25623976062276455,
+  256.8863660296449,
+  0.7350059637779697
+ ],
+ "contract_dates": [
+  183.76906775517847,
+  0.3108534589198032,
+  161.20211868637952,
+  0.8394434386928171
+ ],
+ "over_time": [
+  {
+   "date": "2026-07-31",
+   "builder": 94.43136681439846,
+   "contract": 44.75875211993549,
+   "builder_fit": 0.772368246263821,
+   "contract_fit": 0.7012344225969281
+  },
+  {
+   "date": "2026-08-31",
+   "builder": 77.86569010629955,
+   "contract": 50.90698506474449,
+   "builder_fit": 0.7268988458475594,
+   "contract_fit": 0.7686406581973795
+  },
+  {
+   "date": "2026-09-30",
+   "builder": 95.5113442548237,
+   "contract": 61.49216480200189,
+   "builder_fit": 0.7327773085824745,
+   "contract_fit": 0.7624911495419952
+  },
+  {
+   "date": "2026-10-31",
+   "builder": 140.01372015693138,
+   "contract": 86.50072415319248,
+   "builder_fit": 0.746790121649379,
+   "contract_fit": 0.7628283500910072
+  },
+  {
+   "date": "2026-12-21",
+   "builder": 256.8863660296449,
+   "contract": 161.20211868637952,
+   "builder_fit": 0.7350059637779697,
+   "contract_fit": 0.8394434386928171
+  }
+ ],
+ "daily_turnover_pct": 1.0638297872340425,
+ "size_bn": {
+  "APLD2": 2.15,
+  "APLD3": 1.59,
+  "PERURIDGE": 4.6000000000000005
+ },
+ "average_day_m": {
+  "APLD2": 22.872340425531913,
+  "APLD3": 16.914893617021278,
+  "PERURIDGE": 48.936170212765965
+ },
+ "days_to_sell_10m": {
+  "APLD2": 4.372093023255814,
+  "APLD3": 5.911949685534591,
+  "PERURIDGE": 2.0434782608695645
+ }
+}
