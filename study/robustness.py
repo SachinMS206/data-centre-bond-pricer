@@ -32,7 +32,6 @@ def main():
     row = lambda n, x, e: dict(case=n, keep=x[0], market=x[1], build=x[2], model=e.model_miss.mean(), rule=e.rule_miss.mean())  # noqa: E731
     out = [row("base", x, e)]
     for b in e.bond:
-        k = e.bond != b
         x2, e2 = score(bonds, dfs, a[a.bond != b])
         out.append(row(f"without {b}", x2, e2))
     for m in (-6, -3, 3, 6):
