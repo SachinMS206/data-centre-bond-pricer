@@ -7,8 +7,8 @@ from run import CUT, ROOT, TEST, load
 from select_model import Panel
 
 
-def score(p, form, x, dates):
-    a, rows = p.a, []
+def score(p, form, x, dates, only=None):
+    a, rows = p.a if only is None else p.a[p.a.bond.isin(only)], []
     start = a[a.date == CUT].reset_index().set_index("bond")
     for j in a.index[a.date.isin(dates) & a.bond.isin(start.index)]:
         r = a.loc[j]
@@ -42,6 +42,16 @@ def main():
         print(name, json.dumps(out[name]))
         print(t.drop(columns="funds").round(1).to_string(index=False))
         t.round(3).to_csv(ROOT / f"study/{'autumn' if dates != [TEST] else 'december_v2'}_test.csv", index=False)
+    if (ROOT / "data/new_prices.csv").exists():
+        bonds, dfs, a = load(extra=True, new=True)
+        fresh = list(json.loads((ROOT / "data/bonds_new.json").read_text()))
+        t = score(Panel(a, bonds, dfs), f["form"], x, autumn, fresh)
+        out["new companies, unseen"] = summary(t)
+        both = pd.concat([pd.read_csv(ROOT / "study/autumn_test.csv"), t])
+        out["both unseen tests together"] = summary(both)
+        print(json.dumps(out["new companies, unseen"]), "\n", json.dumps(out["both unseen tests together"]))
+        print(t.drop(columns="funds").round(1).to_string(index=False))
+        t.round(3).to_csv(ROOT / "study/new_companies_test.csv", index=False)
     (ROOT / "study/autumn_test.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

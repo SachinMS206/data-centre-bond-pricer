@@ -20,5 +20,27 @@
   "closer_than_bb": 4,
   "wins_in_resamples": 0.321,
   "rank_corr": 0.67
+ },
+ "new companies, unseen": {
+  "prices": 13,
+  "bonds": 5,
+  "model": 1.898,
+  "same": 1.934,
+  "bb": 1.938,
+  "closer_than_same": 6,
+  "closer_than_bb": 6,
+  "wins_in_resamples": 0.376,
+  "rank_corr": -0.47
+ },
+ "both unseen tests together": {
+  "prices": 43,
+  "bonds": 15,
+  "model": 1.296,
+  "same": 1.566,
+  "bb": 1.431,
+  "closer_than_same": 28,
+  "closer_than_bb": 20,
+  "wins_in_resamples": 0.75,
+  "rank_corr": 0.39
  }
 }

@@ -21,18 +21,25 @@ D = dt.date.fromisoformat
 OWN = {"CRWV30": Bond(9.25, D("2030-06-01")), "CRWV31A": Bond(9.0, D("2031-02-01"))}
 
 
-def load(extra=False):
-    """extra=True adds the September to November test prices."""
+def load(extra=False, new=False):
+    """extra=True adds the September to November test prices; new=True adds the five later bonds."""
     def table(name):
         t = pd.read_csv(ROOT / f"data/{name}.csv")
-        return pd.concat([t, pd.read_csv(ROOT / f"data/autumn_{name}.csv")]) if extra else t
+        parts = [t] + ([pd.read_csv(ROOT / f"data/autumn_{name}.csv")] if extra else [])
+        if new and name in ("prices", "tenant_cds"):
+            parts.append(pd.read_csv(ROOT / f"data/new_{name}.csv"))
+        if new and name == "curve":
+            parts.append(pd.read_csv(ROOT / "data/long_curve.csv"))
+        return pd.concat(parts).drop_duplicates()
     raw = json.loads((ROOT / "data/bonds.json").read_text())
+    if new:
+        raw.update(json.loads((ROOT / "data/bonds_new.json").read_text()))
     bonds = {k: Bond(r["coupon"], D(r["maturity"]), tuple(r["repay"]), D(r["repay_from"]) if r["repay_from"] else None,
                      D(r["built"])) for k, r in raw.items()}
     p = table("prices")
     curve = table("curve")
     dfs = {}
-    for d, g in curve.groupby("date"):
+    for d, g in curve.sort_values("years").groupby("date"):
         x, y = np.r_[0, g.years], np.r_[0, np.log(g.df)]
         dfs[d] = lambda t, x=x, y=y: np.exp(np.interp(t, x, y))
     bb = table("market").set_index("date").bb_oas / 100
