@@ -42,6 +42,7 @@ def main():
                 tests=tests, trade=trade, cost=[[x["date"], x["cost"], x["low"], x["high"], x["explained"]] for x in im["over_time"]],
                 late=late, power=[[x["date"], x["power"], x["power_low"], x["power_high"]] for x in load("power")["by_date"]], error=im["typical_error_years"],
                 ranking=[[x["start"], x["end"], x["cheap"], x["dear"]] for x in load("ranking")["periods"]], record=load("record"),
+                lent=[[raw[b]["name"], round(l, 1), round(w)] for b, l, w in load("lending")["august"]],
                 sheet=json.loads(pd.read_csv(ROOT / "study/sheet.csv").to_json(orient="records")))
     p = ROOT / "docs/index.html"
     p.write_text(re.sub(r"(/\*DATA\*/).*?(/\*END\*/)", lambda z: z[1] + json.dumps(data) + z[2], p.read_text(), flags=re.S))

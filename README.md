@@ -43,6 +43,8 @@ On 31 October it priced Edged about 12 months late, the most of any bond. On 25 
 
 - **Where the losses came from.** Fifteen bonds lost $2.2bn between 31 August and 21 December. About $1.4bn was the price of delay, $0.4bn tenants' credit and $0.4bn rates and time. The base premium gave back $0.3bn, and $0.2bn is unexplained.
 - **Who owns them.** 585 US funds report $9.7bn, about a quarter of the bonds. 327 of them own five or more, and 90% of the Nvidia bonds they hold sit with funds that also own CoreWeave landlords. Trouble at CoreWeave can reach Nvidia's bonds through selling alone.
+- **Short sellers were in the wrong bonds.** Funds must report bonds they have lent, usually to someone selling short. At the end of August, the four bonds that later fell most (Peru Ridge, South Valley, Edged and Galaxy) had none lent out by the funds that reported, though the biggest lenders owned $456m of them. Black Pearl, Cipher and Stingray were heavily lent and barely moved or tightened. Dealers also borrow bonds to settle trades, so this is a proxy.
+- **No sign of forced selling up to September.** The 402 funds reporting for September took in $10.3bn over three months. Among 332 funds that reported in both June and September, holdings of Peru Ridge rose 6%, while Meridian and ComputeCo 2 were cut by 21%. Most of the price fall came after September, and those filings are not out yet.
 - **How long the cash lasts.** Once a site is finished, its reserve usually covers six months of payments. The six Applied Digital, Core Scientific and Galaxy contracts also give six months to replace a lost tenant. The money and the deadline run out together.
 - **The 2030 and 2031 wall.** All 17 bonds come due between October 2030 and December 2031, with 83% of the debt still owed: $35.0bn, of which $15.4bn falls in one quarter, Q2 2031.
 - **Who could refinance.** At today's yields, rent after costs would cover interest on the debt left at 12 of the 14 sites with known rent. **The two that fail are Nvidia's**, at 0.89 and 0.92 times. That is the best reason I have found for an Nvidia-backed bond trading near 82. It is close: with no running costs at all, they would sit at about 0.99 and 1.02.
@@ -73,7 +75,7 @@ If delay went back to its August price, they would gain $2.0bn.
 
 ## The trade: none yet
 
-I tested six ideas, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
+I tested six ideas, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It can probably be done: funds had lent out 34% of their ComputeCo 3 in August, so the bond can be borrowed. At half my assumed trading costs, the average result runs from +0.3 to -1.1 points, depending on what the site would sell for. That is still not a trade. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
 
 ## How hard I tried to break the headline
 
@@ -120,6 +122,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 - **Prices:** medians of fund valuations filed with the SEC, then one fund's published holdings.
 - **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing.
+- **Lending and fund flows:** `data/lending.csv`, from the same SEC filings, May to October 2026. Which funds report changes from month to month.
 - **Terms:** `data/bonds*.json` link each source and mark every estimate. Several finish dates are estimates, and the delay number depends on them.
 - **Corrections:** an audit on 22 December fixed two finish dates and two repayment rates (`data/corrections.json`). The delay number moved from 267bp to 257bp.
 
@@ -127,7 +130,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet page_data; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending page_data; do python study/$f.py; done
 python -m pytest
 ```
 

@@ -142,3 +142,13 @@ def test_run_sheet_cushion_breaks_even_and_quotes_match():
     hit = t[t.since_october > t.cushion]
     assert set(hit.bond) == {"PERURIDGE", "SOUTHVALLEY", "APLD2", "ELKGROVE"}
     assert all(f"{r.since_october:.0f}bp" in text and f"{r.cushion:.0f}bp" in text for r in hit.itertuples())
+
+
+def test_lending_numbers_quoted():
+    x, text = json.loads((ROOT / "study/lending.json").read_text()), (ROOT / "README.md").read_text()
+    assert set(x["worst_four"]) == {"PERURIDGE", "SOUTHVALLEY", "EDGED", "GALAXY"} and not any(x["worst_four"].values())
+    assert f"${x['worst_four_held_by_big_lenders_m']:.0f}m" in text and f"lent out {x['apld3_lent_pct']:.0f}% of their ComputeCo 3" in text
+    assert f"took in ${x['fund_flow_bn']:.1f}bn" in text and f"{x['same_funds']} funds that reported" in text
+    trades = (ROOT / "TRADES.md").read_text()
+    for r in x["trade_by_cost"]:
+        assert f"| {r['6']:+.1f} | {r['8']:+.1f} |" in trades

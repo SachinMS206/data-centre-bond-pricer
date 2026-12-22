@@ -40,7 +40,19 @@ This is the cleanest pair in the market, because almost everything matches excep
 
 **Why not do it now.** Market spreads imply about an 8% chance that CoreWeave defaults within six months and 3% for Oracle. Weighting the outcomes by those odds, the trade loses 0.6 points on average if CoreWeave's site would sell for $6m a megawatt, and 2.0 at $8m. Trading costs are about 2.0 points, so it is roughly fair before costs.
 
-- **Do it if:** Oracle's landlord pays about 50bp more than CoreWeave's. That is about 60bp better than today, enough to cover the costs.
+**What if trading is cheaper than I assumed?** Average result in points:
+
+| Cost per bond, round trip | Borrowing cost a year | Site sells for $6m a megawatt | $8m |
+|---|---|---|---|
+| 1 point (used above) | 0.5% | -0.6 | -2.0 |
+| 0.5 points | 0.5% | +0.3 | -1.1 |
+| 0.25 points | 0.5% | +0.8 | -0.6 |
+| 0.5 points | 1.5% | -0.1 | -1.5 |
+| 0.5 points | 5% | -1.8 | -3.2 |
+
+Cheaper trading helps, but the answer still turns on what the site would sell for. In August, funds had lent out 34% of their ComputeCo 3 ($60m), the highest of any bond here. So it can be borrowed, but others may already be short.
+
+- **Do it if:** Oracle's landlord pays about 50bp more than CoreWeave's. That is about 60bp better than today, enough to cover the higher costs above.
 - **Risk:** each 1bp change in the gap is worth about $3,200 on $10m.
 - **Get out:** gap below -100bp, or Oracle disputes this lease.
 - **Take profit:** gap above 150bp.
