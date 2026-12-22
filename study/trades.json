@@ -1,0 +1,121 @@
+{
+ "oracle": {
+  "at150_price": 89.61949872406548,
+  "at150_still": -0.5418919873811272,
+  "at150_to100": 0.8549191576906243,
+  "net": 84.4282878744981,
+  "carry6": -0.5963190254460828,
+  "breakeven_recovery": 33.365319025446084,
+  "scenarios": [
+   [
+    "Nothing changes",
+    -0.8015984071170368
+   ],
+   [
+    "Extra yield closes to 25bp over Oracle",
+    0.8993304915427456
+   ],
+   [
+    "Autumn repeats: bond +108bp, Oracle +171bp",
+    1.843714760060617
+   ],
+   [
+    "Oracle recovers: both 100bp lower",
+    -1.5651239968486825
+   ],
+   [
+    "Building trouble: bond +200bp, Oracle flat",
+    -6.276697243929473
+   ],
+   [
+    "Sector falls, Oracle does not: bond +100bp",
+    -3.58626785202993
+   ],
+   [
+    "Oracle defaults, bond worth 30",
+    -3.36531902544608
+   ],
+   [
+    "Oracle defaults, bond worth 50",
+    16.63468097455392
+   ],
+   [
+    "Oracle defaults, bond worth 70",
+    36.634680974553916
+   ]
+  ]
+ },
+ "meta": {
+  "gap": 65.0353624915594,
+  "ratio": 1.0292432201590953,
+  "carry6": 0.2681966232908546,
+  "floor": 95.94279583613164,
+  "breakeven_approval": 0.9365389333476316,
+  "scenarios": [
+   [
+    "Nothing changes",
+    -2.0082855609563737
+   ],
+   [
+    "Power deal approved, gap closes",
+    0.36607693680195297
+   ],
+   [
+    "Approved, half the gap closes",
+    -0.8290330636843419
+   ],
+   [
+    "Power deal fails, redeemed at 95.9",
+    -5.402451014473677
+   ],
+   [
+    "Meta or sector weakens: both +100bp",
+    -2.032016678140087
+   ]
+  ]
+ },
+ "galaxy": {
+  "gap": 364.0470050044576,
+  "ratio": 0.9479085036247151,
+  "carry6": 1.5737677142113113,
+  "price_at_peer_spread": 101.43718314016235,
+  "points": 12.728183140162344,
+  "breakeven_chance_of_loss": 0.115498998391606,
+  "scenarios": [
+   [
+    "Nothing changes",
+    -0.4785012129669255
+   ],
+   [
+    "First halls on time, gap halves",
+    5.134459121698022
+   ],
+   [
+    "Gap closes to 150bp",
+    6.162179921012616
+   ],
+   [
+    "Autumn repeats: Galaxy +267bp, other +108bp",
+    -4.941690180607408
+   ],
+   [
+    "CoreWeave leaves Galaxy only, worth 50",
+    -39.320117915319585
+   ],
+   [
+    "CoreWeave defaults: Galaxy 40, other 60",
+    -19.49512475727155
+   ],
+   [
+    "CoreWeave defaults: both 60",
+    0.5048752427284486
+   ]
+  ],
+  "implied_chance_lease_ends": {
+   "40": 0.20717393750173016,
+   "50": 0.2474510142882247,
+   "60": 0.30716815612463166,
+   "70": 0.4048767055055116
+  }
+ }
+}

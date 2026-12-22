@@ -20,6 +20,10 @@ A bankrupt tenant may keep its lease, and a building can be re-let. This table u
 
 **3. Bonds with the same tenant still trade far apart.** Galaxy pays 459bp more than APLD ComputeCo with the same tenant. The market is charging for unfinished buildings and CoreWeave's right to leave if they are late.
 
+## The trade
+
+**Buy Galaxy Helios II, sell APLD ComputeCo 3.** Same tenant, both unfinished, yet Galaxy pays 364bp more, up from 205bp in August. If the first halls arrive on time and the gap halves by June 2027, it makes 5.1 points. If CoreWeave leaves, it loses about 39, so it needs that chance to be under 12%. [TRADES.md](TRADES.md) has the full case, the exits, and two ideas I tested and turned down.
+
 ## The model
 
 Losses build up each year at `keep × tenant default rate + market × BB spread + build (while unfinished)`. Every promised payment, including scheduled repayments from each bond contract, is discounted at risk-free rates and that loss rate. See `tenant_spread/model.py`.
@@ -56,13 +60,13 @@ It was fitted on prices to 31 August, then given December's tenant and market sp
 
 - **Prices:** medians of fund valuations filed with the SEC to July 2026, then one fund's published holdings. These are valuations, not trades.
 - **Tenant risk:** five-year credit default swaps from public trade reports. CoreWeave's can only be read from October 2026, so its own bonds are used throughout.
-- **Contracts:** `data/bonds.json` links each bond's indenture and marks every estimated input. Meta as CleanSpark's tenant comes from outside reports.
+- **Contracts:** `data/bonds.json` links each bond's indenture and marks every estimated input.
 
 ## Run it
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-python study/run.py && python study/robustness.py && python study/breakeven.py && python study/page_data.py
+python study/run.py && python study/robustness.py && python study/breakeven.py && python study/trades.py && python study/page_data.py
 python -m pytest
 ```
 

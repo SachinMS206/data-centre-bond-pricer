@@ -30,3 +30,22 @@ def test_capture_reads_a_holdings_sheet():
             ("APLD", "US00202DAA54", 0, 0, 9.25, 1000, 1022.26), ("Other", "US0000000000", 0, 0, 5, 5, 5)]
     d, p = m.parse(rows)
     assert str(d) == "2026-12-21" and p == {"APLD1": 102.226}
+
+
+def test_trade_numbers_quoted_match_study():
+    t = json.loads((ROOT / "study/trades.json").read_text())
+    text = (ROOT / "TRADES.md").read_text()
+    for k in ("galaxy", "meta"):
+        for name, v in t[k]["scenarios"]:
+            if k == "galaxy":
+                assert f"{v:+.1f} |" in text, name
+    assert t["galaxy"]["breakeven_chance_of_loss"] == pytest.approx(0.12, abs=0.005)
+    assert t["meta"]["breakeven_approval"] == pytest.approx(0.94, abs=0.005)
+
+
+def test_track_starts_at_zero():
+    spec = importlib.util.spec_from_file_location("track", ROOT / "live/track.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.pnl("2026-12-21", 88.709, 91.464) == 0
+    assert m.pnl("2026-12-21", 89.709, 91.464) == pytest.approx(1)
