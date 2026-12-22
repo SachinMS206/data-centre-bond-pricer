@@ -8,7 +8,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from run import D, ROOT, TEST, clean_price, load, spread
+from run import D, ROOT, TEST, clean_price, load
 
 from tenant_spread.model import hazard
 
