@@ -61,3 +61,17 @@ def test_frozen_numbers_and_rankings_have_not_moved():
 def test_readme_formula_matches_study():
     t = json.loads((ROOT / "study/today.json").read_text())
     assert f"{t['base']:.0f}bp + {t['share']:.2f} × the tenant's own spread + {t['cost']:.0f}bp" in (ROOT / "README.md").read_text()
+
+
+def test_stress_totals_quoted():
+    t = json.loads((ROOT / "study/stress.json").read_text())
+    text = (ROOT / "README.md").read_text()
+    assert f"${-t['shocks']['Every unfinished site slips six months']['total_bn']:.1f}bn" in text
+    assert f"${-t['coreweave_default_at_60_bn']:.1f}bn" in text
+
+
+def test_every_priced_bond_has_a_power_entry_with_a_source():
+    p = json.loads((ROOT / "data/power.json").read_text())
+    for b in pd.read_csv(ROOT / "study/today.csv").bond:
+        assert p[b][0] == "live" or len(p[b][0]) == 10
+        assert p[b][2].startswith("https://"), b

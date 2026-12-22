@@ -1,0 +1,6 @@
+[
+ {"name":"Galaxy Helios II","bond":"GALAXY","priced":"2026-07-23","coefs":"2026-07-31","issue":99.5,"source":"https://www.sec.gov/Archives/edgar/data/1859392/000185939226000079/closing8-kxex41indenture.htm"},
+ {"name":"Digital Drive (Virginia)","bond":null,"tenant":"COREWEAVE","coupon":8.875,"maturity":"2031-10-01","built":"2027-12-31","priced":"2026-09-23","coefs":"2026-09-30","issue":100,"source":"https://nodiligence.substack.com/p/every-step-between-a-signed-contract","estimated":["maturity","issue price","completion date: 2027 or 2028"]},
+ {"name":"CSDC Finance I (Sandersville)","bond":"CSDC","priced":"2026-09-25","coefs":"2026-09-30","issue":98.5,"source":"https://www.sec.gov/Archives/edgar/data/827876/000119312526402944/clsk-ex4_1.htm"},
+ {"name":"APLD ComputeCo 4","bond":"APLD4","priced":"2026-12-11","coefs":"2026-12-21","issue":95.607,"source":"https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/ex4-1.htm"}
+]

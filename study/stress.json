@@ -1,0 +1,93 @@
+{
+ "face_bn": 41.999,
+ "value_bn": 38.756325010000005,
+ "shocks": {
+  "Every unfinished site slips six months": {
+   "total_bn": -1.6043661577228736,
+   "worst": [
+    [
+     "MERIDIAN",
+     -0.2483315144351661
+    ],
+    [
+     "PERURIDGE",
+     -0.18048065742621194
+    ],
+    [
+     "GALAXY",
+     -0.14734859385814125
+    ]
+   ]
+  },
+  "Delay is priced as it was in August (80bp)": {
+   "total_bn": 2.0704973147816146,
+   "worst": [
+    [
+     "ELKGROVE",
+     0.0
+    ],
+    [
+     "APLD1",
+     0.0
+    ],
+    [
+     "STINGRAY",
+     0.01952383691204972
+    ]
+   ]
+  },
+  "Delay costs twice as much": {
+   "total_bn": -2.664622178236933,
+   "worst": [
+    [
+     "MERIDIAN",
+     -0.49598512967696873
+    ],
+    [
+     "PERURIDGE",
+     -0.468292775530043
+    ],
+    [
+     "SOUTHVALLEY",
+     -0.42367296786430647
+    ]
+   ]
+  },
+  "CoreWeave's spread rises 500bp": {
+   "total_bn": -0.5531544165012313,
+   "worst": [
+    [
+     "GALAXY",
+     -0.1550393106406601
+    ],
+    [
+     "CORZ",
+     -0.1236768983201333
+    ],
+    [
+     "APLD1",
+     -0.10270810178417361
+    ]
+   ]
+  },
+  "All of it: six months late, delay doubles, CoreWeave +500bp, others +50bp": {
+   "total_bn": -6.107624424919502,
+   "worst": [
+    [
+     "MERIDIAN",
+     -0.9506009869570811
+    ],
+    [
+     "PERURIDGE",
+     -0.786861323099718
+    ],
+    [
+     "GALAXY",
+     -0.7111735822598526
+    ]
+   ]
+  }
+ },
+ "coreweave_default_at_60_bn": -4.1981676,
+ "coreweave_face_bn": 12.94
+}

@@ -16,7 +16,7 @@ Three numbers explain 76% of the differences between 17 of these bonds on 21 Dec
 
 - **A year of delay costs as much as a tenant with 950bp more credit risk.**
 - **The price of delay has more than tripled since August.** A year unfinished cost 80bp on 31 August, 147bp on 31 October and 267bp on 21 December. The same three numbers explain 73% to 77% of the differences on every date.
-- **It may really be about power.** The two Nvidia-leased bonds in Nevada fell to about 81 while Nvidia's own credit barely moved. Counting them as unfinished until full grid power arrives lifts what is explained from 76% to 85%.
+- **Power may be the next thing priced.** The two Nvidia-leased bonds in Nevada fell to about 81 while Nvidia's own credit barely moved. Until October, missing grid power added almost nothing once the building date was known. On 21 December it added 87bp a year (90% range 2 to 120) and lifted what is explained from 76% to 86%. Without the two Nevada bonds it is only 25bp, so this is a lead, not a finding.
 - **CoreWeave's landlords are priced to do better than its own creditors.** If a CoreWeave default were the only risk, holders of its four landlord bonds in `study/breakeven.csv` would be pricing in a loss of at most 23% to 52%, against the usual 60% for unsecured debt.
 
 Pricing each bond from the other 16 misses by 3.2 points on average. Guessing the average spread misses by 5.5.
@@ -53,6 +53,24 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 **What is proven:** version 3 passed its clean test, winning 95% of resamples, on 11 prices. **What failed:** the December check. The misses followed how late each building was, which led to version 4. **What is not proven:** version 4 was built after seeing every price here. Its own tests are fixed and running in `live/`.
 
+## What could go wrong, in dollars
+
+The 17 bonds have a face value of $42bn. If the three numbers are right:
+
+| Shock | Holders lose |
+|---|---|
+| Every unfinished site slips six months | $1.6bn |
+| A year of delay costs twice as much | $2.7bn |
+| CoreWeave's spread rises 500bp | $0.6bn |
+| All three, and other tenants +50bp | $6.1bn |
+| CoreWeave defaults and its six landlord bonds fall to 60 | $4.2bn |
+
+If delay went back to its August price, they would gain $2.1bn.
+
+## Can it price a brand-new deal?
+
+Not better than a guess, so far. For four bonds priced between July and December 2026, using the nearest fit without that bond, it missed the launch spread by 86bp on average. The plain average of other bonds missed by 89bp. Digital Drive's terms are partly estimated.
+
 ## The trade
 
 **Buy Nvidia-leased Peru Ridge, sell CoreWeave-leased Galaxy.** Both finish in 2028, but the market pays only 109bp for the difference in tenant. It is a fairly priced bet on CoreWeave trouble, not free money. [TRADES.md](TRADES.md) has the numbers, and the earlier trade this model proved wrong.
@@ -74,7 +92,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today breakeven trades page_data; do python study/$f.py; done
+for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades page_data; do python study/$f.py; done
 python -m pytest
 ```
 

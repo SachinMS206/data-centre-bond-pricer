@@ -1,0 +1,21 @@
+{
+ "about": "When each site is due to have the grid power its lease needs, as best known in autumn 2026. 'live' means already on. Collected on 22 December 2026, after the model's misses were known.",
+ "APLD1": ["live", "Building open and billing", "https://www.isambrooks.com/p/ais-unused-gigawatts"],
+ "APLD2": ["2026-12-31", "New substation; first 25 MW hall ready November 2026", "https://globaldatacenters.net/company/applied-digital/"],
+ "APLD3": ["2027-06-30", "Utility agreed 350 MW more at Ellendale, about 60 MW on in Q3 2026. Date assumed equal to the building", "https://www.isambrooks.com/p/ais-unused-gigawatts"],
+ "APLD4": ["2028-03-31", "Awaiting state approval; service from mid-2027, full in 2028", "https://everydatacenter.com/applied-digital-delta-forge-1.html"],
+ "CIPHER": ["live", "300 MW energised", "https://scanx.trade/stock-market-news/companies/cipher-digital-extends-barber-lake-lease-20-years-revenue-tops-9/51883146"],
+ "BLACKPEARL": ["live", "300 MW energised", "https://scanx.trade/stock-market-news/companies/cipher-digital-extends-barber-lake-lease-20-years-revenue-tops-9/51883146"],
+ "STINGRAY": ["2026-12-31", "Targeted for Q4 2026", "https://northwiseproject.com/research/cifr-stock-forecast-2030"],
+ "WULF": ["live", "Existing Lake Mariner site, 102 MW of halls already running", "https://www.sec.gov/Archives/edgar/data/0001083301/000162828026071306/a_wulfearningsreleaseq32026.htm"],
+ "FLASH": ["2026-12-31", "No source found; assumed equal to the original second-half 2026 delivery", "https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm"],
+ "CORZ": ["live", "350 MW energised by March 2026, the rest under existing utility contracts", "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435dex41.htm"],
+ "GALAXY": ["2027-06-30", "800 MW approved; phase two starts to be energised in 2027", "https://www.theenergymag.com/news/market-news/texas-ercot-galaxy-helios-ai-base-load"],
+ "CSDC": ["live", "All 250 MW energised", "https://finance.yahoo.com/technology/ai/articles/cleanspark-lands-6-6b-ai-160330714.html"],
+ "SOUTHVALLEY": ["2029-06-30", "Full grid supply about a year before Peru Ridge; temporary gas plant first", "https://measuredai.substack.com/p/nvidia-nevada-data-centers"],
+ "PERURIDGE": ["2030-06-30", "Full grid supply not due until 2030; temporary gas plant first", "https://measuredai.substack.com/p/nvidia-nevada-data-centers"],
+ "MERIDIAN": ["2027-03-31", "300 MW by December 2026, the rest by March 2027", "https://bitcoinversus.tech/2026/12/17/google-backed-fluidstack-new-lebanon-indiana-430mw-ai-data-center/"],
+ "ELKGROVE": ["live", "Halls running", "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101692883"],
+ "ODYSSEY": ["unknown", "", ""], "QTSFAY": ["live", "Running since late 2025", "https://anthropocenefii.org/bond-spotlight/qts-fayetteville-microsoft-tied-data-centre-green-bond"],
+ "EDGED": ["2028-06-30", "Utility delay; known from 25 November 2026, late 2027 before that", "https://www.datacenterdigest.net/edged-compute-downgraded-as-comed-power-delays-hit-72mw-chicago-site/"]
+}
