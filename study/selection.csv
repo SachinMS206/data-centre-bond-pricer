@@ -1,0 +1,8 @@
+form,next_month,new_bond,numbers,average
+no change / average spread,1.0336,3.8294,0,2.4315
+BB move,1.1124,,0,1.1124
+"A: v1, fixed building cost",0.8881,2.4372,"[0.176, 0.718, 0.051]",1.6627
+B: building cost scales with tenant risk,1.0905,2.1782,"[0.047, 1.372, 0.573]",1.6344
+"C: as B, flat premium instead of BB",0.8768,2.0717,"[0.055, 1.125, 0.553]",1.4743
+"D: as B, plus fixed building cost",0.9988,2.2822,"[0.047, 1.372, 0.573, 0.0]",1.6405
+"E: v1, flat premium instead of BB",0.8458,2.2245,"[0.177, 0.596, 0.051]",1.5352

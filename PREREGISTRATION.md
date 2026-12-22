@@ -1,0 +1,15 @@
+# Test set before the autumn prices were opened
+
+Written 22 December 2026. The form and numbers in `study/frozen.json` were chosen by `study/select_model.py` from 47 prices up to 31 August 2026. They will not be changed for this test.
+
+**Model:** yearly loss = tenant default rate × (keep + extra while unfinished) + a flat premium. The reason: an unfinished building is worth little to anyone but its tenant, so a weak tenant should hurt it more.
+
+**Test prices:** every price dated September to November 2026 found in SEC fund filings or archived fund holdings. For each bond and date, the median is used.
+
+**How it is scored:** start from each bond's 31 August price. Give the model the new tenant spreads and keep the August mispricing. Measure the average miss in points across all bonds and dates.
+
+**It must beat both:** (1) no change in the bond's spread, and (2) August spread plus the move in BB spreads.
+
+**It passes clearly** only if it also wins in at least 90% of resamples of the bonds. Otherwise the result is reported as a lead that is not proven.
+
+**Already seen:** 21 December prices were used to judge the first model, and the flat-premium idea was added after that. December is reported, but it is not a clean test of this version. The clean ones are this test and `live/`.
