@@ -20,6 +20,7 @@ AI data centres are being built with bonds that rely on one tenant each. This pr
 - **Debt became important only in December.** On the four earlier dates, tenant and delay together beat tenant and debt together. Allowing for debt, a year of delay cost 123, 79, 98 and 161bp on those dates, then 149bp. So it has risen since August but has not tripled.
 - **Without the two Nvidia bonds** the full version gives 154bp for delay and 11bp for debt.
 - **280 versions:** builder or contract dates, five sets of bonds, five controls, two spread measures, two weightings and two ways of fitting. Delay costs money in 277 and more than 100bp in 260. The middle result is 221bp. The three that fail all use contract dates and debt, and give outliers less weight.
+- **Credit ratings do not explain it.** The 17 bonds sit between BB+ and BB-. Ratings alone explain 4% of the differences and miss by 176bp, worse than guessing the average. The two Nvidia bonds average between BB+ and BB and pay 707bp, while the other 15 average about BB- and pay 417bp. Added to the full model, ratings cut the cost of delay only to 143bp and make the average miss slightly worse, 84bp against 81bp. Some ratings are from the sale and may have changed (`data/ratings.json`).
 - **Above the historical record.** Moody's found that about 1.4% of project loans defaulted in each of their first three years, and those failing during construction recovered 70%. At that recovery, 149bp fits about one site in 20 failing every year, close to four times the record. Investors always charge more than average losses, so this shows fear in the price. It does not prove the price is wrong.
 
 This is version 5. It was found on 22 December, after seeing every price here, so it is not proven.
@@ -177,7 +178,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

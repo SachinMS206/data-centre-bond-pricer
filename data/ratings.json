@@ -1,0 +1,23 @@
+{
+ "about": "Bond ratings from public sources read on 22 December 2026. 1 is BB+ or Ba1, 2 is BB or Ba2, 3 is BB- or Ba3. Averaged where agencies differ. Some are the rating at sale and may have changed.",
+ "APLD1": [[3, 3], "S&P and Fitch, November 2026"],
+ "APLD2": [[2], "Fitch, listed only as BB category"],
+ "APLD3": [[3, 3], "S&P and Fitch"],
+ "APLD4": [[3], "Fitch, preliminary, from press"],
+ "CIPHER": [[3, 3], "Moody's and Fitch"],
+ "BLACKPEARL": [[2, 3], "Moody's and Fitch"],
+ "STINGRAY": [[2, 3], "Moody's and Fitch"],
+ "WULF": [[2, 2, 2], "Moody's, S&P and Fitch"],
+ "FLASH": [[3], "Moody's"],
+ "CORZ": [[2, 3], "S&P and Fitch"],
+ "GALAXY": [[3, 3], "S&P and Fitch"],
+ "CSDC": [[3], "Fitch"],
+ "SOUTHVALLEY": [[1, 2], "S&P and Fitch"],
+ "PERURIDGE": [[2], "S&P"],
+ "MERIDIAN": [[2], "Fitch"],
+ "ELKGROVE": [[3], "S&P"],
+ "EDGED": [[2, 3], "S&P after its November cut, and Fitch on watch for a cut"],
+ "sources": ["https://www.thealphaagentic.com/datacenter-junk-bond-tracker/", "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101714380", "https://everydatacenter.com/tract-south-valley-technology-park.html",
+  "https://finance.yahoo.com/markets/stocks/articles/meridian-arc-inks-5-7b-112514403.html", "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101692883", "https://www.neoteo.com/en/applied-digital-subsidiary-prices-meta-linked-data-center-bonds",
+  "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3657561", "https://baxtel.com/news/edged-compute-notes-downgraded-as-comed-delay-pushes-chicago-site-to-2028"]
+}

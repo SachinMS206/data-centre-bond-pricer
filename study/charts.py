@@ -162,6 +162,21 @@ def main():
     a.grid(True, axis="y")
     save(f, a, "09_every_version", h, left=.06, bottom=.25)
 
+    h = 5
+    f, a = start("Credit ratings tell you almost nothing about what these bonds pay", "Average rating against extra yield, in bp, 21 December 2026. The two Nvidia bonds are among the best rated.", h)
+    rate = json.loads((ROOT / "data/ratings.json").read_text())
+    side = {"APLD2": (9, 4), "MERIDIAN": (9, -9), "PERURIDGE": (9, -4), "STINGRAY": (9, 4), "BLACKPEARL": (9, -8), "APLD4": (9, 3), "APLD1": (9, -5), "CSDC": (9, -3), "FLASH": (9, -11)}
+    for b, y, n in zip(t.bond, t.spread, t.tenant):
+        z = np.mean(rate[b][0])
+        a.scatter(z, y, s=90, color=ORANGE if n == "NVIDIA" else BLUE, edgecolor="white", linewidth=1.5, zorder=3)
+        a.annotate(names[b], (z, y), xytext=side.get(b, (9, -4)), textcoords="offset points", fontsize=10.5)
+    a.set_xticks([1.5, 2, 2.5, 3], ["BB+ / BB", "BB", "BB / BB-", "BB-"])
+    a.set_xlim(1.4, 3.42)
+    a.grid(True, axis="y")
+    a.set_xlabel("Better rated on the left")
+    a.set_ylabel("Extra yield, bp")
+    save(f, a, "10_ratings", h, left=.085)
+
 
 if __name__ == "__main__":
     main()

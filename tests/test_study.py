@@ -160,7 +160,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 9 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 10 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -192,3 +192,9 @@ def test_debt_test_and_versions_quoted():
     assert f"about {1e4 * x['shuffled_share']:.0f} times in 10,000" in text
     n = x["nevada"]["PERURIDGE"]
     assert all(f"{n[k]:.0f}bp" in text for k in ("pays", "delay", "debt", "tenant"))
+
+
+def test_ratings_quoted():
+    x, text = json.loads((ROOT / "study/rating.json").read_text()), quoted()
+    assert f"explain {100 * x['rating']['fit']:.0f}% of the differences" in text and x["corr"] < 0
+    assert f"still costs {x['full_and_rating']['b'][2]:.0f}bp" in text and f"pay {x['nvidia_spread']:.0f}bp" in text and f"pay {x['others_spread']:.0f}bp" in text

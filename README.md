@@ -37,6 +37,10 @@ These explain 84% of the differences between 17 bonds on 21 December 2026. A yea
 
 ![Every version of the model](charts/09_every_version.png)
 
+**The credit rating is not the answer either.** Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more. With ratings added, a year of delay still costs 143bp.
+
+![Credit ratings against yield](charts/10_ratings.png)
+
 **What did not survive:** the claim that the price of delay had tripled since August. And lateness and debt overlap, so 17 bonds cannot say exactly how much belongs to each.
 
 ## What makes lateness dangerous
