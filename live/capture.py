@@ -13,7 +13,9 @@ URL = ("https://www.ssga.com/us/en/intermediary/library-content/products/fund-da
        "holdings-daily-us-en-jnk.xlsx")
 CUSIPS = {"00202DAA5": "APLD1", "03772CAA1": "APLD2", "03790NAA5": "APLD3", "03772LAA1": "APLD4", "17253NAA5": "CIPHER",
           "09216NAA8": "BLACKPEARL", "86083AAA4": "STINGRAY", "982911AA7": "WULF", "33853QAA9": "FLASH", "21874LAA0": "CORZ",
-          "36322DAA4": "GALAXY", "126315AA8": "CSDC", "21873SAB4": "CRWV30", "21873SAC2": "CRWV31A"}
+          "36322DAA4": "GALAXY", "126315AA8": "CSDC", "78488XAA2": "SOUTHVALLEY", "69393LAA1": "PERURIDGE",
+          "58990CAA1": "MERIDIAN", "28734DAA3": "ELKGROVE", "74751QAA6": "ODYSSEY", "28002AAA4": "EDGED", "75463RAA0": "RAYLAN",
+          "78438PAA0": "SECOSMOS", "98935UAA5": "ZENITHARC", "21873SAB4": "CRWV30", "21873SAC2": "CRWV31A"}
 OUT = pathlib.Path(__file__).with_name("prices.csv")
 
 
@@ -36,13 +38,11 @@ def main():
     if len(px) < 8:
         raise SystemExit(f"only {len(px)} bonds found; the file may have changed")
     old = list(csv.DictReader(OUT.open())) if OUT.exists() else []
-    if any(r["date"] == str(date) for r in old):
-        print("already saved", date)
-        return
+    have = {(r["date"], r["bond"]) for r in old}
     with OUT.open("w", newline="") as f:
         w = csv.DictWriter(f, ["date", "bond", "price"])
         w.writeheader()
-        w.writerows(old + [dict(date=date, bond=b, price=p) for b, p in sorted(px.items())])
+        w.writerows(old + [dict(date=date, bond=b, price=p) for b, p in sorted(px.items()) if (str(date), b) not in have])
     print("saved", date, len(px))
 
 

@@ -4,7 +4,7 @@
   "sponsor": "Fluidstack / Next Frontier",
   "tenant": "ALPHABET",
   "coupon": 6.25,
-  "maturity": "2031-04-15",
+  "maturity": "2031-04-30",
   "size": 5700,
   "repay": [
    4,
@@ -25,7 +25,7 @@
   "sponsor": "Related / Blackstone",
   "tenant": "ORACLE",
   "coupon": 7.5,
-  "maturity": "2045-04-30",
+  "maturity": "2045-03-30",
   "size": 14000,
   "repay": [
    4.4,

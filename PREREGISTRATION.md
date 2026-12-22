@@ -35,3 +35,7 @@ Written 22 December 2026. The third version (`study/sector_model.py`) was design
 **It must beat** the peer rule (August spread plus the average move of those 15), no change, and the BB move.
 
 **Bonds chosen for the clean test** (before looking at any price change): Meridian Arc (Google), Related Digital Saline (Oracle), Prime Elk Grove (CoreWeave), Sopaipilla (Meta), QTS Odyssey (Microsoft) and Edged (mostly CoreWeave). Terms and estimates are in `data/bonds_clean.json`. Left out: Jane Street and SoftBank-affiliate deals (no usable tenant credit here), Beacon Point (tenant not named) and Digital Drive (issued after August). I had seen one mid-autumn median each for Odyssey (97.6) and Edged (91.5), and no changes.
+
+# Last test: December for the newer bonds
+
+Written after the clean test above and before these prices were pulled. Same frozen third version. Targets are every bond in `bonds_new.json` and `bonds_clean.json` held by the JNK fund on its latest file. The premium move from 31 August comes only from the ten original bonds. Same rivals. This is the hardest case, because the original ten moved in very different directions.
