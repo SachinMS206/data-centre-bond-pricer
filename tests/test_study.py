@@ -160,7 +160,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 11 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 12 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -207,3 +207,15 @@ def test_unseen_bonds_use_frozen_numbers_and_failure_is_quoted():
     f = x["refit_all"]["all_three"]
     assert f"costs {f['numbers'][2]:.0f}bp with debt included (90% range {f['low'][2]:.0f} to {f['high'][2]:.0f}bp)" in text
     assert "**{:.0f}bp** | **{:.0f}bp** | **{:.0f}bp**".format(*(x["miss_bp"][k] for k in ("version 4", "version 5", "average"))) in text
+
+
+def test_harder_tests_and_fairness_are_quoted():
+    x, text = json.loads((ROOT / "study/late.json").read_text()), quoted()
+    o, w, f = x["owners"], x["tenants"], x["fair"]
+    assert f"costs {x['dates']['all five']['all three']['delay']:.0f}bp, against {x['delay']:.0f}bp" in text
+    assert f"any one owner gives {o['delay_low'][1]:.0f} to {o['delay_high'][1]:.0f}bp, and any one tenant {w['delay_low'][1]:.0f} to {w['delay_high'][1]:.0f}bp" in text
+    assert f"misses by {o['miss_bp']['all three']:.0f}bp for a new owner and {w['miss_bp']['all three']:.0f}bp for a new tenant" in text
+    assert f"takes about {f['with debt']['points']:.1f} points" in text and f"about {100 * f['with debt']['failures_needed']:.0f} in 100" in text
+    assert f"{f['without debt']['points']:.1f} points and {100 * f['without debt']['failures_needed']:.0f} failures" in text
+    assert f"just {100 * f['with debt']['points'] / 55:.0f} failures in 100" in text
+    assert x["shuffled_match"] <= 1.5e-4 and "1 time in 10,000" in text

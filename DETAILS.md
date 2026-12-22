@@ -35,6 +35,34 @@ Using the tenant alone missed by 203bp on all five, and beat the tenant-and-dela
 
 **Does the tenant matter more when a site is further from opening?** Press reports of Morgan Stanley's research say so. I could not confirm it: the effect could be positive or negative, and adding it made misses on left-out bonds worse (98bp against 91bp).
 
+## Harder tests on all 22 bonds
+
+These use the model with debt, fitted to all 22 bonds (`study/late.py`). They were run after seeing the results above.
+
+| Test | A year of delay |
+|---|---|
+| Main result | 148bp (90% range 80 to 223) |
+| Resampling whole owners, not single bonds | 90% range 75 to 218 |
+| ComputeCo 3 finishing in December 2027 | 132bp |
+| ComputeCo 2 in November 2027 | 155bp |
+| ComputeCo 4 in March 2028 | 145bp |
+| Meridian in March 2028 | 144bp |
+| DDC 01 in December 2027 | 166bp |
+| **All five of those late dates together** | **153bp** |
+| Leaving out any one of 15 owners | 129 to 173bp |
+| Leaving out any one of 8 tenants | 129 to 182bp |
+
+- **Why those dates:** these are the five sites where I found a source later than the date I use. Each is linked in `data/late_dates.json`. My rule takes the end of the company's stated window, so ComputeCo 3 should arguably be December 2027: the latest filing says only "calendar year 2027". I left it at mid-2027, from the earlier filing, because the frozen tests use it.
+- **Pricing owners and tenants the model has not seen:** it misses by 99bp for a new owner and 102bp for a new tenant. Guessing the average misses by 185bp and 192bp.
+- **Debt adds little for a new tenant:** the version without it misses by 103bp.
+- **Each year costs about the same.** Letting the cost bend with time did not improve the fit.
+
+**Is the price fair?** The average unfinished site has 0.9 years to go. With debt included, lateness takes 4.6 points off its bond, or 7.3 points without. At Moody's 70% recovery, that pays for 15 or 24 failures in every 100 sites. JLL found 57% of data-centre projects delayed by three months or more in 2025, so 27% or 43% of late sites would have to fail. Sightline Climate counted 26% of 2025 projects delayed, which would need 60% or 94% of late sites to fail. Recovery is the weak point. S&P's own estimate for DDC 01 is 75%, but [one analyst](https://www.groundbrkr.com/p/mark-to-swap-how-the-market-is-mispricing) says S&P assumes 35% to 55% for data centres in general. At 45%, the price covers 8 or 13 failures in 100. Some of the price is also pay for bonds that are hard to sell.
+
+**An outside check on size.** On 8 October Barclays, quoted in an [industry primer](https://www.crefc.org/common/uploaded%20files/Research/CREFC_Data_Center_Primer_Second_Edition_Nov2026.pdf), put ComputeCo 2 about 140bp above a loan on a finished site and called that generous pay for construction risk. Spread over the time left, that is about 120bp a year if the site finishes in November 2027, or about 290bp if it finishes in March. My range sits inside that. It is a rough check, because the tenants and structures differ.
+
+**An outside check on the prices.** Reuters, using LSEG data, [found](https://privateequitywire.com/news/ai-debt-selloff-hits-data-centre-bonds-harder-than-cloud-and-chipmaker-debt) data-centre project spreads had widened by a median of 118bp in the three months to early December. Mine widened by a median of 88bp from 31 August to 21 December, on 15 bonds. The direction agrees, but the bonds and dates differ.
+
 ## With debt added
 
 
@@ -210,7 +238,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

@@ -1,0 +1,150 @@
+{
+ "bonds": 22,
+ "dates": {
+  "dates used": {
+   "tenant and delay": {
+    "delay": 228.63902764324354,
+    "fit": 0.7017195053297922
+   },
+   "all three": {
+    "delay": 147.93403922935585,
+    "fit": 0.8087138056391608
+   }
+  },
+  "APLD3": {
+   "tenant and delay": {
+    "delay": 217.01557173407141,
+    "fit": 0.6561830979894592
+   },
+   "all three": {
+    "delay": 131.88424457061475,
+    "fit": 0.7848455721349445
+   }
+  },
+  "APLD2": {
+   "tenant and delay": {
+    "delay": 235.4273991814949,
+    "fit": 0.7104612864530793
+   },
+   "all three": {
+    "delay": 154.87976507591878,
+    "fit": 0.8187959636587034
+   }
+  },
+  "APLD4": {
+   "tenant and delay": {
+    "delay": 223.91090406184745,
+    "fit": 0.6883143501325887
+   },
+   "all three": {
+    "delay": 144.59495642768854,
+    "fit": 0.8119888948108777
+   }
+  },
+  "MERIDIAN": {
+   "tenant and delay": {
+    "delay": 224.95683076679992,
+    "fit": 0.6933924742216007
+   },
+   "all three": {
+    "delay": 143.99135999294998,
+    "fit": 0.8044882411724432
+   }
+  },
+  "DDC01": {
+   "tenant and delay": {
+    "delay": 240.30804368211653,
+    "fit": 0.7544628022418225
+   },
+   "all three": {
+    "delay": 165.71657497044245,
+    "fit": 0.8324183527352731
+   }
+  },
+  "all five": {
+   "tenant and delay": {
+    "delay": 232.25100697931344,
+    "fit": 0.7046582207312896
+   },
+   "all three": {
+    "delay": 152.5243576362771,
+    "fit": 0.8187770399665164
+   }
+  }
+ },
+ "owners": {
+  "groups": 15,
+  "miss_bp": {
+   "tenant only": 181.15579064448522,
+   "tenant and delay": 114.49471402454432,
+   "tenant and debt": 117.84896838408412,
+   "all three": 99.29265911724865,
+   "average": 185.1451986323849
+  },
+  "delay_low": [
+   "Fluidstack / Coatue",
+   128.6010674639087
+  ],
+  "delay_high": [
+   "Yondr and JK Land",
+   173.02075586682088
+  ]
+ },
+ "tenants": {
+  "groups": 8,
+  "miss_bp": {
+   "tenant only": 198.57142220176303,
+   "tenant and delay": 102.59304785344138,
+   "tenant and debt": 106.33253562319764,
+   "all three": 102.40043649142258,
+   "average": 191.678986009461
+  },
+  "delay_low": [
+   "JANE STREET",
+   128.6010674639087
+  ],
+  "delay_high": [
+   "ORACLE",
+   182.1068520872831
+  ]
+ },
+ "delay": 147.93403922935585,
+ "fit": 0.8087138056391608,
+ "owner_range": [
+  75.15905382352537,
+  218.30065941105218
+ ],
+ "shuffled_match": 0.0001,
+ "curve": {
+  "first_year": 149.4541063476539,
+  "squared": -0.806913822174023,
+  "fit": 0.8087154219072237
+ },
+ "unfinished_flag": {
+  "per_year": 127.02011840012338,
+  "flag": 88.09969781177374,
+  "fit": 0.8193008114619609
+ },
+ "fair": {
+  "with debt": {
+   "sites": 20,
+   "points": 4.647005036027757,
+   "average_years": 0.8959616700889802,
+   "failures_needed": 0.1549001678675919,
+   "share_of_late_sites": {
+    "JLL, three months or more late in 2025": 0.2717546804694595,
+    "Sightline Climate, delayed in 2025": 0.595769876413815
+   }
+  },
+  "without debt": {
+   "sites": 20,
+   "points": 7.344882875949708,
+   "average_years": 0.8959616700889802,
+   "failures_needed": 0.2448294291983236,
+   "share_of_late_sites": {
+    "JLL, three months or more late in 2025": 0.4295253143830239,
+    "Sightline Climate, delayed in 2025": 0.941651650762783
+   }
+  }
+ }
+}

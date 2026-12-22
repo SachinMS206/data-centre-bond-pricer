@@ -40,7 +40,9 @@ Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% rang
 
 - **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. On the five test bonds the two versions roughly tied, so debt probably matters but I cannot say how much.
 - **Is it the credit rating?** No. Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more.
-- **Is it the dates I chose?** With debt included, builders' targets give 149bp and contract deadlines give 135bp.
+- **Is it the dates I chose?** I moved five sites to the latest finish date any source gives. A year of delay then costs 153bp, against 148bp. On the first 17 bonds, contract deadlines give 135bp.
+- **Is it one owner or one tenant?** No. Leaving out every bond from any one owner gives 129 to 173bp, and any one tenant 129 to 182bp.
+- **Is it luck?** Shuffling the finish dates at random matched the result 1 time in 10,000.
 - **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them, and more than 100bp a year in 260.
 - **What did not survive:** my claim that the price of delay had tripled since August. Allowing for debt, it rose from 79bp to 149bp.
 
@@ -51,6 +53,14 @@ Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% rang
 ![What each bond pays for](charts/01_what_you_are_paid_for.png)
 
 ![Price of delay](charts/02_price_of_delay.png)
+
+![Trying to break it](charts/12_stress_tests.png)
+
+## Is the price fair?
+
+**At normal recovery rates, investors are paid as if about 15 in 100 of these sites will fail.** With debt included, lateness takes about 4.6 points off the average unfinished bond. If a failed site loses 30 points, as Moody's found for construction loans, that covers 15 failures in 100. Leaving debt out makes it 7.3 points and 24 failures.
+
+Sites do run late: [JLL](https://www.jll.com/content/dam/jllcom/en/global/documents/reports/research-reports/26-research-global-data-center-outlook-new.pdf) found 57% of data-centre projects were delayed by three months or more in 2025. But late is not lost. More than one late site in four would have to fail to use up the price. That looks generous, but it is not proof. If a failed site were worth only 45, the price would cover just 8 failures in 100.
 
 ## Who else has looked at this
 

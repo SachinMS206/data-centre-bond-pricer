@@ -1,0 +1,8 @@
+{
+ "about": "The latest finish date any source gives, where sources disagree with the date the model uses. A stress test only; no result uses these as its main input.",
+ "APLD3": ["2027-12-31", "Applied Digital's August 2026 10-Q says only that the building reaches full service in calendar year 2027.", "https://www.sec.gov/Archives/edgar/data/0001144879/000114487926000059/apld-20260831.htm"],
+ "APLD2": ["2027-11-30", "An industry primer, citing Barclays, has rent starting between October 2026 and November 2027. The company says full capacity in early 2027.", "https://www.crefc.org/common/uploaded%20files/Research/CREFC_Data_Center_Primer_Second_Edition_Nov2026.pdf"],
+ "APLD4": ["2028-03-31", "The company gives early 2028 for the whole campus. The bond funds only the first of two buildings.", "https://www.enr.com/articles/64529-149b-financing-lined-up-for-meta-leased-ai-campus-in-louisiana"],
+ "MERIDIAN": ["2028-03-31", "A site tracker has the full lease starting in late 2027 or early 2028.", "https://measuredai.substack.com/p/anthropic-data-centers"],
+ "DDC01": ["2027-12-31", "A developer told local press that one building would open in late 2027.", "https://www.grpva.com/news/two-new-data-centers-on-vacated-site-in-chesterfield-county/"]
+}

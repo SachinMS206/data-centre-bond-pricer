@@ -193,6 +193,27 @@ def main():
     a.legend(loc="upper center", ncol=4, frameon=False)
     save(f, a, "11_unseen_bonds", h, left=.03, bottom=.75)
 
+    x = load("late")
+    r = load("unseen")["refit_all"]
+    full, lean = r["all_three"], r["tenant_delay"]
+    bars = [("Main result", full["low"][2], full["high"][2], full["numbers"][2]), ("Resampling whole owners", *x["owner_range"], x["delay"]),
+            ("Leaving out any one owner", x["owners"]["delay_low"][1], x["owners"]["delay_high"][1], None), ("Leaving out any one tenant", x["tenants"]["delay_low"][1], x["tenants"]["delay_high"][1], None),
+            ("Latest dates anyone gives", None, None, x["dates"]["all five"]["all three"]["delay"]), ("Leaving debt out", lean["low"][2], lean["high"][2], lean["numbers"][2])][::-1]
+    h = 4.6
+    f, a = start("The cost of delay holds up in these five tests", "Extra yield in bp for each year a site is unfinished, 22 bonds. Dots are estimates, lines are ranges.", h)
+    for i, (n, lo, hi, mid) in enumerate(bars):
+        c = GREY if n == "Leaving debt out" else BLUE
+        if lo is not None:
+            a.plot([lo, hi], [i, i], color=c, lw=7, alpha=.45 if mid else 1, solid_capstyle="round")
+        if mid is not None:
+            a.plot(mid, i, "o", color=c, ms=11)
+        a.text((hi or mid) + 9, i, f"{mid:.0f}bp" + (f" ({lo:.0f} to {hi:.0f})" if lo else "") if mid else f"{lo:.0f} to {hi:.0f}bp", va="center", fontsize=11)
+    a.set_yticks(range(len(bars)), [b[0] for b in bars])
+    a.set_xlim(0, 390)
+    a.set_ylim(-.6, len(bars) - .4)
+    a.grid(axis="x")
+    save(f, a, "12_stress_tests", h, left=.25)
+
 
 if __name__ == "__main__":
     main()
