@@ -203,5 +203,7 @@ def test_unseen_bonds_use_frozen_numbers_and_failure_is_quoted():
     b, m = json.loads((ROOT / "study/attack.json").read_text())["four"]["builder"], json.loads((ROOT / "study/today.json").read_text())
     assert unseen.V5 == pytest.approx((b["base"], b["share"], b["delay"], b["debt"]), rel=1e-6)
     assert unseen.V4 == pytest.approx((m["base"], m["share"], m["cost"]), rel=1e-6)
-    assert x["winner"] == "version 4" and "The version with debt failed" in text
+    assert len(x["rows"]) == 5 and "My search had missed two" in text
+    f = x["refit_all"]["all_three"]
+    assert f"costs {f['numbers'][2]:.0f}bp with debt included (90% range {f['low'][2]:.0f} to {f['high'][2]:.0f}bp)" in text
     assert "**{:.0f}bp** | **{:.0f}bp** | **{:.0f}bp**".format(*(x["miss_bp"][k] for k in ("version 4", "version 5", "average"))) in text

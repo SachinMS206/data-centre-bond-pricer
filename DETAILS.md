@@ -2,22 +2,38 @@
 
 The short version is in [README.md](README.md). This page has every check, result and limit.
 
-AI data centres are being built with bonds that rely on one tenant each. This project prices 23 of them, about $107bn, across Nvidia, Microsoft, Google, Amazon, Meta, Oracle and CoreWeave.
+AI data centres are being built with bonds that rely on one tenant each. This project prices 28 of them, about $118bn, across Nvidia, Microsoft, Google, Amazon, Meta, Oracle and CoreWeave.
 
-## The test on three unseen bonds
+## The test on five bonds it was not fitted on
 
-Rules first, in [PREREGISTRATION.md](PREREGISTRATION.md). I checked the full holdings of seven State Street bond funds, and these were the only single-site data-centre bonds I had not used.
+Rules first, in [PREREGISTRATION.md](PREREGISTRATION.md). The test came in two rounds. I first said Zenith Arc, SE Cosmos and Raylan were the only unused single-site bonds in seven State Street funds. That was wrong: my name search missed DDC 01 and Yondr. I corrected the list and fixed their inputs before running the model on them, then read every secured bond in those files due in 2030 or later by eye. I had already seen all five prices, though not what the model made of them.
 
 | Bond | Tenant | Pays | Tenant and delay | With debt | Average of others |
 |---|---|---|---|---|---|
 | Zenith Arc | Jane Street | 773bp | 710bp | 661bp | 451bp |
 | SE Cosmos | SoftBank | 596bp | 593bp | 741bp | 451bp |
 | Raylan | Anthropic, Google-backed | 552bp | 569bp | 505bp | 451bp |
-| **Average miss** | | | **28bp** | **101bp** | **189bp** |
+| DDC 01 | CoreWeave | 795bp | 536bp | 648bp | 451bp |
+| Yondr JK 1 | Oracle | 616bp | 793bp | 714bp | 451bp |
+| **Average miss, all five** | | | **104bp** | **110bp** | **215bp** |
+| First three only | | | 28bp | 101bp | 189bp |
+| Last two only | | | 218bp | 123bp | 254bp |
 
-Using the tenant alone missed by 208bp. The debt version did worst on SE Cosmos, which has heavy debt but whose rent starts on a fixed date even if the site is late. Counting that as no delay would bring the debt version to 589bp, but I only noticed it while collecting the terms, so it does not count.
+Using the tenant alone missed by 203bp on all five, and beat the tenant-and-delay version on the last two (196bp against 218bp). The debt version did worst on SE Cosmos, which has heavy debt but whose rent starts on a fixed date even if the site is late. Counting that as no delay would bring the debt version to 589bp, but I only noticed it while collecting the terms, so it does not count.
 
-Fitting all 20 bonds together gives 194bp for a year of delay and 15bp for debt, with an 84% fit.
+**Weak inputs.** Yondr's finish date is known only as 2028, so the rule used the end of the year. With mid-2028, tenant and delay gives 663bp, much closer to the 616bp it pays. Finishing DDC 01 three months later gives 601bp, and using a developer's late-2027 date gives 686bp. Both are still well short of 795bp. An earlier version of the model had already priced DDC 01's September sale (listed there as Digital Drive), so it was not wholly new to the project. I first entered CoreWeave's 1,194bp swap for it, then corrected that to the 965bp used for every other CoreWeave bond. The correction made the miss larger. Yondr's tenant comes from a press summary, and Jane Street's own spread dates from August.
+
+**Fitted to all 22 bonds**, reported only:
+
+| Model | A year of delay (90% range) | $1m more debt per MW (90% range) | Fit | Miss on a bond left out |
+|---|---|---|---|---|
+| Average only | – | – | – | 178bp |
+| Tenant only | – | – | 22% | 168bp |
+| Tenant and delay | 229bp (168 to 300) | – | 70% | 106bp |
+| Tenant and debt | – | 33bp (24 to 47) | 68% | 113bp |
+| Tenant, delay and debt | 148bp (80 to 223) | 20bp (9 to 31) | 81% | 91bp |
+
+**Does the tenant matter more when a site is further from opening?** Press reports of Morgan Stanley's research say so. I could not confirm it: the effect could be positive or negative, and adding it made misses on left-out bonds worse (98bp against 91bp).
 
 ## With debt added
 
@@ -39,7 +55,7 @@ Fitting all 20 bonds together gives 194bp for a year of delay and 15bp for debt,
 - **Credit ratings do not explain it.** The 17 bonds sit between BB+ and BB-. Ratings alone explain 4% of the differences and miss by 176bp, worse than guessing the average. The two Nvidia bonds average between BB+ and BB and pay 707bp, while the other 15 average about BB- and pay 417bp. Added to the full model, ratings cut the cost of delay only to 143bp and make the average miss slightly worse, 84bp against 81bp. Some ratings are from the sale and may have changed (`data/ratings.json`).
 - **Above the historical record.** Moody's found that about 1.4% of project loans defaulted in each of their first three years, and those failing during construction recovered 70%. At that recovery, 149bp fits about one site in 20 failing every year, close to four times the record. Investors always charge more than average losses, so this shows fear in the price. It does not prove the price is wrong.
 
-This is version 5. It was found on 22 December, after seeing every price here, and it lost to the simpler version on the three unseen bonds.
+This is version 5. It was found on 22 December, after seeing every price here, and it roughly tied with the simpler version on the five test bonds.
 
 ## The simpler version, which won the test
 

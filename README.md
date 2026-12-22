@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml)
 
-AI data centres are being built with bonds that rely on one tenant each. I priced 23 of them, about $107bn, to find out what investors are really being paid for. **The answer is lateness, not just the tenant.**
+AI data centres are being built with bonds that rely on one tenant each. I priced 28 of them, about $118bn, to find out what investors are really being paid for. **The answer is lateness, not just the tenant.**
 
 ```mermaid
 flowchart LR
@@ -18,23 +18,27 @@ flowchart LR
 
 **A year of delay costs roughly 150 to 260bp**, as much as a tenant with 500 to 1,000bp more credit risk. Two versions of the model set that range:
 
-| Version | Spread equals | Fits 17 bonds | Miss on 3 unseen bonds |
+| Version | Spread equals | Fits 17 bonds | Miss on 5 other bonds |
 |---|---|---|---|
-| **Tenant and delay** | 176bp + 0.26 × tenant's spread + 257bp × years late | 74% | **28bp** |
-| Tenant, delay and debt | 213bp + 0.29 × tenant's spread + 149bp × years late + 22bp × extra debt | 84% | 101bp |
-| Average of other bonds | – | – | 189bp |
+| **Tenant and delay** | 176bp + 0.26 × tenant's spread + 257bp × years late | 74% | **104bp** |
+| Tenant, delay and debt | 213bp + 0.29 × tenant's spread + 149bp × years late + 22bp × extra debt | 84% | 110bp |
+| Average of other bonds | – | – | 215bp |
 
 Years late means years until the building is finished. Extra debt is each $1m per megawatt above a typical site.
 
-## The test on bonds it had never seen
+## The test on bonds it was not fitted on
 
-I published the rules, then priced the only three data-centre bonds in the fund files that I had never used. **The delay model missed by 28bp on average. Ignoring delay missed by 189bp or more.** The version with debt failed. Three bonds is a small test, and Jane Street's own spread dates from August.
+I froze both versions, saved the rules, then priced five bonds that neither had been fitted on. **With delay, the average miss was 104 to 110bp. Without it, 203 to 215bp.** So counting lateness roughly halved the error.
 
-![Three unseen bonds](charts/11_unseen_bonds.png)
+**A correction:** I first tested three bonds, got a 28bp miss, and said they were the only ones left. They were not. My search had missed two, and the simpler model did badly on both (218bp). The five-bond result is the one that counts.
+
+![Five other bonds](charts/11_unseen_bonds.png)
+
+Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% range 80 to 223bp) and 229bp without it.
 
 ## I tried to break it
 
-- **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. That fits the 17 bonds better but failed on the three new ones, so debt is a maybe.
+- **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. On the five test bonds the two versions roughly tied, so debt probably matters but I cannot say how much.
 - **Is it the credit rating?** No. Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more.
 - **Is it the dates I chose?** With debt included, builders' targets give 149bp and contract deadlines give 135bp.
 - **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them, and more than 100bp a year in 260.
@@ -47,6 +51,10 @@ I published the rules, then priced the only three data-centre bonds in the fund 
 ![What each bond pays for](charts/01_what_you_are_paid_for.png)
 
 ![Price of delay](charts/02_price_of_delay.png)
+
+## Who else has looked at this
+
+I was not the first to link lateness to these spreads. Morgan Stanley's research, as reported in the press, points to weak tenants and long building times. [Charon's Ledger](https://creditinvesting.substack.com/p/how-to-trade-the-ai-boom-in-credit) scored project debt by judgement in December and found spreads tracked delivery more closely than the payer. What I add is a cost per year from actual dates, tested on bonds the model had not used. I have not found that elsewhere.
 
 ## What makes lateness dangerous
 
@@ -89,12 +97,12 @@ flowchart LR
     A[Version 2<br/>beat simple rules<br/>on ten bonds] --> B[Version 3<br/>passed a clean test<br/>on six unseen bonds]
     B --> C[Failed on<br/>December prices]
     C --> E[Misses followed<br/>how late sites were]
-    E --> F[Version 4<br/>adds delay] --> H[Priced three<br/>unseen bonds<br/>28bp average miss]
+    E --> F[Version 4<br/>adds delay] --> H[Five other bonds<br/>error roughly halved<br/>by counting delay]
     H --> G[Live test<br/>to 30 June 2027]
 ```
 
 - **Rules first:** the clean tests were written down before the results, in [PREREGISTRATION.md](PREREGISTRATION.md).
-- **Not yet proven:** both versions were built after seeing the 17 prices. The three-bond test is the only clean one for delay so far.
+- **Not yet proven:** both versions were built after seeing the 17 prices. The five-bond test is the only one on other bonds, and I had already seen their prices when I set its rules.
 - **Biggest weakness:** prices are fund valuations, not trades. Several finish dates are also estimates.
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it.

@@ -96,3 +96,7 @@ Written on 22 December 2026, before running any version of the model on them.
 **Weak inputs, named before the result:** Yondr's finish date is known only as 2028, so the rule gives 31 December 2028. I will also show 30 June 2028. DDC 01 uses May 2027, and I will also show three months later.
 
 **Reported whatever happens:** the average miss on these two, and on all five unseen bonds together. The five-bond figure replaces the three-bond one as the headline test.
+
+**Result, same day:** on these two bonds, version 4 missed by 218bp, version 5 by 123bp, the tenant alone by 196bp and the average by 254bp. On all five, version 4 missed by 104bp, version 5 by 110bp, the tenant alone by 203bp and the average by 215bp. The 28bp headline and "adding debt failed" are both withdrawn. What stands is that including delay roughly halved the miss. No frozen number was changed.
+
+**Two corrections after the first run:** I had entered CoreWeave's 1,194bp swap for DDC 01, but every CoreWeave bond in the fit uses 965bp, so I changed it. That made the five-bond misses worse (92 to 104bp, and 97 to 110bp). I also found that an earlier version had priced DDC 01's September sale, listed as Digital Drive with a finish of December 2027. So these are bonds the frozen versions were not fitted on, not bonds the project had never touched. The finish date committed above stays; the later one would have shrunk the miss.

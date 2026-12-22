@@ -179,7 +179,7 @@ def main():
 
     h = 4.6
     u = load("unseen")
-    f, a = start("The delay model missed three unseen bonds by 28bp on average", "Extra yield in bp, 21 December 2026. The rules were published before the test. Adding debt made it worse.", h)
+    f, a = start("Counting lateness halved the error on five other bonds", "Extra yield in bp, 21 December 2026. Average miss: 104bp and 110bp with delay, 215bp for the average of other bonds.", h)
     r = list(u["rows"].values())
     x = np.arange(len(r))
     for i, (key, c, n) in enumerate(((None, INK, "What it pays"), ("version 4", BLUE, "Tenant and delay"), ("version 5", ORANGE, "Tenant, delay and debt"), ("average", GREY, "Average of other bonds"))):
@@ -187,7 +187,7 @@ def main():
         a.bar(x + (i - 1.5) * .2, v, .18, color=c, label=n)
         for j, y in zip(x, v):
             a.text(j + (i - 1.5) * .2, y + 10, f"{y:.0f}", ha="center", fontsize=11)
-    a.set_xticks(x, [z["name"] for z in r], fontsize=12)
+    a.set_xticks(x, [z["name"].replace(" (", "\n(") for z in r], fontsize=12)
     a.set_yticks([])
     a.set_ylim(0, 960)
     a.legend(loc="upper center", ncol=4, frameon=False)
