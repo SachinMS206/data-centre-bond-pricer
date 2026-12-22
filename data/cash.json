@@ -1,0 +1,153 @@
+{
+ "about": "reserve_m: cash the contract requires once building is finished, $m, or 'one payment' where it says the next interest plus repayment. window: months the contract allows to find a new tenant before default, then the longest extension. rent: [total contract $m, years] or [starting rent $m, 1]. margin: share of rent left after site costs. repay: yearly repayment implied by the contract's reserve (one interest plus one repayment), used here in place of the earlier estimate.",
+ "APLD1": {
+  "reserve_m": 177,
+  "window": [
+   6,
+   12
+  ],
+  "rent": [
+   7000,
+   15
+  ],
+  "source": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001493152-25-012458/0001493152-25-012458.pdf"
+ },
+ "APLD2": {
+  "reserve_m": 148,
+  "window": [
+   6,
+   12
+  ],
+  "rent": [
+   5000,
+   15
+  ],
+  "source": "https://constructionreviewonline.com/applied-digital-polaris-forge-2-25-mw-ready-5b-lease/"
+ },
+ "APLD3": {
+  "reserve_m": 81,
+  "window": [
+   6,
+   12
+  ],
+  "rent": [
+   4000,
+   15
+  ],
+  "source": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001493152-25-012458/0001493152-25-012458.pdf"
+ },
+ "APLD4": {
+  "reserve_m": 78,
+  "window": [
+   6,
+   null
+  ],
+  "rent": [
+   3750,
+   15
+  ],
+  "source": "https://www.louisianapoliticaltimes.com/article/929755433-applied-digital-reports-fiscal-fourth-quarter-and-full-year-2026-results"
+ },
+ "CIPHER": {
+  "reserve_m": 110,
+  "rent": [
+   9000,
+   20
+  ],
+  "source": "https://www.sotkn.com/stack/ai-data-centers/what-does-cipher-mining-do/"
+ },
+ "BLACKPEARL": {
+  "reserve_m": 130,
+  "rent": [
+   5500,
+   15
+  ],
+  "source": "https://www.sotkn.com/stack/ai-data-centers/what-does-cipher-mining-do/"
+ },
+ "STINGRAY": {
+  "reserve_m": 45,
+  "rent": [
+   2000,
+   15
+  ],
+  "source": "https://www.sotkn.com/stack/ai-data-centers/what-does-cipher-mining-do/",
+  "repay": [
+   5.11,
+   0
+  ]
+ },
+ "WULF": {
+  "reserve_m": 265
+ },
+ "FLASH": {
+  "reserve_m": 90,
+  "rent": [
+   9500,
+   25
+  ],
+  "source": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001104659-25-102858/0001104659-25-102858.pdf"
+ },
+ "CORZ": {
+  "reserve_m": "one payment",
+  "window": [
+   6,
+   12
+  ],
+  "rent": [
+   10200,
+   12
+  ],
+  "margin": 0.8,
+  "source": "https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000013/q2fy26earningsdeck728am.htm"
+ },
+ "GALAXY": {
+  "reserve_m": "one payment",
+  "window": [
+   6,
+   12
+  ],
+  "rent": [
+   10400,
+   15
+  ],
+  "source": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000079/closing8-kxex41indenture.htm"
+ },
+ "CSDC": {
+  "reserve_m": 100,
+  "rent": [
+   6600,
+   20
+  ],
+  "source": "https://finance.yahoo.com/technology/ai/articles/cleanspark-lands-6-6b-ai-160330714.html",
+  "repay": [
+   0.92,
+   0
+  ]
+ },
+ "SOUTHVALLEY": {
+  "rent": [
+   397,
+   1
+  ],
+  "source": "https://measuredai.substack.com/p/nvidia-nevada-data-centers"
+ },
+ "PERURIDGE": {
+  "rent": [
+   470,
+   1
+  ],
+  "source": "https://measuredai.substack.com/p/nvidia-nevada-data-centers"
+ },
+ "ELKGROVE": {
+  "reserve_m": "one payment",
+  "rent": [
+   2200,
+   15
+  ],
+  "source": "https://startupfortune.com/coreweaves-ai-boom-is-becoming-a-junk-bond-story/"
+ },
+ "EDGED": {
+  "reserve_m": "one payment",
+  "source": "https://ca.marketscreener.com/news/fitch-expects-to-rate-edged-compute-llc-and-its-senior-secured-notes-bb-exp-outlook-stable-ce7f59dbd988f126"
+ }
+}

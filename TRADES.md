@@ -2,64 +2,64 @@
 
 Draft of 22 December 2026, on 21 December prices. Results are points per 100 of the bond bought, over six months, after assumed costs: 1 point per bond round trip and 0.25 to borrow a bond.
 
-## The draft trade: buy Nvidia's landlord, sell CoreWeave's
+## The call: no trade yet
 
-**Buy 100 Fleet Peru Ridge at 81.7. Sell 93 Galaxy Helios II at 88.7.**
+I tested six ideas. None makes money on average once trading costs are paid. One is close, and there is a price at which I would do it.
 
-Both campuses finish in the first half of 2028, so delay risk largely cancels. What is left is the tenant: Nvidia against CoreWeave. The market pays only 109bp for that difference. It paid 156bp in August and 217bp in October. The tenants' own spreads differ by 891bp, and across 17 bonds the market charges a bit over a quarter of a tenant's spread, which would make about 250bp.
+## First on the list: Oracle's landlord against CoreWeave's
 
-Exit rights point the same way. Nvidia cannot leave for lateness before April 2032, after the bond matures. CoreWeave can leave once delays pass 180 days.
+**Buy $10m of APLD ComputeCo 2 at 91.7. Sell $9.3m of APLD ComputeCo 3 at 91.5.**
+
+This is the cleanest pair in the market, because almost everything matches except the tenant.
+
+| | ComputeCo 2 | ComputeCo 3 |
+|---|---|---|
+| Landlord | Applied Digital | Applied Digital |
+| Tenant | Oracle, 374bp | CoreWeave, 965bp |
+| Price | 91.7 | 91.5 |
+| Coupon, maturity | 6.75%, March 2031 | 7.00%, June 2031 |
+| Finish | Early 2027 (estimate) | June 2027 (estimate) |
+| Debt per megawatt | $10.8m | $10.6m |
+| Rent cover on a new loan at today's yield | 1.6x | 1.6x |
+| Pays over risk-free | 459bp | 471bp |
+
+**The market charges 12bp for CoreWeave over Oracle.** The model suggests about 165bp. The gap was 75bp at the end of October.
 
 | What happens by June 2027 | Points |
 |---|---|
-| CoreWeave defaults: Peru Ridge 75, Galaxy 45 | +30.5 |
-| CoreWeave defaults: Peru Ridge 70, Galaxy 60 | +11.5 |
-| Gap widens to 250bp | +1.3 |
-| Gap widens to 200bp | -0.1 |
-| Nothing changes | -2.6 |
-| Gap closes to zero | -5.6 |
-| Nevada power trouble, Peru Ridge 200bp wider | -8.0 |
-| Nevada project fails, Peru Ridge worth 50 | -35.2 |
+| CoreWeave defaults, its landlord's bond worth 60, Oracle's 88 | +23.3 |
+| CoreWeave defaults, its landlord's bond worth 75, Oracle's 88 | +9.4 |
+| Gap widens to 165bp | +2.3 |
+| Oracle's site finishes, its bond tightens 100bp | +0.8 |
+| Gap returns to 75bp | -0.3 |
+| Nothing changes | -2.0 |
+| Gap reverses to -100bp | -5.2 |
+| Oracle defaults, its landlord's bond worth 60, CoreWeave's 88 | -30.6 |
 
-**What it really is:** a bet on CoreWeave trouble that costs about 2.6 points to hold for six months. It breaks even if the chance of a CoreWeave default in that time is about 8%, with the first default outcome above. CoreWeave's own bonds imply about 8%. So it is fairly priced on default alone. The edge has to come from the gap widening too.
+**Why not do it now.** Market spreads imply about an 8% chance that CoreWeave defaults within six months and 3% for Oracle. Weighting the outcomes by those odds, the trade loses 0.6 points on average if CoreWeave's site would sell for $6m a megawatt, and 2.0 at $8m. Trading costs are about 2.0 points, so it is roughly fair before costs.
 
-## What it really rests on
+- **Do it if:** Oracle's landlord pays about 50bp more than CoreWeave's. That is about 60bp better than today, enough to cover the costs.
+- **Risk:** each 1bp change in the gap is worth about $3,200 on $10m.
+- **Get out:** gap below -100bp, or Oracle disputes this lease.
+- **Take profit:** gap above 165bp.
+- **What could make 12bp right:** Oracle is one notch above junk at S&P, and has sent another landlord a force majeure notice, which can delay when rent starts. A cut to junk could force funds to sell.
 
-If CoreWeave defaults, what matters is what Galaxy's site would sell for. With Peru Ridge at 75:
+## Withdrawn
 
-| Galaxy sells for, per MW | Galaxy bond worth | The pair makes |
-|---|---|---|
-| $6m | 45 | +30.9 |
-| $8m | 59 | +17.0 |
-| $10m | 74 | +3.2 |
-| $12m | 89 | -10.6 |
+**Peru Ridge (Nvidia) against Galaxy (CoreWeave).** It looked like a strong tenant for almost no extra cost. But Peru Ridge owes $23.0m a megawatt, about twice most others, and its rent would not cover interest on a new loan at today's yield. The strong tenant came with the weakest repayment plan.
 
-It stops paying above about $10.5m a megawatt. TeraWulf guides to $8m to $10m a megawatt to build its own site, and AI sites can cost much more. **If you think a half-built Galaxy is worth $12m a megawatt, do not do this trade.**
+**Galaxy against APLD ComputeCo 3.** It looked cheap until delay was priced. Then it was close to fair.
 
-Peru Ridge carries $23.0m of debt per megawatt against Galaxy's $13.5m, so if the Nevada project itself failed, a sale at $10m a megawatt would return only 43. The Nvidia lease protects the bond. The site does not.
-
-And 90% of the Nvidia bonds held by the US funds in `study/holders.csv` sit with funds that also own CoreWeave landlords, so both sides could fall together in a sell-off.
-
-## Risk and exits
-
-- **Size and risk:** $10m of Peru Ridge against $9.3m of Galaxy. Each 1bp change in the gap is worth about $3,000.
-- **Get out:** gap below 50bp, or Nevada's temporary power plan is dropped.
-- **Take profit:** gap above 250bp.
-- **First date to watch:** Nevada's regulator must rule on NV Energy's supply plan by 31 December 2026.
-- **Biggest risk:** power. Full grid supply at Peru Ridge is not due until 2030, and that may be exactly what the market is charging for.
-
-## Withdrawn: Galaxy against Applied Digital's third bond
-
-An earlier draft said Galaxy was mispriced because it paid 364bp more than a bond with the same tenant. That was wrong. When I added a price for delay, read from the other bonds, Galaxy came within 0.6 points of fair value. The extra pay is what the market charges every late building. `live/track.csv` still follows it, so the mistake stays visible.
+`live/track.csv` still follows both, so the mistakes stay visible.
 
 ## Looked at and passed
 
-- **Prime Elk Grove against APLD ComputeCo.** Both CoreWeave, both finished, yet Elk Grove pays 163bp more, up from 82bp in August. If the gap goes back, the trade makes only 0.6 points after costs.
-- **Applied Digital's Meta bond against CleanSpark's.** Needs a 94% chance that Louisiana approves a power deal. A decision is due by March 2027: look again then.
-- **Oracle-leased bond plus Oracle default protection.** Held flat while the bond alone lost 5.5 points, but the extra pay is now at its lowest month-end reading since March.
+- **Prime Elk Grove against APLD ComputeCo.** Both CoreWeave, both finished, 163bp apart. If the gap goes back to August's 82bp, it makes only 0.6 points.
+- **Applied Digital's Meta bond against CleanSpark's.** Needs a 94% chance that Louisiana approves a power deal by June. Look again after the vote, due by March 2027.
+- **ComputeCo 2 plus Oracle default protection.** Held flat through the sell-off, but standing still now loses 0.8 points.
 
 ## Limits
 
 Prices are fund valuations, not quotes. Trading costs, borrowing and values after a default are assumptions. Not investment advice.
 
-Sources: [Nvidia's Nevada leases](https://measuredai.substack.com/p/nvidia-nevada-data-centers), [S&P on Galaxy's lease](https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3599839), [Louisiana docket](https://signaldata.org/la/data-centers/projects/applied-digital-delta-forge-1/).
+Sources: [Oracle's rating and force majeure](https://www.therhodiehouse.com/p/oracle-orcl-credit-structure-and), [Nvidia's Nevada leases](https://measuredai.substack.com/p/nvidia-nevada-data-centers), [S&P on Galaxy's lease](https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3599839), [Louisiana docket](https://signaldata.org/la/data-centers/projects/applied-digital-delta-forge-1/).

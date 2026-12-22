@@ -25,10 +25,13 @@ Pricing each bond from the other 16 misses by 3.2 points on average. Guessing th
 
 - **Where the losses came from.** Fifteen bonds lost $2.2bn between 31 August and 21 December. About $1.5bn was the price of delay, $0.5bn tenants' credit and $0.4bn rates and time. The base premium gave back $0.4bn, and $0.2bn is unexplained.
 - **Who owns them.** 585 US funds report $9.7bn. 327 of them own five or more of these bonds, and 90% of the Nvidia bonds they hold sit with funds that also own CoreWeave landlords. Trouble at CoreWeave can reach Nvidia's bonds through selling alone. Filings cover about a quarter of the bonds.
+- **How long the cash lasts.** Fourteen contracts require a cash reserve. Once a site is finished, it covers 5 to 7.5 months of payments, usually six. The six Applied Digital, Core Scientific and Galaxy contracts give six months to replace a lost tenant before default. So the money and the deadline run out together.
+- **The 2030 and 2031 wall.** All 17 bonds come due between October 2030 and December 2031, with 83% of the debt still owed: $34.9bn, of which $15.2bn falls in one quarter, Q2 2031.
+- **Who could refinance.** At today's yields, rent after costs would cover interest on the debt left at 12 of the 14 sites with known rent. **The two that fail are Nvidia's**, at 0.89 and 0.92 times. That is the best reason I have found for an Nvidia-backed bond trading near 82.
 - **What you would get back.** Peru Ridge owes $23.0m for each megawatt and South Valley $19.0m, against $5.6m to $13.5m elsewhere. At a sale value of $10m a megawatt, Peru Ridge returns 43 and Galaxy 74.
 - **What to watch.** `data/calendar.json` lists the dates that could move each bond.
 
-None of this is fitted, so none of it adds to the risk of finding patterns by luck.
+Rent is assumed to rise 3% a year and leave 90% after costs (80% for Core Scientific). None of this is fitted, so none of it adds to the risk of finding patterns by luck.
 
 ## What finish date is the market expecting?
 
@@ -80,9 +83,9 @@ If delay went back to its August price, they would gain $2.1bn.
 
 Not better than a guess, so far. For four bonds priced between July and December 2026, using the nearest fit without that bond, it missed the launch spread by 86bp on average. The plain average of other bonds missed by 89bp. Digital Drive's terms are partly estimated.
 
-## The trade
+## The trade: none yet
 
-**Buy Nvidia-leased Peru Ridge, sell CoreWeave-leased Galaxy.** Both finish in 2028, but the market pays only 109bp for the difference in tenant. It is a view on what Galaxy's half-built site is worth: in a CoreWeave default it pays only if that is below about $10.5m a megawatt. [TRADES.md](TRADES.md) has the numbers, and the earlier trade this model proved wrong.
+I tested six ideas, and none makes money on average after trading costs. First on the list is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It is roughly fair before costs, so I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
 
 ## What it leaves out
 
@@ -101,7 +104,7 @@ Not better than a guess, so far. For four bonds priced between July and December
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk holders page_data; do python study/$f.py; done
+for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders page_data; do python study/$f.py; done
 python -m pytest
 ```
 

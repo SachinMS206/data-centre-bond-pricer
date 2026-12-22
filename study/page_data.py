@@ -28,13 +28,16 @@ def main():
              ["Version 4, 21 bonds, not a clean test", v["model"], v["peer"]]]
     desk, hold = load("desk"), load("holders")
     own, rec = pd.read_csv(ROOT / "study/holders.csv").head(6), pd.read_csv(ROOT / "study/recovery.csv")
+    cov = pd.read_csv(ROOT / "study/cash.csv")
+    cov, cov2 = cov.dropna(subset=["cover"]).sort_values("cover"), cov.dropna(subset=["months"]).sort_values("months")
     im = load("implied_dates")
     z = pd.read_csv(ROOT / "study/implied_dates.csv")
     z = z[(z.date == TEST) & (z.guided > TEST)].sort_values("extra_years", ascending=False)
     late = [[raw[r.bond]["name"], T[raw[r.bond]["tenant"]], r.guided, r.implied, round(12 * r.extra_years)] for r in z.itertuples()]
-    trade = [(n, round(x, 1)) for n, x in load("trades")["nevada"]["scenarios"]]
+    trade = [(n, round(x, 1)) for n, x in load("trades")["main"]["scenarios"]]
     data = dict(asof=TEST, bonds=bonds, curve=[c.years.tolist(), c.df.tolist()], model=[m["base"], m["share"], m["cost"]], ranges=m["ranges"],
-                desk=desk, holders=hold, own=[[raw[r.bond]["name"], r.top, round(r.top3_pct_of_found), round(r.found_pct)] for r in own.itertuples()],
+                desk=desk, cash=load("cash"), cover=[[r.name, round(r.cover, 2), round(r.break_even_rate, 1), round(r.yield_pct, 1)] for r in cov.itertuples(index=False)],
+                months=[[r.name, round(r.months, 1)] for r in cov2.itertuples(index=False)], holders=hold, own=[[raw[r.bond]["name"], r.top, round(r.top3_pct_of_found), round(r.found_pct)] for r in own.itertuples()],
                 sites=[[r.name, round(r.debt_per_mw, 2), r.price] for r in rec.itertuples(index=False)], calendar=json.loads((ROOT / "data/calendar.json").read_text()),
                 tests=tests, trade=trade, cost=[[x["date"], x["cost"], x["low"], x["high"], x["explained"]] for x in im["over_time"]],
                 late=late, power=[[x["date"], x["power"], x["power_low"], x["power_high"]] for x in load("power")["by_date"]], error=im["typical_error_years"])

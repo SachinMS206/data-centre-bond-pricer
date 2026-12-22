@@ -53,6 +53,61 @@
    ]
   ]
  },
+ "main": {
+  "gap": 12.356796137588105,
+  "ratio": 0.9267202448130872,
+  "carry6": -0.026822162573965302,
+  "long_price": 91.669,
+  "short_price": 91.464,
+  "target": 165,
+  "history": {
+   "2026-06-30": 38,
+   "2026-07-31": 23,
+   "2026-08-31": 12,
+   "2026-09-30": 72,
+   "2026-10-30": 72,
+   "2026-10-31": 75,
+   "2026-12-21": 12
+  },
+  "scenarios": [
+   [
+    "Nothing changes",
+    -2.0405893444448284
+   ],
+   [
+    "Gap returns to October's 75bp",
+    -0.2555979134749389
+   ],
+   [
+    "Gap widens to 165bp, the model's tenant difference",
+    2.309581437638466
+   ],
+   [
+    "Oracle site finishes, its bond tightens 100bp",
+    0.8417587644710776
+   ],
+   [
+    "Both 100bp wider",
+    -2.006758206210793
+   ],
+   [
+    "Gap reverses to -100bp",
+    -5.247994829568135
+   ],
+   [
+    "CoreWeave defaults: Oracle's landlord 88, CoreWeave's 75",
+    9.403299642012344
+   ],
+   [
+    "CoreWeave defaults: Oracle's landlord 88, CoreWeave's 60",
+    23.304103314208657
+   ],
+   [
+    "Oracle defaults: its landlord 60, CoreWeave's 88",
+    -30.644063540557784
+   ]
+  ]
+ },
  "elk": {
   "gap": -163.3379303330147,
   "ratio": 1.09630238279681,

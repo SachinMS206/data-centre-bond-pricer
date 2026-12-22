@@ -1,6 +1,6 @@
 """Daily record, from live/prices.csv. The entry lines are fixed on 21 December 2026 and must not be edited.
 
-1. Two pair trades in points, before costs and funding: the live draft and the one that was withdrawn.
+1. Three pair trades in points, before costs and funding: the draft and the two that were withdrawn.
 2. Do bonds the model called cheap beat the ones it called expensive? Ranking: study/today.csv.
 """
 import csv
@@ -9,7 +9,8 @@ import pathlib
 
 HERE = pathlib.Path(__file__).parent
 START = "2026-12-21"
-TRADES = {"peru_ridge_v_galaxy": ("PERURIDGE", 81.733, 6.5, "GALAXY", 88.709, 9.875, 0.93),
+TRADES = {"apld2_v_apld3": ("APLD2", 91.669, 6.75, "APLD3", 91.464, 7.0, 0.93),
+          "peru_ridge_v_galaxy_withdrawn": ("PERURIDGE", 81.733, 6.5, "GALAXY", 88.709, 9.875, 0.93),
           "galaxy_v_apld3_withdrawn": ("GALAXY", 88.709, 9.875, "APLD3", 91.464, 7.0, 0.95)}
 CHEAP = ["PERURIDGE", "ELKGROVE", "APLD2", "SOUTHVALLEY", "GALAXY"]
 DEAR = ["CSDC", "EDGED", "APLD3", "BLACKPEARL", "APLD1"]

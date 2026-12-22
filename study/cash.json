@@ -1,0 +1,27 @@
+{
+ "face_bn": 41.999,
+ "due_bn": 34.8525448,
+ "share_left_pct": 82.98422533869852,
+ "by_quarter_bn": {
+  "2030Q4": 6.115044749999999,
+  "2031Q1": 6.86640625,
+  "2031Q2": 15.207181,
+  "2031Q3": 3.15,
+  "2031Q4": 3.513912800000001
+ },
+ "months_range": [
+  4.782950953917898,
+  7.509513742071881
+ ],
+ "months_median": 5.999166898083866,
+ "bonds_with_reserve": 14,
+ "cover_tested": 14,
+ "below_one": [
+  "Fleet Peru Ridge",
+  "Fleet South Valley"
+ ],
+ "below_1_2": [
+  "Fleet Peru Ridge",
+  "Fleet South Valley"
+ ]
+}

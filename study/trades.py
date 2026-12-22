@@ -149,6 +149,16 @@ def main():
     res["nevada"] = dict(k, scenarios=rows)
     print("NEVADA", k)
     print(*[f"  {n}: {v:+.1f}" for n, v in rows], sep="\n")
+    h = 12.4
+    k, rows = pair("APLD2", "APLD3",
+                   [("Nothing changes", 0, 0), ("Gap returns to October's 75bp", 0.5 * (h - 75), 0.5 * (75 - h)),
+                    ("Gap widens to 165bp, the model's tenant difference", 0.5 * (h - 165), 0.5 * (165 - h)),
+                    ("Oracle site finishes, its bond tightens 100bp", -100, 0), ("Both 100bp wider", 100, 100), ("Gap reverses to -100bp", 0.5 * (h + 100), -0.5 * (h + 100))],
+                   [("CoreWeave defaults: Oracle's landlord 88, CoreWeave's 75", 88, 75), ("CoreWeave defaults: Oracle's landlord 88, CoreWeave's 60", 88, 60),
+                    ("Oracle defaults: its landlord 60, CoreWeave's 88", 60, 88)], 165)
+    res["main"] = dict(k, scenarios=rows)
+    print("MAIN", k)
+    print(*[f"  {n}: {v:+.1f}" for n, v in rows], sep="\n")
     k, rows = pair("ELKGROVE", "APLD1", [("Gap returns to August's 82bp", 82 - 163.3, 0), ("Nothing changes", 0, 0)], [], 82)
     res["elk"] = dict(k, scenarios=rows)
     print("ELK", *[f"  {n}: {v:+.1f}" for n, v in rows], sep="\n")

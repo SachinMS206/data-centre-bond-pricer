@@ -41,11 +41,11 @@ def test_capture_reads_a_holdings_sheet():
 
 
 def test_trade_numbers_quoted_match_study():
-    t = json.loads((ROOT / "study/trades.json").read_text())["nevada"]
+    t = json.loads((ROOT / "study/trades.json").read_text())["main"]
     text = (ROOT / "TRADES.md").read_text()
     for name, v in t["scenarios"]:
         assert f"{v:+.1f} |" in text, name
-    assert t["gap"] == pytest.approx(109, abs=0.5)
+    assert t["gap"] == pytest.approx(12, abs=0.5)
 
 
 def test_frozen_numbers_and_rankings_have_not_moved():
@@ -54,7 +54,7 @@ def test_frozen_numbers_and_rankings_have_not_moved():
     spec.loader.exec_module(m)
     order = pd.read_csv(ROOT / "study/today.csv").sort_values("cheap_bp", ascending=False).bond.tolist()
     assert m.CHEAP == order[:5] and sorted(m.DEAR) == sorted(order[-5:])
-    entry = {"PERURIDGE": 81.733, "GALAXY": 88.709, "APLD3": 91.464}
+    entry = {"PERURIDGE": 81.733, "GALAXY": 88.709, "APLD3": 91.464, "APLD2": 91.669}
     assert all(m.pnl(n, m.START, entry) == 0 for n in m.TRADES)
 
 
@@ -90,3 +90,15 @@ def test_recovery_is_value_over_debt():
     r = pd.read_csv(ROOT / "study/recovery.csv").set_index("bond")
     assert r.at_10["GALAXY"] == pytest.approx(100 * 10 / (3500 / 260), abs=0.02)
     assert (r.filter(like="at_").max() <= 100).all()
+
+
+def test_cash_numbers_quoted():
+    c, text = json.loads((ROOT / "study/cash.json").read_text()), (ROOT / "README.md").read_text()
+    assert f"${c['due_bn']:.1f}bn, of which ${c['by_quarter_bn']['2031Q2']:.1f}bn" in text
+    assert c["below_one"] == ["Fleet Peru Ridge", "Fleet South Valley"] and c["cover_tested"] == 14
+    assert sum(c["by_quarter_bn"].values()) == pytest.approx(c["due_bn"], abs=0.01)
+
+
+def test_average_trade_result_quoted():
+    d, text = json.loads((ROOT / "study/desk.json").read_text()), (ROOT / "TRADES.md").read_text()
+    assert f"loses {-d['average_result']['6']:.1f} points on average" in text and f"and {-d['average_result']['8']:.1f} at $8m" in text

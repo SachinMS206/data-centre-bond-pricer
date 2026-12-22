@@ -59,12 +59,17 @@ def main():
     size = att.bond.map(lambda b: raw[b]["size"]) / 1e5
     cols = ["rates_and_time", "base", "tenant", "delay", "other"]
     out = {"loss_bn": float(att.dollars_bn.sum()), "loss_by_cause_bn": {c: float((att[c] * size).sum()) for c in cols}, "bonds": len(att)}
-    ratio = json.loads((ROOT / "study/trades.json").read_text())["nevada"]["ratio"]
-    out["ticket"] = {"PERURIDGE": risk(t, raw, dfs, "PERURIDGE", 10), "GALAXY": risk(t, raw, dfs, "GALAXY", -10 * ratio)}
-    cost = 1 + ratio + 0.25 * ratio + 1.328                                             # trading, borrow and carry, from trades.py
-    d = rec.set_index("bond").debt_per_mw
-    out["galaxy_value_where_trade_breaks_even"] = float(t.price.GALAXY - (cost + t.price.PERURIDGE - 75) / ratio)
-    out["pair_if_coreweave_defaults"] = {v: float(75 - t.price.PERURIDGE - ratio * (min(100, 100 * v / d.GALAXY) - t.price.GALAXY) - cost) for v in (4, 6, 8, 10, 12)}
+    m = json.loads((ROOT / "study/trades.json").read_text())["main"]
+    ratio, still = m["ratio"], dict(map(tuple, m["scenarios"]))["Nothing changes"]
+    out["ticket"] = {"APLD2": risk(t, raw, dfs, "APLD2", 10), "APLD3": risk(t, raw, dfs, "APLD3", -10 * ratio)}
+    d = rec.set_index("bond").debt_per_mw.APLD3
+    cost = 1 + ratio + 0.25 * ratio - m["carry6"]
+    pays = lambda v: float(88 - t.price.APLD2 - ratio * (min(100, 100 * v / d) - t.price.APLD3) - cost)  # noqa: E731
+    out["pair_if_coreweave_defaults"] = {v: pays(v) for v in (4, 6, 8, 10, 12)}
+    out["site_value_where_trade_breaks_even"] = float(d / 100 * (t.price.APLD3 - (cost + t.price.APLD2 - 88) / ratio))
+    p_cw, p_or = (t.tenant_bp[b] / 1e4 / 0.6 / 2 for b in ("APLD3", "APLD2"))
+    out["six_month_default_chance"] = {"CoreWeave": float(p_cw), "Oracle": float(p_or)}
+    out["average_result"] = {v: float(p_cw * pays(v) + p_or * (60 - t.price.APLD2 - ratio * (88 - t.price.APLD3) - cost) + (1 - p_cw - p_or) * still) for v in (4, 6, 8)}
     rec.round(2).to_csv(ROOT / "study/recovery.csv", index=False)
     att.round(3).to_csv(ROOT / "study/attribution.csv", index=False)
     (ROOT / "study/desk.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
