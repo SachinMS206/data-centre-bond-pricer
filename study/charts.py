@@ -35,13 +35,15 @@ def save(f, a, name, h, left=.22, bottom=.62, top=1.05, right=.97):
 def main():
     OUT.mkdir(exist_ok=True)
     names = {k: short(v["name"]) for k, v in terms().items()}
-    t, m = pd.read_csv(ROOT / "study/today.csv"), load("today")
+    t = pd.read_csv(ROOT / "study/today.csv")
 
     h = 6.6
-    f, a = start("Late sites pay the most, even with the strongest tenants", "What the three numbers add up to for each bond, in bp over risk-free, 21 December 2026", h)
+    f, a = start("Bonds pay for lateness and debt, not just the tenant", "What the model adds up to for each bond, in bp over risk-free, 21 December 2026", h)
     d = t.sort_values("spread").reset_index(drop=True)
     left = np.zeros(len(d))
-    for v, c, n in ((np.full(len(d), m["base"]), GREY, "Base"), (m["share"] * d.tenant_bp, BLUE, "Tenant's credit"), (m["cost"] * d.years_left, ORANGE, "Delay")):
+    k = load("attack")
+    q = k["four"]["builder"]
+    for v, c, n in ((q["base"] + q["debt"] * d.bond.map(k["site_debt"]), GREY, "Debt on the site"), (q["share"] * d.tenant_bp, BLUE, "Tenant's credit"), (q["delay"] * d.years_left, ORANGE, "Delay")):
         a.barh(d.index, v, .62, left=left, color=c, label=n, edgecolor="white", linewidth=1.2)
         left += v
     a.scatter(d.spread, d.index, marker="|", s=230, color=INK, linewidth=2.6, label="What the bond pays", zorder=4)
@@ -51,16 +53,17 @@ def main():
     a.legend(loc="lower right", frameon=False)
     save(f, a, "01_what_you_are_paid_for", h, left=.285, bottom=.4)
 
-    h = 4.2
-    f, a = start("A year of delay costs three times what it did in August", "Extra yield for each year a site is unfinished, in bp. Thin lines show the 90% range.", h)
+    h = 4.4
+    f, a = start("Delay costs more than in August, but allowing for debt it has not tripled", "Extra yield for each year a site is unfinished, in bp. Leaving debt out makes the rise look bigger than it was.", h)
     o = load("implied_dates")["over_time"]
     x = np.arange(len(o))
-    a.bar(x, [r["cost"] for r in o], .5, color=[GREY] * (len(o) - 1) + [ORANGE])
-    a.vlines(x + .34, [r["low"] for r in o], [r["high"] for r in o], color=SOFT, linewidth=1.8)
-    for i, r in enumerate(o):
-        a.text(i, r["cost"] + 7, f"{r['cost']:.0f}", ha="center", fontsize=14)
+    for v, c, off, n in ((load("attack")["delay_with_debt"], ORANGE, -.18, "Allowing for debt"), ([r["cost"] for r in o], GREY, .18, "Ignoring debt")):
+        a.bar(x + off, v, .32, color=c, label=n)
+        for i, y in enumerate(v):
+            a.text(i + off, y + 5, f"{y:.0f}", ha="center", fontsize=12.5)
     a.set_xticks(x, [f"{dt.date.fromisoformat(r['date']):%-d %b}" for r in o], fontsize=12)
     a.set_yticks([])
+    a.legend(loc="upper left", frameon=False)
     save(f, a, "02_price_of_delay", h, left=.03, bottom=.4)
 
     h = 4.4
@@ -147,6 +150,17 @@ def main():
     a.grid(True, axis="x")
     a.legend(loc="upper center", bbox_to_anchor=(.42, -.12), ncol=4, frameon=False, handletextpad=.3, columnspacing=1.5)
     save(f, a, "08_when_tenants_can_leave", h, bottom=.95)
+
+    h = 4.6
+    g = np.sort(pd.read_csv(ROOT / "study/attack.csv").cost.to_numpy())
+    f, a = start(f"{(g > 0).sum()} of {len(g)} versions of the model say lateness costs money", "Cost of a year's delay in every version, smallest to largest, in bp", h)
+    a.axhline(0, color=INK, linewidth=1.2)
+    a.scatter(range(len(g)), g, s=16, color=[BLUE if v > 0 else ORANGE for v in g], linewidth=0, zorder=3)
+    a.axhline(q["delay"], color=SOFT, linewidth=1.2)
+    a.text(len(g) - 1, q["delay"] - 24, f"Main version, {q['delay']:.0f}bp", fontsize=11.5, ha="right")
+    a.set_xticks([])
+    a.grid(True, axis="y")
+    save(f, a, "09_every_version", h, left=.06, bottom=.25)
 
 
 if __name__ == "__main__":

@@ -58,3 +58,9 @@ Written after the clean test above and before these prices were pulled. Same fro
 **A warning against my own prediction 1:** on past dates, ranked with same-day prices only, the cheap third did worse than the dear third in three of four periods, by 4.3 points in total. I am leaving the prediction in place, but I now expect it could fail.
 
 **Contract dates, 22 December, found after the results:** the builder's targets for the two Nvidia sites are earlier than their contract deadlines. With contract deadlines the delay number is 161bp, not 257bp, and the fit is 84%, not 74%. The live predictions keep the original dates.
+
+# Fifth version: adding debt
+
+Found on 22 December 2026 after seeing every price here, by testing whether debt per megawatt, not lateness, explained version 4. Frozen numbers: base -19.7, tenant 0.293, delay 148.8bp a year, debt 21.64bp per $1m per megawatt (`study/attack.json`).
+
+**What would prove it:** on the first fund prices dated 30 June 2027 or later, version 5 with these numbers must miss by less on average than version 4 with its own (175.5, 0.2562, 256.9), after moving every spread by the average change since 21 December. Finish dates are updated only for announced changes. Version 4's predictions above still stand.

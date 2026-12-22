@@ -4,21 +4,33 @@ The short version is in [README.md](README.md). This page has every check, resul
 
 AI data centres are being built with bonds that rely on one tenant each. This project prices 23 of them, about $107bn, across Nvidia, Microsoft, Google, Amazon, Meta, Oracle and CoreWeave.
 
-## The answer: lateness, more than the tenant
+## The answer: lateness and debt, not just the tenant
 
-Three numbers explain 74% of the differences between 17 of these bonds on 21 December 2026:
+**spread = 213bp + 0.29 × the tenant's own spread + 149bp × years until finished + 22bp × debt per megawatt above $10.75m**
 
-**spread = 176bp + 0.26 × the tenant's own spread + 257bp for each year until the building is finished**
+| Model, 21 December, 17 bonds | A year of delay | $1m more debt per MW | Fit | Average miss on a bond left out |
+|---|---|---|---|---|
+| Average spread only | – | – | – | 170bp |
+| Tenant and delay | 257bp | – | 74% | 106bp |
+| Tenant and debt | – | 35bp | 75% | 102bp |
+| **Tenant, delay and debt** | **149bp** | **22bp** | **84%** | **81bp** |
+| The same, with contract dates for the Nvidia sites | 135bp | 7bp | 84% | 82bp |
 
-| Number | Value | 90% range |
-|---|---|---|
-| Base | 176bp | 104 to 242 |
-| Share of the tenant's spread | 0.26 | 0.17 to 0.36 |
-| Each year unfinished | 257bp | 161 to 352 |
+- **Lateness and debt overlap.** Their correlation is 0.67, so 17 bonds cannot separate them cleanly. The 90% ranges are 26 to 237bp for delay and 8 to 33bp for debt.
+- **Debt became important only in December.** On the four earlier dates, tenant and delay together beat tenant and debt together. Allowing for debt, a year of delay cost 123, 79, 98 and 161bp on those dates, then 149bp. So it has risen since August but has not tripled.
+- **Without the two Nvidia bonds** the full version gives 154bp for delay and 11bp for debt.
+- **280 versions:** builder or contract dates, five sets of bonds, five controls, two spread measures, two weightings and two ways of fitting. Delay costs money in 277 and more than 100bp in 260. The middle result is 221bp. The three that fail all use contract dates and debt, and give outliers less weight.
+- **Above the historical record.** Moody's found that about 1.4% of project loans defaulted in each of their first three years, and those failing during construction recovered 70%. At that recovery, 149bp fits about one site in 20 failing every year, close to four times the record. Investors always charge more than average losses, so this shows fear in the price. It does not prove the price is wrong.
 
-- **A year of delay costs as much as a tenant with 1,000bp more credit risk.**
-- **The price of delay has more than tripled since August:** 78bp on 31 August, 140bp on 31 October, 257bp on 21 December. The same three numbers explain 73% to 77% of the differences on every date.
-- **It is far above the historical record.** Moody's found that about 1.4% of project loans defaulted in each of their first three years, and those failing during construction recovered 70%. At that recovery, 257bp is what you would charge if about one site in 12 failed every year, six times the record. Investors always charge more than average losses, and AI sites are not toll roads, so this shows how much fear is in the price. It does not prove the price is wrong.
+This is version 5. It was found on 22 December, after seeing every price here, so it is not proven.
+
+## The simpler version used below
+
+Most of the work below was done first, with three numbers and no debt:
+
+**spread = 176bp + 0.26 × the tenant's own spread + 257bp × years until finished**
+
+The 90% ranges are 104 to 242, 0.17 to 0.36 and 161 to 352. It counts some of the effect of debt as delay, so read its delay figures as delay and debt together. That affects the implied finish dates, the split of losses and the dollar shocks. A six-month slip costs $1.6bn on this version and about $0.9bn on the fuller one. I kept it because the live predictions were fixed on it.
 
 Pricing each bond from the other 16 misses by 3.5 points on average. Guessing the average spread misses by 5.5.
 
@@ -33,7 +45,7 @@ Pricing each bond from the other 16 misses by 3.5 points on average. Guessing th
 | October | -0.2% | -0.4% |
 | 1 November to 21 December | -3.0% | +0.7% |
 
-Cheap lost in three of four periods. When a bond pays more than the model says, the market has usually known something. So I use the gap as a question to investigate, not a signal to buy. That is a large part of why there is no trade below.
+Cheap lost in three of four periods. Adding debt to the ranking does not rescue it: cheap still fell short in three of four, once by a hair. When a bond pays more than the model says, the market has usually known something. So I use the gap as a question to investigate, not a signal to buy. That is a large part of why there is no trade below.
 
 ## When can the tenant walk away?
 
@@ -50,7 +62,7 @@ Most leases let the tenant leave if the building is late enough. Usually the dat
 - **Two different risks share one price.** At Galaxy, six months of delay could cost the tenant itself. Nvidia's exits fall 30 days and almost a year after its bonds mature, so whoever refinances them takes on that risk.
 - **Galaxy is priced close to its exit date.** The gap is one month, and the reading is off by about six months on average, so I would not lean on it.
 - **Builders' targets run ahead of the contracts.** S&P gives 26 April 2029 for Peru Ridge's first 100 MW, close to the May 2029 its price implies. Using contract deadlines for full delivery at both Nvidia sites, a year of delay costs 161bp instead of 257bp, and the fit improves from 74% to 84%. The rise survives: 51bp on 31 August, 87bp on 31 October, 161bp on 21 December. At 161bp, the historical comparison is about one site in 18 failing each year, not one in 12.
-- **I have not switched the headline.** I found contract dates for only two of the 17 bonds, after seeing the results, and Peru Ridge's full deadline is the earliest it could be.
+- **Once debt is included, the choice of dates barely matters:** 149bp with builders' targets, 135bp with contract deadlines. I found contract dates for only two of the 17 bonds, and Peru Ridge's is the earliest it could be.
 
 `data/exits.json` has each source and marks every estimate. The S&P page would only load as a search extract, so check it before quoting it.
 
@@ -102,7 +114,7 @@ Data-centre high-yield bonds traded about $92bn from January to September 2026, 
 
 I tested six ideas, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It can probably be done: funds had lent out 34% of their ComputeCo 3 in August, so the bond can be borrowed. At half my assumed trading costs, the average result runs from +0.3 to -1.1 points, depending on what the site would sell for. That is still not a trade. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
 
-## How hard I tried to break the headline
+## How hard I tried to break the simpler version
 
 | Check | Cost of a year's delay |
 |---|---|
@@ -142,7 +154,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 | Version 3, five newer bonds, December | 5.17 | **5.06** | 7.34 | 5.12 |
 | Version 4, 21 bonds, not a clean test | **1.25** | 1.71 | 2.14 | 2.11 |
 
-**What is proven:** version 3 passed its clean test, winning 95% of resamples, on 11 prices. **What failed:** the December check. The misses followed how late each building was, which led to version 4. **What is not proven:** version 4 was built after seeing every price here. Its own tests are fixed and running in `live/`.
+**What is proven:** version 3 passed its clean test, winning 95% of resamples, on 11 prices. **What failed:** the December check. The misses followed how late each building was, which led to version 4. **What is not proven:** versions 4 and 5 were built after seeing every price here. Its own tests are fixed and running in `live/`.
 
 **New deals:** on four bonds priced since July, it missed the launch spread by 83bp on average, against 89bp for the plain average of other bonds. That is a tie.
 
@@ -165,7 +177,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

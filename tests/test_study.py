@@ -160,7 +160,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 8 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 9 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -172,10 +172,23 @@ def test_price_quality_quoted():
 
 def test_exit_dates_and_contract_result_quoted():
     x, text = json.loads((ROOT / "study/exits.json").read_text()), quoted()
-    assert f"about {x['contract_dates'][2]:.0f}bp a year" in text and f"fit to {100 * x['contract_dates'][3]:.0f}%" in text
+    assert f"a year of delay costs {x['contract_dates'][2]:.0f}bp instead of" in text and f"to {100 * x['contract_dates'][3]:.0f}%" in text
     r = {i["bond"]: i for i in x["rows"]}
     assert r["SOUTHVALLEY"]["after_maturity_days"] == 30 and 330 < r["PERURIDGE"]["after_maturity_days"] < 366
     assert all(r[b]["after_maturity_days"] < 0 and 5 < r[b]["room_months"] < 8 for b in ("GALAXY", "WULF", "EDGED"))
     assert {b: round(v) for b, v in x["days_to_sell_10m"].items()} == {"APLD2": 4, "APLD3": 6, "PERURIDGE": 2}
     o = {i["date"]: i["contract"] for i in x["over_time"]}
-    assert "tripled since August, from 51bp" in text and round(o["2026-08-31"]) == 51 and o["2026-12-21"] / o["2026-08-31"] > 3
+    assert "51bp on 31 August" in text and round(o["2026-08-31"]) == 51 and o["2026-12-21"] / o["2026-08-31"] > 3
+
+
+def test_debt_test_and_versions_quoted():
+    x, text = json.loads((ROOT / "study/attack.json").read_text()), quoted()
+    b, c = x["four"]["builder"], x["four"]["contract"]
+    base = b["base"] + b["debt"] * x["typical_debt"]
+    assert f"spread = {base:.0f}bp + {b['share']:.2f} ×" in text and f"{b['delay']:.0f}bp for each year" in text and f"{b['debt']:.0f}bp for each $1m" in text
+    assert f"contract deadlines give {c['delay']:.0f}bp" in text and "{:.0f} to {:.0f}bp".format(*x["both"]["delay_range"]) in text
+    assert f"I ran {x['versions']} versions" in text and f"in {x['positive']} of them" in text and f"in {x['above_100']}." in text
+    assert "123, 79, 98 and 161bp" in text and [round(v) for v in x["delay_with_debt"]] == [123, 79, 98, 161, 149]
+    assert f"about {1e4 * x['shuffled_share']:.0f} times in 10,000" in text
+    n = x["nevada"]["PERURIDGE"]
+    assert all(f"{n[k]:.0f}bp" in text for k in ("pays", "delay", "debt", "tenant"))

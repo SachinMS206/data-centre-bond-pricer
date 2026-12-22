@@ -1,0 +1,281 @@
+dates,sample,control,measure,weighted,absolute,cost
+builder,all,none,maturity,False,False,256.9
+builder,all,none,maturity,False,True,271.9
+builder,all,none,maturity,True,False,308.2
+builder,all,none,maturity,True,True,382.1
+builder,all,none,worst,False,False,261.8
+builder,all,none,worst,False,True,310.9
+builder,all,none,worst,True,False,314.9
+builder,all,none,worst,True,True,386.5
+builder,all,debt,maturity,False,False,148.8
+builder,all,debt,maturity,False,True,143.9
+builder,all,debt,maturity,True,False,153.5
+builder,all,debt,maturity,True,True,216.1
+builder,all,debt,worst,False,False,153.5
+builder,all,debt,worst,False,True,144.4
+builder,all,debt,worst,True,False,161.5
+builder,all,debt,worst,True,True,220.8
+builder,all,size,maturity,False,False,231.5
+builder,all,size,maturity,False,True,250.2
+builder,all,size,maturity,True,False,294.3
+builder,all,size,maturity,True,True,347.3
+builder,all,size,worst,False,False,238.2
+builder,all,size,worst,False,True,298.8
+builder,all,size,worst,True,False,302.0
+builder,all,size,worst,True,True,363.8
+builder,all,coupon,maturity,False,False,256.8
+builder,all,coupon,maturity,False,True,264.6
+builder,all,coupon,maturity,True,False,307.8
+builder,all,coupon,maturity,True,True,368.4
+builder,all,coupon,worst,False,False,261.6
+builder,all,coupon,worst,False,True,309.2
+builder,all,coupon,worst,True,False,314.1
+builder,all,coupon,worst,True,True,388.8
+builder,all,life,maturity,False,False,268.2
+builder,all,life,maturity,False,True,259.5
+builder,all,life,maturity,True,False,335.3
+builder,all,life,maturity,True,True,372.2
+builder,all,life,worst,False,False,270.2
+builder,all,life,worst,False,True,301.2
+builder,all,life,worst,True,False,338.2
+builder,all,life,worst,True,True,378.2
+builder,no Nvidia,none,maturity,False,False,180.0
+builder,no Nvidia,none,maturity,False,True,212.4
+builder,no Nvidia,none,maturity,True,False,214.2
+builder,no Nvidia,none,maturity,True,True,217.9
+builder,no Nvidia,none,worst,False,False,185.6
+builder,no Nvidia,none,worst,False,True,212.4
+builder,no Nvidia,none,worst,True,False,222.2
+builder,no Nvidia,none,worst,True,True,240.2
+builder,no Nvidia,debt,maturity,False,False,153.8
+builder,no Nvidia,debt,maturity,False,True,135.5
+builder,no Nvidia,debt,maturity,True,False,164.9
+builder,no Nvidia,debt,maturity,True,True,135.7
+builder,no Nvidia,debt,worst,False,False,158.2
+builder,no Nvidia,debt,worst,False,True,135.9
+builder,no Nvidia,debt,worst,True,False,173.0
+builder,no Nvidia,debt,worst,True,True,149.5
+builder,no Nvidia,size,maturity,False,False,174.9
+builder,no Nvidia,size,maturity,False,True,220.3
+builder,no Nvidia,size,maturity,True,False,202.6
+builder,no Nvidia,size,maturity,True,True,220.9
+builder,no Nvidia,size,worst,False,False,181.8
+builder,no Nvidia,size,worst,False,True,221.5
+builder,no Nvidia,size,worst,True,False,211.8
+builder,no Nvidia,size,worst,True,True,222.6
+builder,no Nvidia,coupon,maturity,False,False,173.1
+builder,no Nvidia,coupon,maturity,False,True,218.6
+builder,no Nvidia,coupon,maturity,True,False,209.1
+builder,no Nvidia,coupon,maturity,True,True,298.9
+builder,no Nvidia,coupon,worst,False,False,179.9
+builder,no Nvidia,coupon,worst,False,True,218.6
+builder,no Nvidia,coupon,worst,True,False,218.0
+builder,no Nvidia,coupon,worst,True,True,311.4
+builder,no Nvidia,life,maturity,False,False,165.2
+builder,no Nvidia,life,maturity,False,True,214.0
+builder,no Nvidia,life,maturity,True,False,206.0
+builder,no Nvidia,life,maturity,True,True,214.3
+builder,no Nvidia,life,worst,False,False,166.0
+builder,no Nvidia,life,worst,False,True,214.0
+builder,no Nvidia,life,worst,True,False,207.3
+builder,no Nvidia,life,worst,True,True,214.3
+builder,no CoreWeave,none,maturity,False,False,292.4
+builder,no CoreWeave,none,maturity,False,True,354.8
+builder,no CoreWeave,none,maturity,True,False,336.0
+builder,no CoreWeave,none,maturity,True,True,389.8
+builder,no CoreWeave,none,worst,False,False,297.0
+builder,no CoreWeave,none,worst,False,True,362.6
+builder,no CoreWeave,none,worst,True,False,342.8
+builder,no CoreWeave,none,worst,True,True,397.8
+builder,no CoreWeave,debt,maturity,False,False,49.7
+builder,no CoreWeave,debt,maturity,False,True,62.8
+builder,no CoreWeave,debt,maturity,True,False,44.9
+builder,no CoreWeave,debt,maturity,True,True,59.0
+builder,no CoreWeave,debt,worst,False,False,52.6
+builder,no CoreWeave,debt,worst,False,True,79.7
+builder,no CoreWeave,debt,worst,True,False,51.4
+builder,no CoreWeave,debt,worst,True,True,69.7
+builder,no CoreWeave,size,maturity,False,False,253.4
+builder,no CoreWeave,size,maturity,False,True,341.7
+builder,no CoreWeave,size,maturity,True,False,324.9
+builder,no CoreWeave,size,maturity,True,True,446.8
+builder,no CoreWeave,size,worst,False,False,260.7
+builder,no CoreWeave,size,worst,False,True,352.7
+builder,no CoreWeave,size,worst,True,False,332.9
+builder,no CoreWeave,size,worst,True,True,453.0
+builder,no CoreWeave,coupon,maturity,False,False,285.4
+builder,no CoreWeave,coupon,maturity,False,True,350.5
+builder,no CoreWeave,coupon,maturity,True,False,314.6
+builder,no CoreWeave,coupon,maturity,True,True,394.8
+builder,no CoreWeave,coupon,worst,False,False,289.6
+builder,no CoreWeave,coupon,worst,False,True,387.9
+builder,no CoreWeave,coupon,worst,True,False,320.1
+builder,no CoreWeave,coupon,worst,True,True,394.2
+builder,no CoreWeave,life,maturity,False,False,336.2
+builder,no CoreWeave,life,maturity,False,True,379.4
+builder,no CoreWeave,life,maturity,True,False,392.5
+builder,no CoreWeave,life,maturity,True,True,433.1
+builder,no CoreWeave,life,worst,False,False,338.0
+builder,no CoreWeave,life,worst,False,True,385.8
+builder,no CoreWeave,life,worst,True,False,396.4
+builder,no CoreWeave,life,worst,True,True,431.4
+builder,no finished sites,none,maturity,False,False,274.0
+builder,no finished sites,none,maturity,False,True,292.1
+builder,no finished sites,none,maturity,True,False,316.6
+builder,no finished sites,none,maturity,True,True,381.9
+builder,no finished sites,none,worst,False,False,277.1
+builder,no finished sites,none,worst,False,True,325.6
+builder,no finished sites,none,worst,True,False,321.3
+builder,no finished sites,none,worst,True,True,389.6
+builder,no finished sites,debt,maturity,False,False,97.4
+builder,no finished sites,debt,maturity,False,True,26.7
+builder,no finished sites,debt,maturity,True,False,78.5
+builder,no finished sites,debt,maturity,True,True,25.8
+builder,no finished sites,debt,worst,False,False,98.3
+builder,no finished sites,debt,worst,False,True,36.9
+builder,no finished sites,debt,worst,True,False,81.7
+builder,no finished sites,debt,worst,True,True,39.5
+builder,no finished sites,size,maturity,False,False,239.3
+builder,no finished sites,size,maturity,False,True,315.1
+builder,no finished sites,size,maturity,True,False,298.5
+builder,no finished sites,size,maturity,True,True,346.7
+builder,no finished sites,size,worst,False,False,243.2
+builder,no finished sites,size,worst,False,True,315.1
+builder,no finished sites,size,worst,True,False,303.6
+builder,no finished sites,size,worst,True,True,362.7
+builder,no finished sites,coupon,maturity,False,False,273.6
+builder,no finished sites,coupon,maturity,False,True,258.8
+builder,no finished sites,coupon,maturity,True,False,316.9
+builder,no finished sites,coupon,maturity,True,True,391.8
+builder,no finished sites,coupon,worst,False,False,276.8
+builder,no finished sites,coupon,worst,False,True,287.5
+builder,no finished sites,coupon,worst,True,False,321.4
+builder,no finished sites,coupon,worst,True,True,401.1
+builder,no finished sites,life,maturity,False,False,296.2
+builder,no finished sites,life,maturity,False,True,366.0
+builder,no finished sites,life,maturity,True,False,348.6
+builder,no finished sites,life,maturity,True,True,372.0
+builder,no finished sites,life,worst,False,False,297.0
+builder,no finished sites,life,worst,False,True,375.0
+builder,no finished sites,life,worst,True,False,350.7
+builder,no finished sites,life,worst,True,True,378.1
+builder,firm dates,none,maturity,False,False,320.1
+builder,firm dates,none,maturity,False,True,383.7
+builder,firm dates,none,maturity,True,False,367.7
+builder,firm dates,none,maturity,True,True,384.4
+builder,firm dates,none,worst,False,False,326.8
+builder,firm dates,none,worst,False,True,388.0
+builder,firm dates,none,worst,True,False,377.0
+builder,firm dates,none,worst,True,True,401.5
+builder,firm dates,debt,maturity,False,False,196.9
+builder,firm dates,debt,maturity,False,True,163.8
+builder,firm dates,debt,maturity,True,False,231.7
+builder,firm dates,debt,maturity,True,True,226.1
+builder,firm dates,debt,worst,False,False,201.1
+builder,firm dates,debt,worst,False,True,168.2
+builder,firm dates,debt,worst,True,False,239.6
+builder,firm dates,debt,worst,True,True,232.1
+builder,firm dates,size,maturity,False,False,266.8
+builder,firm dates,size,maturity,False,True,342.8
+builder,firm dates,size,maturity,True,False,299.8
+builder,firm dates,size,maturity,True,True,295.7
+builder,firm dates,size,worst,False,False,277.1
+builder,firm dates,size,worst,False,True,358.3
+builder,firm dates,size,worst,True,False,312.6
+builder,firm dates,size,worst,True,True,324.3
+builder,firm dates,coupon,maturity,False,False,322.7
+builder,firm dates,coupon,maturity,False,True,374.9
+builder,firm dates,coupon,maturity,True,False,376.9
+builder,firm dates,coupon,maturity,True,True,387.8
+builder,firm dates,coupon,worst,False,False,328.3
+builder,firm dates,coupon,worst,False,True,392.6
+builder,firm dates,coupon,worst,True,False,384.8
+builder,firm dates,coupon,worst,True,True,393.8
+builder,firm dates,life,maturity,False,False,295.1
+builder,firm dates,life,maturity,False,True,382.5
+builder,firm dates,life,maturity,True,False,323.4
+builder,firm dates,life,maturity,True,True,312.7
+builder,firm dates,life,worst,False,False,297.5
+builder,firm dates,life,worst,False,True,383.4
+builder,firm dates,life,worst,True,False,325.4
+builder,firm dates,life,worst,True,True,321.2
+contract,all,none,maturity,False,False,161.2
+contract,all,none,maturity,False,True,180.1
+contract,all,none,maturity,True,False,162.0
+contract,all,none,maturity,True,True,179.5
+contract,all,debt,maturity,False,False,135.1
+contract,all,debt,maturity,False,True,126.5
+contract,all,debt,maturity,True,False,120.4
+contract,all,debt,maturity,True,True,125.3
+contract,all,size,maturity,False,False,156.7
+contract,all,size,maturity,False,True,177.6
+contract,all,size,maturity,True,False,154.9
+contract,all,size,maturity,True,True,137.0
+contract,all,coupon,maturity,False,False,164.0
+contract,all,coupon,maturity,False,True,190.5
+contract,all,coupon,maturity,True,False,165.5
+contract,all,coupon,maturity,True,True,157.4
+contract,all,life,maturity,False,False,157.7
+contract,all,life,maturity,False,True,172.2
+contract,all,life,maturity,True,False,157.5
+contract,all,life,maturity,True,True,158.5
+contract,no CoreWeave,none,maturity,False,False,157.7
+contract,no CoreWeave,none,maturity,False,True,150.2
+contract,no CoreWeave,none,maturity,True,False,157.6
+contract,no CoreWeave,none,maturity,True,True,149.7
+contract,no CoreWeave,debt,maturity,False,False,210.1
+contract,no CoreWeave,debt,maturity,False,True,185.7
+contract,no CoreWeave,debt,maturity,True,False,161.6
+contract,no CoreWeave,debt,maturity,True,True,-25.7
+contract,no CoreWeave,size,maturity,False,False,151.8
+contract,no CoreWeave,size,maturity,False,True,137.7
+contract,no CoreWeave,size,maturity,True,False,150.5
+contract,no CoreWeave,size,maturity,True,True,140.1
+contract,no CoreWeave,coupon,maturity,False,False,159.3
+contract,no CoreWeave,coupon,maturity,False,True,154.8
+contract,no CoreWeave,coupon,maturity,True,False,153.8
+contract,no CoreWeave,coupon,maturity,True,True,132.4
+contract,no CoreWeave,life,maturity,False,False,158.2
+contract,no CoreWeave,life,maturity,False,True,155.4
+contract,no CoreWeave,life,maturity,True,False,158.4
+contract,no CoreWeave,life,maturity,True,True,138.7
+contract,no finished sites,none,maturity,False,False,157.8
+contract,no finished sites,none,maturity,False,True,180.1
+contract,no finished sites,none,maturity,True,False,157.6
+contract,no finished sites,none,maturity,True,True,155.7
+contract,no finished sites,debt,maturity,False,False,106.0
+contract,no finished sites,debt,maturity,False,True,-2.6
+contract,no finished sites,debt,maturity,True,False,58.4
+contract,no finished sites,debt,maturity,True,True,-29.5
+contract,no finished sites,size,maturity,False,False,148.5
+contract,no finished sites,size,maturity,False,True,177.3
+contract,no finished sites,size,maturity,True,False,149.6
+contract,no finished sites,size,maturity,True,True,137.7
+contract,no finished sites,coupon,maturity,False,False,162.1
+contract,no finished sites,coupon,maturity,False,True,192.0
+contract,no finished sites,coupon,maturity,True,False,162.4
+contract,no finished sites,coupon,maturity,True,True,156.1
+contract,no finished sites,life,maturity,False,False,157.4
+contract,no finished sites,life,maturity,False,True,184.3
+contract,no finished sites,life,maturity,True,False,156.6
+contract,no finished sites,life,maturity,True,True,136.7
+contract,firm dates,none,maturity,False,False,178.8
+contract,firm dates,none,maturity,False,True,154.8
+contract,firm dates,none,maturity,True,False,177.2
+contract,firm dates,none,maturity,True,True,154.9
+contract,firm dates,debt,maturity,False,False,161.9
+contract,firm dates,debt,maturity,False,True,130.9
+contract,firm dates,debt,maturity,True,False,201.9
+contract,firm dates,debt,maturity,True,True,176.7
+contract,firm dates,size,maturity,False,False,171.2
+contract,firm dates,size,maturity,False,True,137.9
+contract,firm dates,size,maturity,True,False,161.1
+contract,firm dates,size,maturity,True,True,127.6
+contract,firm dates,coupon,maturity,False,False,181.0
+contract,firm dates,coupon,maturity,False,True,165.3
+contract,firm dates,coupon,maturity,True,False,182.8
+contract,firm dates,coupon,maturity,True,True,166.7
+contract,firm dates,life,maturity,False,False,166.5
+contract,firm dates,life,maturity,False,True,155.5
+contract,firm dates,life,maturity,True,False,153.7
+contract,firm dates,life,maturity,True,True,139.4

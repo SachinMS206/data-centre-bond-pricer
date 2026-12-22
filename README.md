@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml)
 
-AI data centres are being built with bonds that rely on one tenant each. I priced 23 of them, about $107bn, to find out what investors are really being paid for. **The answer is lateness, more than the tenant.**
+AI data centres are being built with bonds that rely on one tenant each. I priced 23 of them, about $107bn, to find out what investors are really being paid for. **The answer is lateness and debt, not just the tenant.**
 
 ```mermaid
 flowchart LR
@@ -16,17 +16,28 @@ flowchart LR
 
 ## The result
 
-**spread = 176bp + 0.26 × the tenant's own spread + 257bp for each year until the building is finished**
+**spread = 213bp + 0.29 × the tenant's own spread + 149bp for each year until the building is finished + 22bp for each $1m of debt per megawatt above a typical site**
 
-These three numbers explain 74% of the differences between 17 bonds on 21 December 2026. A year of delay costs as much as a tenant with 1,000bp more credit risk.
+These explain 84% of the differences between 17 bonds on 21 December 2026. A year of delay costs as much as a tenant with about 500bp more credit risk.
 
 ![What each bond pays for](charts/01_what_you_are_paid_for.png)
 
-The price of delay has more than tripled since August. It now fits about one site in 12 failing every year, six times the historical record for project loans.
+**Why an Nvidia-backed bond pays 726bp:** at Peru Ridge, Nvidia's own credit explains 22bp, delay about 202bp and heavy debt about 265bp.
+
+## I tried to break it
+
+**My first headline was too high.** I started with 257bp for a year of delay. Then I tested a rival explanation: the late sites also carry the most debt. In December, debt explained the bonds as well as lateness did. With both in the model, delay costs 149bp, and its 90% range is wide: 26 to 237bp.
 
 ![Price of delay](charts/02_price_of_delay.png)
 
-**The exact number depends on which dates you trust.** I use builders' own targets. Using contract deadlines for the two Nvidia sites, the only ones I could find, cuts the cost of delay to about 161bp a year and improves the fit to 84%. It has still tripled since August, from 51bp. Lateness still matters most, but investors seem to read the contract, not the target.
+**What survived:**
+- **The finish dates I used:** builders' targets give 149bp and contract deadlines give 135bp.
+- **Every other reasonable choice:** I ran 280 versions, changing the dates, bonds, controls and method. Delay costs money in 277 of them, and more than 100bp a year in 260.
+- **Luck:** with debt kept in, shuffled finish dates match the result about 14 times in 10,000.
+
+![Every version of the model](charts/09_every_version.png)
+
+**What did not survive:** the claim that the price of delay had tripled since August. And lateness and debt overlap, so 17 bonds cannot say exactly how much belongs to each.
 
 ## What makes lateness dangerous
 
@@ -69,13 +80,13 @@ flowchart LR
     A[Version 2<br/>beat simple rules<br/>on ten bonds] --> B[Version 3<br/>passed a clean test<br/>on six unseen bonds]
     B --> C[Failed on<br/>December prices]
     C --> E[Misses followed<br/>how late sites were]
-    E --> F[Version 4<br/>adds delay<br/>not yet proven]
-    F --> G[Live test<br/>to 30 June 2027]
+    E --> F[Version 4<br/>adds delay] --> H[Version 5<br/>adds debt<br/>not yet proven]
+    H --> G[Live test<br/>to 30 June 2027]
 ```
 
 - **Rules first:** the clean tests were written down before the results, in [PREREGISTRATION.md](PREREGISTRATION.md).
 - **Not proven:** the current version was built after seeing these prices.
-- **Biggest weakness:** prices are fund valuations, not trades. The unfinished bonds would have to be marked about 3 points too low to halve the cost of delay. Several finish dates are also estimates.
+- **Biggest weakness:** prices are fund valuations, not trades. Several finish dates are also estimates.
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it.
 
