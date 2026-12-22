@@ -4,21 +4,40 @@ AI data centres are being built with bonds that rely on one tenant each. This pr
 
 ## The answer: lateness, more than the tenant
 
-Three numbers explain 78% of the differences between 17 of these bonds on 21 December 2026:
+Three numbers explain 76% of the differences between 17 of these bonds on 21 December 2026:
 
-**spread = 133bp + 0.32 × the tenant's own spread + 300bp for each year until the building is finished**
+**spread = 159bp + 0.28 × the tenant's own spread + 267bp for each year until the building is finished**
 
 | Number | Value | 90% range |
 |---|---|---|
-| Base | 133bp | 81 to 191 |
-| Share of the tenant's spread | 0.32 | 0.24 to 0.39 |
-| Each year unfinished | 300bp | 193 to 381 |
+| Base | 159bp | 97 to 220 |
+| Share of the tenant's spread | 0.28 | 0.19 to 0.38 |
+| Each year unfinished | 267bp | 174 to 362 |
 
 - **A year of delay costs as much as a tenant with 950bp more credit risk.**
-- **The market changed its mind in the autumn.** The two Nvidia-leased bonds fell to about 81 while Nvidia's own credit barely moved. Their buildings finish in 2028 and full power comes later.
+- **The price of delay has more than tripled since August.** A year unfinished cost 80bp on 31 August, 147bp on 31 October and 267bp on 21 December. The same three numbers explain 73% to 77% of the differences on every date.
+- **It may really be about power.** The two Nvidia-leased bonds in Nevada fell to about 81 while Nvidia's own credit barely moved. Counting them as unfinished until full grid power arrives lifts what is explained from 76% to 85%.
 - **CoreWeave's landlords are priced to do better than its own creditors.** If a CoreWeave default were the only risk, holders of its four landlord bonds in `study/breakeven.csv` would be pricing in a loss of at most 23% to 52%, against the usual 60% for unsecured debt.
 
-Pricing each bond from the other 16 misses by 2.8 points on average. Guessing the average spread misses by 5.5.
+Pricing each bond from the other 16 misses by 3.2 points on average. Guessing the average spread misses by 5.5.
+
+## What finish date is the market expecting?
+
+Turned around, a bond's price implies when its site will open. `study/implied_dates.py` does this for every bond, using only the others.
+
+On 21 December the market priced Peru Ridge about 11 months behind its April 2028 guidance, and South Valley about 6. On 31 October it priced Edged about 10 months late, the most of any bond. On 25 November rating agencies confirmed its Chicago site had slipped. One case is not proof, the news may have reached bondholders earlier, and the reading is typically off by about five months because it treats everything the model misses as lateness.
+
+## How hard I tried to break the headline
+
+| Check | Cost of a year's delay |
+|---|---|
+| As reported | 267bp |
+| Only bonds with confirmed dates (9) | 310bp |
+| Dates wrong by about three months at random | 192 to 282bp |
+| Without CoreWeave's bonds | 322bp |
+| Without Nvidia's bonds | 192bp |
+| Also allowing for deal size, coupon, life or a Texas site | 239 to 277bp |
+| Finish dates shuffled at random | matched 4 times in 10,000 |
 
 ## How the model got here
 
@@ -40,7 +59,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ## What it leaves out
 
-- power dates, which can fall well after the buildings are finished
+- power dates in the main fit, which uses building dates
 - the issuer's right to repay early, and differences between guarantees
 - tenants with no traded credit, such as Anthropic and Jane Street
 - 2042 to 2049 bonds are priced off five-year tenant risk
@@ -55,7 +74,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-for f in run select_model autumn_test sector_model clean_test december_new delay_model today breakeven trades page_data; do python study/$f.py; done
+for f in run select_model autumn_test sector_model clean_test december_new delay_model implied_dates today breakeven trades page_data; do python study/$f.py; done
 python -m pytest
 ```
 

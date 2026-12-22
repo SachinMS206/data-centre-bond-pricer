@@ -115,11 +115,17 @@
   ],
   "repay_from": null,
   "built": "2027-12-31",
-  "notes": "CoreWeave leases 72 of 114 MW and Alibaba the rest. Chicago slipped to 2028 in November; the earlier date is used.",
+  "notes": "CoreWeave leases 72 of 114 MW and Alibaba the rest. On 25 November 2026 the Chicago site slipped from late 2027 to Q2 2028.",
   "estimated": [
    "repayment rate"
   ],
   "contract": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3548533",
-  "timing": "https://dataphoenix.info/news/fitch-edged-compute-chicago-power-delay-rating-watch"
+  "timing": "https://dataphoenix.info/news/fitch-edged-compute-chicago-power-delay-rating-watch",
+  "revised": [
+   [
+    "2026-11-25",
+    "2028-06-30"
+   ]
+  ]
  }
 }

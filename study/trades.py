@@ -141,7 +141,7 @@ def main():
     res = {}
     g = 109.0
     k, rows = pair("PERURIDGE", "GALAXY",
-                   [("Gap widens to 200bp", 0.5 * (g - 200), 0.5 * (200 - g)), ("Gap widens to 285bp, the model's tenant difference", 0.5 * (g - 285), 0.5 * (285 - g)),
+                   [("Gap widens to 200bp", 0.5 * (g - 200), 0.5 * (200 - g)), ("Gap widens to 250bp, the model's tenant difference", 0.5 * (g - 250), 0.5 * (250 - g)),
                     ("Nothing changes", 0, 0), ("Both 100bp wider", 100, 100), ("Gap closes to zero", g / 2, -g / 2),
                     ("Nevada power trouble: Peru Ridge +200bp", 200, 0)],
                    [("CoreWeave defaults: Peru Ridge 75, Galaxy 45", 75, 45), ("CoreWeave defaults: Peru Ridge 70, Galaxy 60", 70, 60),

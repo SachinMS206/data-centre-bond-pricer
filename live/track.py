@@ -11,8 +11,8 @@ HERE = pathlib.Path(__file__).parent
 START = "2026-12-21"
 TRADES = {"peru_ridge_v_galaxy": ("PERURIDGE", 81.733, 6.5, "GALAXY", 88.709, 9.875, 0.93),
           "galaxy_v_apld3_withdrawn": ("GALAXY", 88.709, 9.875, "APLD3", 91.464, 7.0, 0.95)}
-CHEAP = ["PERURIDGE", "APLD2", "ELKGROVE", "SOUTHVALLEY", "FLASH"]
-DEAR = ["CSDC", "APLD3", "BLACKPEARL", "APLD1", "MERIDIAN"]
+CHEAP = ["PERURIDGE", "ELKGROVE", "APLD2", "SOUTHVALLEY", "GALAXY"]
+DEAR = ["CSDC", "EDGED", "APLD3", "BLACKPEARL", "APLD1"]
 
 
 def pnl(name, day, p):

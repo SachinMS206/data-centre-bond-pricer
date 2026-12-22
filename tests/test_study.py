@@ -1,3 +1,4 @@
+import dataclasses
 import importlib.util
 import pathlib
 import subprocess
@@ -11,18 +12,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def test_page_matches_model():
-    from delay_model import everything
+    from implied_dates import finish, terms
+    from run import D, load
+
+    from tenant_spread.model import clean_price
     s = (ROOT / "docs/index.html").read_text()
     data = json.loads(re.search(r"/\*DATA\*/(.*?)/\*END\*/", s, re.S)[1])
     js = re.search(r"<script>([\s\S]*)</script>", s)[1] + """
     const {D,price}=pricer,[base,share,cost]=D.model;
     console.log(JSON.stringify(Object.fromEntries(D.bonds.map(b=>[b.id,price(b,{ten:b.ten,base,share,cost,built:b.built})]))))"""
     got = json.loads(subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=True).stdout)
-    p = everything()
-    row = {b: i for i, b, d in zip(p.a.index, p.a.bond, p.a.date) if d == data["asof"]}
+    bonds, dfs, _ = load(extra=True, new=True, clean=True)
+    raw, day = terms(), data["asof"]
     assert len(got) == 17
     for k, (price, sp) in got.items():
-        assert price == pytest.approx(p.at_spread(row[k], sp / 1e4), abs=0.03)
+        b = dataclasses.replace(bonds[k], built=D(finish(raw, k, day)))
+        assert price == pytest.approx(clean_price(b, D(day), dfs[day], 0, sp / 1e4, 0, 1, 0), abs=0.03)
 
 
 def test_capture_reads_a_holdings_sheet():

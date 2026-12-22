@@ -5,14 +5,14 @@
 import json
 
 import numpy as np
-from delay_model import everything
+from implied_dates import panel
 from run import ROOT, TEST
 
 
 def main():
-    p = everything()
-    t = p.a[p.a.date == TEST].copy()
-    t["years_left"] = [float(p.rows[i][1].max()) for i in t.index]
+    p, a, _ = panel()
+    t = a[a.date == TEST].copy()
+    t["years_left"] = t.years
     X, y = np.c_[np.ones(len(t)), t.tenant_bp, t.years_left], t.spread.to_numpy()
 
     def fit(k):

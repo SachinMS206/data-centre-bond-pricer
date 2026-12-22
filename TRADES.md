@@ -6,7 +6,7 @@ Draft of 22 December 2026, on 21 December prices. Results are points per 100 of 
 
 **Buy 100 Fleet Peru Ridge at 81.7. Sell 93 Galaxy Helios II at 88.7.**
 
-Both campuses finish in the first half of 2028, so delay risk largely cancels. What is left is the tenant: Nvidia against CoreWeave. The market pays only 109bp for that difference. It paid 156bp in August and 217bp in October. The tenants' own spreads differ by 891bp, and across 17 bonds the market charges about a third of a tenant's spread, which would make 285bp.
+Both campuses finish in the first half of 2028, so delay risk largely cancels. What is left is the tenant: Nvidia against CoreWeave. The market pays only 109bp for that difference. It paid 156bp in August and 217bp in October. The tenants' own spreads differ by 891bp, and across 17 bonds the market charges a bit over a quarter of a tenant's spread, which would make about 250bp.
 
 Exit rights point the same way. Nvidia cannot leave for lateness before April 2032, after the bond matures. CoreWeave can leave once delays pass 180 days.
 
@@ -14,7 +14,7 @@ Exit rights point the same way. Nvidia cannot leave for lateness before April 20
 |---|---|
 | CoreWeave defaults: Peru Ridge 75, Galaxy 45 | +30.5 |
 | CoreWeave defaults: Peru Ridge 70, Galaxy 60 | +11.5 |
-| Gap widens to 285bp | +2.3 |
+| Gap widens to 250bp | +1.3 |
 | Gap widens to 200bp | -0.1 |
 | Nothing changes | -2.6 |
 | Gap closes to zero | -5.6 |
@@ -24,7 +24,8 @@ Exit rights point the same way. Nvidia cannot leave for lateness before April 20
 **What it really is:** a bet on CoreWeave trouble that costs about 2.6 points to hold for six months. It breaks even if the chance of a CoreWeave default in that time is about 8%, with the first default outcome above. CoreWeave's own bonds imply about 8%. So it is fairly priced on default alone. The edge has to come from the gap widening too.
 
 - **Get out:** gap below 50bp, or Nevada's temporary power plan is dropped.
-- **Take profit:** gap above 285bp.
+- **Take profit:** gap above 250bp.
+- **First date to watch:** Nevada's regulator must rule on NV Energy's supply plan by 31 December 2026.
 - **Biggest risk:** power. Full grid supply at Peru Ridge is not due until 2030, and that may be exactly what the market is charging for.
 
 ## Withdrawn: Galaxy against Applied Digital's third bond

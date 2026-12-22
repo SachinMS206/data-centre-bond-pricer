@@ -48,3 +48,7 @@ Written after the clean test above and before these prices were pulled. Same fro
 
 1. **Daily, from 22 December:** the five bonds `study/today.csv` ranks cheapest should beat the five it ranks dearest (`live/track.csv`). Judged on 30 June 2027.
 2. **Fund filings for November 2026 to January 2027:** version four, unchanged, must beat the peer rule, no change and the BB move, and win at least 90% of resamples.
+
+**Correction, same day:** the ranking first used Edged's old finish date. Its delay to Q2 2028 was announced on 25 November, so the December fit now uses the new date. That swapped one name on each side of the list: Galaxy for Flash, and Edged for Meridian. No price after 21 December had been collected.
+
+3. **Implied finish dates:** `study/implied_dates.csv` lists the sites the market prices as latest against guidance on 21 December: Peru Ridge, South Valley and Galaxy among the unfinished ones. If the reading means anything, more of these than of the others should announce a delay by 30 June 2027.
