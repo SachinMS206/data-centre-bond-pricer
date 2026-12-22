@@ -21,18 +21,22 @@ D = dt.date.fromisoformat
 OWN = {"CRWV30": Bond(9.25, D("2030-06-01")), "CRWV31A": Bond(9.0, D("2031-02-01"))}
 
 
-def load():
+def load(extra=False):
+    """extra=True adds the September to November test prices."""
+    def table(name):
+        t = pd.read_csv(ROOT / f"data/{name}.csv")
+        return pd.concat([t, pd.read_csv(ROOT / f"data/autumn_{name}.csv")]) if extra else t
     raw = json.loads((ROOT / "data/bonds.json").read_text())
     bonds = {k: Bond(r["coupon"], D(r["maturity"]), tuple(r["repay"]), D(r["repay_from"]) if r["repay_from"] else None,
                      D(r["built"])) for k, r in raw.items()}
-    p = pd.read_csv(ROOT / "data/prices.csv")
-    curve = pd.read_csv(ROOT / "data/curve.csv")
+    p = table("prices")
+    curve = table("curve")
     dfs = {}
     for d, g in curve.groupby("date"):
         x, y = np.r_[0, g.years], np.r_[0, np.log(g.df)]
         dfs[d] = lambda t, x=x, y=y: np.exp(np.interp(t, x, y))
-    bb = pd.read_csv(ROOT / "data/market.csv").set_index("date").bb_oas / 100
-    cds = pd.read_csv(ROOT / "data/tenant_cds.csv").set_index(["date", "tenant"]).cds_bp.to_dict()
+    bb = table("market").set_index("date").bb_oas / 100
+    cds = table("tenant_cds").set_index(["date", "tenant"]).cds_bp.to_dict()
     # CoreWeave's swaps can only be read from October 2026, so its own bonds are used throughout.
     own = p[p.bond.isin(OWN)]
     own = own.assign(s=[spread(OWN[b], D(d), dfs[d], x) for d, b, x in zip(own.date, own.bond, own.price)])
