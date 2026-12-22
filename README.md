@@ -51,6 +51,12 @@ On 31 October it priced Edged about 12 months late, the most of any bond. On 25 
 
 Rent is assumed to rise 3% a year and leave 90% after costs (80% for Core Scientific).
 
+## The run sheet
+
+`study/sheet.csv` lists each bond the way a desk would see it: yield, spread, dollars lost per 1bp, six-month carry and cushion. Cushion is how far the spread can rise in six months before the income stops covering the loss.
+
+**Four bonds used up more than six months of cushion in seven weeks.** Between 31 October and 21 December, spreads rose 228bp at Peru Ridge against a cushion of 114bp, 179bp at South Valley against 109bp, 115bp at APLD ComputeCo 2 against 77bp, and 102bp at Elk Grove against 80bp. High income did not protect holders from delay.
+
 ## What could go wrong, in dollars
 
 The 17 bonds have a face value of $42bn. If the three numbers are right:
@@ -121,7 +127,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record page_data; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet page_data; do python study/$f.py; done
 python -m pytest
 ```
 

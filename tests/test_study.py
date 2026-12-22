@@ -128,3 +128,17 @@ def test_robustness_table_matches():
     a, text = json.loads((ROOT / "study/audit.json").read_text()), (ROOT / "README.md").read_text()
     for v in (a["to_worst"][2], a["coreweave_from_swaps"][2], a["weighted_by_size"][2]):
         assert f"| {v:.0f}bp |" in text
+
+
+def test_run_sheet_cushion_breaks_even_and_quotes_match():
+    from desk import bond
+    from implied_dates import TEST, terms
+    from run import load
+    from sheet import six_months
+    df, raw = load(extra=True, new=True, clean=True)[1][TEST], terms()
+    t, text = pd.read_csv(ROOT / "study/sheet.csv"), (ROOT / "README.md").read_text()
+    for r in t.itertuples():
+        assert six_months(bond(raw, r.bond, TEST), r.price, df, r.spread + r.cushion) == pytest.approx(0, abs=0.01), r.bond
+    hit = t[t.since_october > t.cushion]
+    assert set(hit.bond) == {"PERURIDGE", "SOUTHVALLEY", "APLD2", "ELKGROVE"}
+    assert all(f"{r.since_october:.0f}bp" in text and f"{r.cushion:.0f}bp" in text for r in hit.itertuples())
