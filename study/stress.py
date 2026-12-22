@@ -12,7 +12,7 @@ from tenant_spread.model import Bond, clean_price
 
 SHOCKS = {  # months of slip, price of a year's delay (bp, None = unchanged), change in CoreWeave's spread, change in other tenants'
     "Every unfinished site slips six months": (6, None, 0, 0),
-    "Delay is priced as it was in August (80bp)": (0, 80.2, 0, 0),
+    "Delay is priced as it was in August (78bp)": (0, 77.9, 0, 0),
     "Delay costs twice as much": (0, "double", 0, 0),
     "CoreWeave's spread rises 500bp": (0, None, 500, 0),
     "All of it: six months late, delay doubles, CoreWeave +500bp, others +50bp": (6, "double", 500, 50),

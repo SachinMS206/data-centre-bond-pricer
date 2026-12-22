@@ -23,7 +23,7 @@ def table(a):
 
 
 def main():
-    bonds, _, a = load()
+    bonds, _, a = load(fixed=True)
     t = table(a)
     t.round(3).to_csv(ROOT / "study/breakeven.csv")
     print(t.round(2).to_string())

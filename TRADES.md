@@ -6,6 +6,8 @@ Draft of 22 December 2026, on 21 December prices. Results are points per 100 of 
 
 I tested six ideas. None makes money on average once trading costs are paid. One is close, and there is a price at which I would do it.
 
+The model's own record argues for patience too. Ranked on each earlier date, the bonds it called cheap did worse than the ones it called expensive in three of four periods (`study/ranking.py`).
+
 ## First on the list: Oracle's landlord against CoreWeave's
 
 **Buy $10m of APLD ComputeCo 2 at 91.7. Sell $9.3m of APLD ComputeCo 3 at 91.5.**
@@ -23,13 +25,13 @@ This is the cleanest pair in the market, because almost everything matches excep
 | Rent cover on a new loan at today's yield | 1.6x | 1.6x |
 | Pays over risk-free | 459bp | 471bp |
 
-**The market charges 12bp for CoreWeave over Oracle.** The model suggests about 165bp. The gap was 75bp at the end of October.
+**The market charges 12bp for CoreWeave over Oracle.** The model suggests about 150bp. The gap was 75bp at the end of October.
 
 | What happens by June 2027 | Points |
 |---|---|
 | CoreWeave defaults, its landlord's bond worth 60, Oracle's 88 | +23.3 |
 | CoreWeave defaults, its landlord's bond worth 75, Oracle's 88 | +9.4 |
-| Gap widens to 165bp | +2.3 |
+| Gap widens to 150bp | +1.9 |
 | Oracle's site finishes, its bond tightens 100bp | +0.8 |
 | Gap returns to 75bp | -0.3 |
 | Nothing changes | -2.0 |
@@ -41,7 +43,7 @@ This is the cleanest pair in the market, because almost everything matches excep
 - **Do it if:** Oracle's landlord pays about 50bp more than CoreWeave's. That is about 60bp better than today, enough to cover the costs.
 - **Risk:** each 1bp change in the gap is worth about $3,200 on $10m.
 - **Get out:** gap below -100bp, or Oracle disputes this lease.
-- **Take profit:** gap above 165bp.
+- **Take profit:** gap above 150bp.
 - **What could make 12bp right:** Oracle is one notch above junk at S&P, and has sent another landlord a force majeure notice, which can delay when rent starts. A cut to junk could force funds to sell.
 
 ## Withdrawn
@@ -55,7 +57,7 @@ This is the cleanest pair in the market, because almost everything matches excep
 ## Looked at and passed
 
 - **Prime Elk Grove against APLD ComputeCo.** Both CoreWeave, both finished, 163bp apart. If the gap goes back to August's 82bp, it makes only 0.6 points.
-- **Applied Digital's Meta bond against CleanSpark's.** Needs a 94% chance that Louisiana approves a power deal by June. Look again after the vote, due by March 2027.
+- **Applied Digital's Meta bond against CleanSpark's.** Needs a 91% chance that Louisiana approves a power deal by June. Look again after the vote, due by March 2027.
 - **ComputeCo 2 plus Oracle default protection.** Held flat through the sell-off, but standing still now loses 0.8 points.
 
 ## Limits

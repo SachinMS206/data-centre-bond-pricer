@@ -22,7 +22,7 @@ def test_page_matches_model():
     const {D,price}=pricer,[base,share,cost]=D.model;
     console.log(JSON.stringify(Object.fromEntries(D.bonds.map(b=>[b.id,price(b,{ten:b.ten,base,share,cost,built:b.built})]))))"""
     got = json.loads(subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=True).stdout)
-    bonds, dfs, _ = load(extra=True, new=True, clean=True)
+    bonds, dfs, _ = load(extra=True, new=True, clean=True, fixed=True)
     raw, day = terms(), data["asof"]
     assert len(got) == 17
     for k, (price, sp) in got.items():
@@ -52,8 +52,7 @@ def test_frozen_numbers_and_rankings_have_not_moved():
     spec = importlib.util.spec_from_file_location("track", ROOT / "live/track.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    order = pd.read_csv(ROOT / "study/today.csv").sort_values("cheap_bp", ascending=False).bond.tolist()
-    assert m.CHEAP == order[:5] and sorted(m.DEAR) == sorted(order[-5:])
+    assert m.CHEAP == ["PERURIDGE", "ELKGROVE", "APLD2", "SOUTHVALLEY", "GALAXY"] and m.DEAR == ["CSDC", "EDGED", "APLD3", "BLACKPEARL", "APLD1"]
     entry = {"PERURIDGE": 81.733, "GALAXY": 88.709, "APLD3": 91.464, "APLD2": 91.669}
     assert all(m.pnl(n, m.START, entry) == 0 for n in m.TRADES)
 
@@ -102,3 +101,30 @@ def test_cash_numbers_quoted():
 def test_average_trade_result_quoted():
     d, text = json.loads((ROOT / "study/desk.json").read_text()), (ROOT / "TRADES.md").read_text()
     assert f"loses {-d['average_result']['6']:.1f} points on average" in text and f"and {-d['average_result']['8']:.1f} at $8m" in text
+
+
+def test_bad_news_is_quoted_too():
+    r, text = json.loads((ROOT / "study/ranking.json").read_text()), (ROOT / "README.md").read_text()
+    assert len(r["periods"]) - r["periods_won"] == 3 and "Cheap lost in three of four periods" in text
+    for p in r["periods"]:
+        assert f"| {p['cheap']:+.1f}% | {p['dear']:+.1f}% |" in text
+
+
+def test_early_repayment_never_raises_the_spread():
+    from audit import to_worst
+    from desk import bond
+    from implied_dates import TEST, terms
+    from run import load
+    _, dfs, _ = load(extra=True, new=True, clean=True)
+    raw, calls = terms(), json.loads((ROOT / "data/calls.json").read_text())
+    t = pd.read_csv(ROOT / "study/today.csv").set_index("bond")
+    for b in ("APLD1", "WULF", "APLD3"):
+        x = bond(raw, b, TEST)
+        plain, worst = to_worst(x, t.price[b], dfs[TEST], []), to_worst(x, t.price[b], dfs[TEST], calls[b])
+        assert plain == pytest.approx(t.spread[b], abs=0.5) and worst <= plain + 1e-6
+
+
+def test_robustness_table_matches():
+    a, text = json.loads((ROOT / "study/audit.json").read_text()), (ROOT / "README.md").read_text()
+    for v in (a["to_worst"][2], a["coreweave_from_swaps"][2], a["weighted_by_size"][2]):
+        assert f"| {v:.0f}bp |" in text

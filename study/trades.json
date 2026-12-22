@@ -59,7 +59,7 @@
   "carry6": -0.026822162573965302,
   "long_price": 91.669,
   "short_price": 91.464,
-  "target": 165,
+  "target": 150,
   "history": {
    "2026-06-30": 38,
    "2026-07-31": 23,
@@ -79,8 +79,8 @@
     -0.2555979134749389
    ],
    [
-    "Gap widens to 165bp, the model's tenant difference",
-    2.309581437638466
+    "Gap widens to 150bp, the model's tenant difference",
+    1.8821173292210278
    ],
    [
     "Oracle site finishes, its bond tightens 100bp",
@@ -179,31 +179,31 @@
   ]
  },
  "meta": {
-  "gap": 65.0353624915594,
-  "ratio": 1.0292432201590953,
-  "carry6": 0.2681966232908546,
+  "gap": 65.15775621302157,
+  "ratio": 0.9863319655350394,
+  "carry6": 0.33932747744140057,
   "floor": 95.94279583613164,
-  "breakeven_approval": 0.9365389333476316,
+  "breakeven_approval": 0.9133338167370132,
   "scenarios": [
    [
     "Nothing changes",
-    -2.0082855609563737
+    -1.8785622523754173
    ],
    [
     "Power deal approved, gap closes",
-    0.36607693680195297
+    0.5003287705773256
    ],
    [
     "Approved, half the gap closes",
-    -0.8290330636843419
+    -0.697075572877637
    ],
    [
     "Power deal fails, redeemed at 95.9",
-    -5.402451014473677
+    -5.27272770589272
    ],
    [
     "Meta or sector weakens: both +100bp",
-    -2.032016678140087
+    -1.8823542205334198
    ]
   ]
  },

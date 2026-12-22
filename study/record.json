@@ -1,0 +1,17 @@
+{
+ "history_rate": 0.013533333333333333,
+ "recovery": 0.702,
+ "history_cost_bp": 40.329333333333345,
+ "implied_rate": {
+  "2026-07-31": 0.03168837812563706,
+  "2026-08-31": 0.02612942621016763,
+  "2026-09-30": 0.03205078666269251,
+  "2026-10-31": 0.04698446985131925,
+  "2026-12-21": 0.08620347853343786
+ },
+ "one_in": 11.600459946777036,
+ "history_one_in": 73.89162561576354,
+ "times": 6.3697151625693005,
+ "recovery_that_would_match": -0.8981751184456519,
+ "source": "https://www.almendron.com/tribuna/wp-content/uploads/2019/03/moodys-project-finance-default-study-1983-2015.pdf"
+}

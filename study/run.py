@@ -21,9 +21,9 @@ D = dt.date.fromisoformat
 OWN = {"CRWV30": Bond(9.25, D("2030-06-01")), "CRWV31A": Bond(9.0, D("2031-02-01"))}
 
 
-def load(extra=False, new=False, clean=False):
+def load(extra=False, new=False, clean=False, fixed=False):
     """extra=True adds the September to November test prices; new=True adds the five later bonds;
-    clean=True adds the six clean-test bonds."""
+    clean=True adds the six clean-test bonds; fixed=True applies the audit's corrections (the frozen tests must not)."""
     def table(name):
         t = pd.read_csv(ROOT / f"data/{name}.csv")
         parts = [t] + ([pd.read_csv(ROOT / f"data/autumn_{name}.csv")] if extra else [])
@@ -39,6 +39,10 @@ def load(extra=False, new=False, clean=False):
         raw.update(json.loads((ROOT / "data/bonds_new.json").read_text()))
     if clean:
         raw.update(json.loads((ROOT / "data/bonds_clean.json").read_text()))
+    if fixed:
+        for k, v in json.loads((ROOT / "data/corrections.json").read_text()).items():
+            if k in raw:
+                raw[k].update({x: y for x, y in v.items() if x != "why"})
     bonds = {k: Bond(r["coupon"], D(r["maturity"]), tuple(r["repay"]), D(r["repay_from"]) if r["repay_from"] else None,
                      D(r["built"])) for k, r in raw.items()}
     p = table("prices")

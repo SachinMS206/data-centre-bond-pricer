@@ -10,8 +10,10 @@ import json
 import numpy as np
 import pandas as pd
 from delay_model import everything
-from run import ROOT, TEST, D
+from run import ROOT, TEST, D, load
 from sector_model import CUT  # noqa: F401
+
+from tenant_spread.model import Bond, flows
 
 DATES = ["2026-07-31", "2026-08-31", "2026-09-30", "2026-10-31", TEST]
 TEXAS = ["GALAXY", "FLASH", "STINGRAY", "BLACKPEARL", "CIPHER"]
@@ -19,7 +21,27 @@ COLS = ["tenant_bp", "years"]
 
 
 def terms():
-    return {k: v for f in ("bonds", "bonds_new", "bonds_clean") for k, v in json.loads((ROOT / f"data/{f}.json").read_text()).items()}
+    """Bond terms with the audit's corrections applied."""
+    raw = {k: v for f in ("bonds", "bonds_new", "bonds_clean") for k, v in json.loads((ROOT / f"data/{f}.json").read_text()).items()}
+    for k, v in json.loads((ROOT / "data/corrections.json").read_text()).items():
+        if k != "about":
+            raw[k].update({x: y for x, y in v.items() if x != "why"})
+    return raw
+
+
+def corrected(p, raw):
+    """Rebuild payments and spreads for the corrected bonds, and bonds whose finish date was later revised."""
+    fixes = [k for k in json.loads((ROOT / "data/corrections.json").read_text()) if k != "about"] + [k for k in raw if "revised" in raw[k]]
+    _, dfs, _ = load(extra=True, new=True, clean=True)
+    for i in p.a.index[p.a.bond.isin(fixes)]:
+        r = p.a.loc[i]
+        x = raw[r.bond]
+        b = Bond(x["coupon"], D(x["maturity"]), tuple(x["repay"]), D(x["repay_from"]) if x["repay_from"] else None, D(finish(raw, r.bond, r.date)))
+        t, cf, acc = flows(b, D(r.date))
+        u = np.minimum(t, max(0.0, (b.built - D(r.date)).days / 365.25))
+        p.rows[i] = (t, u, cf * dfs[r.date](t), acc, *p.rows[i][4:])
+        p.a.loc[i, "spread"] = 1e4 * p.spread_of(i, r.price)
+    return p
 
 
 def finish(raw, bond, day):
@@ -32,7 +54,8 @@ def finish(raw, bond, day):
 
 
 def panel():
-    p, raw = everything(), terms()
+    raw = terms()
+    p = corrected(everything(), raw)
     a = p.a.copy()
     a["life"] = [float(r[0].max()) for r in p.rows]
     a["finish"] = [finish(raw, b, d) for b, d in zip(a.bond, a.date)]

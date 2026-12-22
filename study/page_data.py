@@ -3,7 +3,7 @@ import json
 import re
 
 import pandas as pd
-from implied_dates import finish
+from implied_dates import finish, terms
 from run import ROOT, TEST
 
 T = {"COREWEAVE": "CoreWeave", "ORACLE": "Oracle", "AMAZON COM": "Amazon", "ALPHABET": "Google", "META PLATFORMS": "Meta", "NVIDIA": "Nvidia",
@@ -11,7 +11,7 @@ T = {"COREWEAVE": "CoreWeave", "ORACLE": "Oracle", "AMAZON COM": "Amazon", "ALPH
 
 
 def main():
-    raw = {k: v for f in ("bonds", "bonds_new", "bonds_clean") for k, v in json.loads((ROOT / f"data/{f}.json").read_text()).items()}
+    raw = terms()
     t = pd.read_csv(ROOT / "study/today.csv").set_index("bond")
     m = json.loads((ROOT / "study/today.json").read_text())
     c = pd.concat([pd.read_csv(ROOT / "data/curve.csv"), pd.read_csv(ROOT / "data/long_curve.csv")])
@@ -40,7 +40,8 @@ def main():
                 months=[[r.name, round(r.months, 1)] for r in cov2.itertuples(index=False)], holders=hold, own=[[raw[r.bond]["name"], r.top, round(r.top3_pct_of_found), round(r.found_pct)] for r in own.itertuples()],
                 sites=[[r.name, round(r.debt_per_mw, 2), r.price] for r in rec.itertuples(index=False)], calendar=json.loads((ROOT / "data/calendar.json").read_text()),
                 tests=tests, trade=trade, cost=[[x["date"], x["cost"], x["low"], x["high"], x["explained"]] for x in im["over_time"]],
-                late=late, power=[[x["date"], x["power"], x["power_low"], x["power_high"]] for x in load("power")["by_date"]], error=im["typical_error_years"])
+                late=late, power=[[x["date"], x["power"], x["power_low"], x["power_high"]] for x in load("power")["by_date"]], error=im["typical_error_years"],
+                ranking=[[x["start"], x["end"], x["cheap"], x["dear"]] for x in load("ranking")["periods"]], record=load("record"))
     p = ROOT / "docs/index.html"
     p.write_text(re.sub(r"(/\*DATA\*/).*?(/\*END\*/)", lambda z: z[1] + json.dumps(data) + z[2], p.read_text(), flags=re.S))
 

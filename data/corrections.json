@@ -1,0 +1,33 @@
+{
+ "about": "Fixes found in an audit on 22 December 2026. They apply to all current results. The earlier frozen tests keep the inputs they were run with, so those scores stay as reported.",
+ "CORZ": {
+  "built": "2027-06-30",
+  "why": "The last site, Dalton 4, is due for completion in the first half of 2027. Every date now uses the end of the company's stated window."
+ },
+ "FLASH": {
+  "built": "2026-12-31",
+  "why": "Guided for the second half of 2026. Every date now uses the end of the company's stated window."
+ },
+ "CSDC": {
+  "repay": [
+   0.92,
+   0
+  ],
+  "why": "The contract sizes the $100m reserve as one interest payment plus one repayment, which implies this rate.",
+  "estimated": [
+   "completion date"
+  ]
+ },
+ "STINGRAY": {
+  "repay": [
+   5.11,
+   0
+  ],
+  "why": "Same method, from the $45m reserve.",
+  "estimated": []
+ },
+ "BLACKPEARL": {
+  "estimated": [],
+  "why": "The filing gives March 2027 for the final phase, so the date is no longer an estimate."
+ }
+}

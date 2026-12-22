@@ -4,43 +4,43 @@
    "name": "Galaxy Helios II",
    "priced": "2026-07-23",
    "actual": 564.1504087747109,
-   "model": 425.59817142511207,
-   "average": 312.06994625073645,
+   "model": 421.0305413765483,
+   "average": 311.6537965716659,
    "bonds": 9,
-   "coupon_model": 8.489477626504012,
+   "coupon_model": 8.443801326018374,
    "coupon": 9.875
   },
   {
    "name": "Digital Drive (Virginia)",
    "priced": "2026-09-23",
    "actual": 395.396428863745,
-   "model": 498.4327634395569,
-   "average": 332.64740907998527,
+   "model": 490.1944013095721,
+   "average": 332.3413186215427,
    "bonds": 18,
-   "coupon_model": 9.905363345758118,
+   "coupon_model": 9.822979724458271,
    "coupon": 8.875
   },
   {
    "name": "CSDC Finance I (Sandersville)",
    "priced": "2026-09-25",
-   "actual": 337.0584945722989,
-   "model": 347.88522959836826,
-   "average": 333.1692895578265,
+   "actual": 335.48981811216595,
+   "model": 346.98243398852304,
+   "average": 332.90687799538057,
    "bonds": 17,
-   "coupon_model": 7.983267350260693,
+   "coupon_model": 7.989926158763571,
    "coupon": 7.875
   },
   {
    "name": "APLD ComputeCo 4",
    "priced": "2026-12-11",
    "actual": 491.07124027303007,
-   "model": 400.62421287382494,
-   "average": 455.6466642021255,
+   "model": 406.67808163282007,
+   "average": 454.466205234252,
    "bonds": 16,
-   "coupon_model": 7.595529726007949,
+   "coupon_model": 7.6560684135979,
    "coupon": 8.5
   }
  ],
- "model_miss": 85.71558358767129,
- "average_miss": 88.53581584827776
+ "model_miss": 83.45090359013919,
+ "average_miss": 88.68492440020266
 }

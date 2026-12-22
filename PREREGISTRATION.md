@@ -52,3 +52,7 @@ Written after the clean test above and before these prices were pulled. Same fro
 **Correction, same day:** the ranking first used Edged's old finish date. Its delay to Q2 2028 was announced on 25 November, so the December fit now uses the new date. That swapped one name on each side of the list: Galaxy for Flash, and Edged for Meridian. No price after 21 December had been collected.
 
 3. **Implied finish dates:** `study/implied_dates.csv` lists the sites the market prices as latest against guidance on 21 December: Peru Ridge, South Valley and Galaxy among the unfinished ones. If the reading means anything, more of these than of the others should announce a delay by 30 June 2027.
+
+**Audit, 22 December, before any later price was collected:** two finish dates now use the end of the company's stated window (Core Scientific to June 2027, Flash to December 2026), and two repayment rates use the ones the contracts imply. The delay number moved from 267bp to 257bp. The five cheap and five dear bonds in prediction 1 stay exactly as first written, even though the corrected ranking would swap Flash for ComputeCo 2 and Cipher for ComputeCo. Earlier test scores are unchanged.
+
+**A warning against my own prediction 1:** on past dates, ranked with same-day prices only, the cheap third did worse than the dear third in three of four periods, by 4.3 points in total. I am leaving the prediction in place, but I now expect it could fail.
