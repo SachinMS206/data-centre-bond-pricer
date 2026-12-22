@@ -64,3 +64,19 @@ Written after the clean test above and before these prices were pulled. Same fro
 Found on 22 December 2026 after seeing every price here, by testing whether debt per megawatt, not lateness, explained version 4. Frozen numbers: base -19.7, tenant 0.293, delay 148.8bp a year, debt 21.64bp per $1m per megawatt (`study/attack.json`).
 
 **What would prove it:** on the first fund prices dated 30 June 2027 or later, version 5 with these numbers must miss by less on average than version 4 with its own (175.5, 0.2562, 256.9), after moving every spread by the average change since 21 December. Finish dates are updated only for announced changes. Version 4's predictions above still stand.
+
+# Three bonds no version has priced
+
+Written on 22 December 2026, before collecting their terms or pricing them. I had already seen their prices on 21 December (Zenith Arc 86.88, SE Cosmos 93.32, Raylan 99.75), their sizes and their megawatts, but no version of the model had been run on them.
+
+**Bonds:** every single-site data-centre bond in the 21 December holdings file that the 17-bond fit leaves out. They were left out earlier because the tenant had no traded credit that I had found.
+
+**Frozen:** version 5 (-19.7, 0.293, 148.8, 21.64) and version 4 (175.5, 0.2562, 256.9), as fitted on the 17 bonds.
+
+**Tenant's spread, in this order:** a five-year default swap; the tenant's or its parent's own bonds nearest five years on or near 21 December; for a lease backed by Google, Google's spread, as for the other Google-backed bonds.
+
+**Finish date:** the company's stated date for the whole site, using the end of any window. Repayments as stated, or none if unknown.
+
+**Rivals:** the average spread of the 17 bonds, and tenant's spread alone fitted on the 17.
+
+**Pass:** version 5 has the smallest average miss in bp. Three bonds cannot prove much either way, so the result is reported whatever it is, and the 17-bond fit is not changed to suit it.
