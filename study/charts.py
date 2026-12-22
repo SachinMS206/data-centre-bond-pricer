@@ -191,7 +191,7 @@ def main():
     a.set_yticks([])
     a.set_ylim(0, 960)
     a.legend(loc="upper center", ncol=4, frameon=False)
-    save(f, a, "11_unseen_bonds", h, left=.03, bottom=.4)
+    save(f, a, "11_unseen_bonds", h, left=.03, bottom=.75)
 
 
 if __name__ == "__main__":
