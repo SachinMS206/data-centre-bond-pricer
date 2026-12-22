@@ -13,3 +13,13 @@ Written 22 December 2026. The form and numbers in `study/frozen.json` were chose
 **It passes clearly** only if it also wins in at least 90% of resamples of the bonds. Otherwise the result is reported as a lead that is not proven.
 
 **Already seen:** 21 December prices were used to judge the first model, and the flat-premium idea was added after that. December is reported, but it is not a clean test of this version. The clean ones are this test and `live/`.
+
+# Second test: companies the model has never priced
+
+Written 22 December 2026, after the autumn test and before collecting these bonds' August to October fund prices.
+
+**Same frozen form and numbers.** Five more bonds: two leased to Nvidia, one to Microsoft, one backed by Google and one leased to Meta. Terms are in `data/bonds_new.json`.
+
+**Same score:** start from the 31 August fund median, then price September and October. The model must beat no change and the BB move.
+
+**Known weaknesses, stated first:** River Bend (2042) and Beignet (2049) run far past five years, the longest tenant swap used. Two press reports read while collecting terms gave rough autumn prices for the Nvidia bonds, about 90 falling to 85, and one for Beignet, about 91. I also saw July prices for all five.
