@@ -1,0 +1,32 @@
+{
+ "funds_median": 103.0,
+ "width_median": 0.12500029833428528,
+ "width_max": 0.328306943029105,
+ "levels_median": 3.0,
+ "two_most_common": 0.7274477447744775,
+ "source_rows": 90,
+ "source_gap_abs": 0.04535224339502422,
+ "source_gap_max": 0.281400000000005,
+ "source_funds": [
+  "State Street(R) SPDR Bloomberg Short Term High Yield Bond ETF",
+  "State Street(R) SPDR(R) Bloomberg High Yield Bond ETF",
+  "State Street(R) SPDR(R) Portfolio High Yield Bond ETF",
+  "State Street(R) SPDR(R) Portfolio High Yield Bond Index ETF"
+ ],
+ "noise": {
+  "0.25": [
+   251.03730499966898,
+   262.79766562241105
+  ],
+  "1.0": [
+   232.50920132839792,
+   280.6631559965091
+  ],
+  "2.0": [
+   208.51673069941123,
+   303.0923230157761
+  ]
+ },
+ "error_that_halves_delay": 3.1,
+ "slope_median": 31.435873969392105
+}

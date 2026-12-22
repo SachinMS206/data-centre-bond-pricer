@@ -97,6 +97,15 @@ I tested six ideas, and none makes money on average after trading costs. The clo
 
 Eight of the spreads were also compared with an outside table from 8 December. They differ by 22bp on average.
 
+## Can the prices be trusted?
+
+They are fund valuations, not trades, so I tested what that could do to the answer.
+
+- **Funds agree, but that proves less than it seems.** At the end of September, about 100 funds held a typical bond, and most of their prices sat within 0.13 points of each other. But they used only about three different prices, because funds buy them from the same few suppliers.
+- **The December source is in line.** Prices since October come from one State Street fund. In June and September, its valuations and those of its sister funds were 0.05 points from the typical fund, on average.
+- **Random errors barely matter.** If every price were wrong by about 1 point at random, a year of delay would still cost 233 to 281bp.
+- **What would break it:** halving the cost of delay needs the unfinished bonds to be marked 3.1 points too low on average, with the latest ones furthest out. That is possible in a thin market, and only real trades would settle it.
+
 ## How the model got here
 
 Versions 2 and 3 were tested on prices they had not seen, with the rules written first in [PREREGISTRATION.md](PREREGISTRATION.md). The rival "peer rule" moves a bond's spread by the average move of the others.
@@ -131,8 +140,8 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 ## Run it
 
 ```
-pip install numpy pandas scipy pytest openpyxl matplotlib
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending page_data charts; do python study/$f.py; done
+pip install -r requirements.txt
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

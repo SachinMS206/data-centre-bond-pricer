@@ -161,3 +161,10 @@ def test_lending_numbers_quoted():
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
     assert len(links) == 7 and all((ROOT / x).exists() for x in links)
+
+
+def test_price_quality_quoted():
+    x, text = json.loads((ROOT / "study/prices.json").read_text()), quoted()
+    lo, hi = x["noise"]["1.0"]
+    assert f"{lo:.0f} to {hi:.0f}bp" in text and f"marked {x['error_that_halves_delay']:.1f} points too low" in text
+    assert x["levels_median"] == 3 and f"{x['source_gap_abs']:.2f} points from the typical fund" in text

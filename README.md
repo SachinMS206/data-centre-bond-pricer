@@ -65,7 +65,7 @@ flowchart LR
 
 - **Rules first:** the clean tests were written down before the results, in [PREREGISTRATION.md](PREREGISTRATION.md).
 - **Not proven:** the current version was built after seeing these prices.
-- **Biggest weakness:** prices are fund valuations, not trades. Several finish dates are estimates.
+- **Biggest weakness:** prices are fund valuations, not trades. The unfinished bonds would have to be marked about 3 points too low to halve the cost of delay. Several finish dates are also estimates.
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it.
 
