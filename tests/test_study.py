@@ -11,6 +11,10 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+def quoted():
+    return (ROOT / "README.md").read_text() + (ROOT / "DETAILS.md").read_text()
+
+
 def test_page_matches_model():
     from implied_dates import finish, terms
     from run import D, load
@@ -59,12 +63,12 @@ def test_frozen_numbers_and_rankings_have_not_moved():
 
 def test_readme_formula_matches_study():
     t = json.loads((ROOT / "study/today.json").read_text())
-    assert f"{t['base']:.0f}bp + {t['share']:.2f} × the tenant's own spread + {t['cost']:.0f}bp" in (ROOT / "README.md").read_text()
+    assert f"{t['base']:.0f}bp + {t['share']:.2f} × the tenant's own spread + {t['cost']:.0f}bp" in quoted()
 
 
 def test_stress_totals_quoted():
     t = json.loads((ROOT / "study/stress.json").read_text())
-    text = (ROOT / "README.md").read_text()
+    text = quoted()
     assert f"${-t['shocks']['Every unfinished site slips six months']['total_bn']:.1f}bn" in text
     assert f"${-t['coreweave_default_at_60_bn']:.1f}bn" in text
 
@@ -78,7 +82,7 @@ def test_every_priced_bond_has_a_power_entry_with_a_source():
 
 def test_desk_numbers_quoted():
     d, h = (json.loads((ROOT / f"study/{n}.json").read_text()) for n in ("desk", "holders"))
-    text = (ROOT / "README.md").read_text()
+    text = quoted()
     assert f"lost ${-d['loss_bn']:.1f}bn" in text and f"${-d['loss_by_cause_bn']['delay']:.1f}bn was the price of delay" in text
     assert sum(d["loss_by_cause_bn"].values()) == pytest.approx(d["loss_bn"], abs=0.002)
     assert f"{h['funds']} US funds report ${h['value_bn']:.1f}bn" in text
@@ -92,7 +96,7 @@ def test_recovery_is_value_over_debt():
 
 
 def test_cash_numbers_quoted():
-    c, text = json.loads((ROOT / "study/cash.json").read_text()), (ROOT / "README.md").read_text()
+    c, text = json.loads((ROOT / "study/cash.json").read_text()), quoted()
     assert f"${c['due_bn']:.1f}bn, of which ${c['by_quarter_bn']['2031Q2']:.1f}bn" in text
     assert c["below_one"] == ["Fleet Peru Ridge", "Fleet South Valley"] and c["cover_tested"] == 14
     assert sum(c["by_quarter_bn"].values()) == pytest.approx(c["due_bn"], abs=0.01)
@@ -104,7 +108,7 @@ def test_average_trade_result_quoted():
 
 
 def test_bad_news_is_quoted_too():
-    r, text = json.loads((ROOT / "study/ranking.json").read_text()), (ROOT / "README.md").read_text()
+    r, text = json.loads((ROOT / "study/ranking.json").read_text()), quoted()
     assert len(r["periods"]) - r["periods_won"] == 3 and "Cheap lost in three of four periods" in text
     for p in r["periods"]:
         assert f"| {p['cheap']:+.1f}% | {p['dear']:+.1f}% |" in text
@@ -125,7 +129,7 @@ def test_early_repayment_never_raises_the_spread():
 
 
 def test_robustness_table_matches():
-    a, text = json.loads((ROOT / "study/audit.json").read_text()), (ROOT / "README.md").read_text()
+    a, text = json.loads((ROOT / "study/audit.json").read_text()), quoted()
     for v in (a["to_worst"][2], a["coreweave_from_swaps"][2], a["weighted_by_size"][2]):
         assert f"| {v:.0f}bp |" in text
 
@@ -136,7 +140,7 @@ def test_run_sheet_cushion_breaks_even_and_quotes_match():
     from run import load
     from sheet import six_months
     df, raw = load(extra=True, new=True, clean=True)[1][TEST], terms()
-    t, text = pd.read_csv(ROOT / "study/sheet.csv"), (ROOT / "README.md").read_text()
+    t, text = pd.read_csv(ROOT / "study/sheet.csv"), quoted()
     for r in t.itertuples():
         assert six_months(bond(raw, r.bond, TEST), r.price, df, r.spread + r.cushion) == pytest.approx(0, abs=0.01), r.bond
     hit = t[t.since_october > t.cushion]
@@ -145,10 +149,15 @@ def test_run_sheet_cushion_breaks_even_and_quotes_match():
 
 
 def test_lending_numbers_quoted():
-    x, text = json.loads((ROOT / "study/lending.json").read_text()), (ROOT / "README.md").read_text()
+    x, text = json.loads((ROOT / "study/lending.json").read_text()), quoted()
     assert set(x["worst_four"]) == {"PERURIDGE", "SOUTHVALLEY", "EDGED", "GALAXY"} and not any(x["worst_four"].values())
     assert f"${x['worst_four_held_by_big_lenders_m']:.0f}m" in text and f"lent out {x['apld3_lent_pct']:.0f}% of their ComputeCo 3" in text
     assert f"took in ${x['fund_flow_bn']:.1f}bn" in text and f"{x['same_funds']} funds that reported" in text
     trades = (ROOT / "TRADES.md").read_text()
     for r in x["trade_by_cost"]:
         assert f"| {r['6']:+.1f} | {r['8']:+.1f} |" in trades
+
+
+def test_readme_charts_exist():
+    links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
+    assert len(links) == 7 and all((ROOT / x).exists() for x in links)

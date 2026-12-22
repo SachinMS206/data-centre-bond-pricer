@@ -1,137 +1,72 @@
 # Tenant spread: what data-centre bonds really pay you for
 
-AI data centres are being built with bonds that rely on one tenant each. This project prices 23 of them, about $107bn, across Nvidia, Microsoft, Google, Amazon, Meta, Oracle and CoreWeave.
+[![tests](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml)
 
-## The answer: lateness, more than the tenant
+AI data centres are being built with bonds that rely on one tenant each. I priced 23 of them, about $107bn, to find out what investors are really being paid for. **The answer is lateness, more than the tenant.**
 
-Three numbers explain 74% of the differences between 17 of these bonds on 21 December 2026:
+```mermaid
+flowchart LR
+    I[Bond investors] -->|lend money| L[Landlord]
+    L -->|builds| S[Data centre]
+    S -->|leased to| T["One tenant<br/>Nvidia, Oracle, CoreWeave..."]
+    T -->|pays rent once it opens| L
+    L -->|interest, then repayment| I
+    D[Late building or power] -.->|delays the rent| S
+```
+
+## The result
 
 **spread = 176bp + 0.26 × the tenant's own spread + 257bp for each year until the building is finished**
 
-| Number | Value | 90% range |
-|---|---|---|
-| Base | 176bp | 104 to 242 |
-| Share of the tenant's spread | 0.26 | 0.17 to 0.36 |
-| Each year unfinished | 257bp | 161 to 352 |
+These three numbers explain 74% of the differences between 17 bonds on 21 December 2026. A year of delay costs as much as a tenant with 1,000bp more credit risk.
 
-- **A year of delay costs as much as a tenant with 1,000bp more credit risk.**
-- **The price of delay has more than tripled since August:** 78bp on 31 August, 140bp on 31 October, 257bp on 21 December. The same three numbers explain 73% to 77% of the differences on every date.
-- **It is far above the historical record.** Moody's found that about 1.4% of project loans defaulted in each of their first three years, and those failing during construction recovered 70%. At that recovery, 257bp is what you would charge if about one site in 12 failed every year, six times the record. Investors always charge more than average losses, and AI sites are not toll roads, so this shows how much fear is in the price. It does not prove the price is wrong.
+![What each bond pays for](charts/01_what_you_are_paid_for.png)
 
-Pricing each bond from the other 16 misses by 3.5 points on average. Guessing the average spread misses by 5.5.
+The price of delay has more than tripled since August. It now fits about one site in 12 failing every year, six times the historical record for project loans.
 
-## The most important warning
+![Price of delay](charts/02_price_of_delay.png)
 
-**The bonds this model calls cheap have not been good buys.** I ranked the bonds on each earlier date, using only that day's prices, and measured what happened next.
+## The warning
 
-| Period | Cheapest third returned | Dearest third returned |
-|---|---|---|
-| August | -0.6% | -0.3% |
-| September | -1.6% | -1.2% |
-| October | -0.2% | -0.4% |
-| 1 November to 21 December | -3.0% | +0.7% |
+Bonds the model called cheap did worse than the ones it called dear in three of four periods. When a bond pays more than the model says, the market has usually known something. I use the gap to decide what to investigate, not what to buy.
 
-Cheap lost in three of four periods. When a bond pays more than the model says, the market has usually known something. So I use the gap as a question to investigate, not a signal to buy. That is a large part of why there is no trade below.
+![Cheap against dear](charts/03_cheap_against_dear.png)
 
-## What finish date is the market expecting?
+## What a trader would ask
 
-Turned around, a bond's price implies when its site will open. On 21 December the market priced Peru Ridge about 12 months behind its April 2028 guidance, and South Valley and Galaxy about 7.
+**Who was short?** Probably not in the bonds that crashed. The four that fell most had none lent out by the US funds that reported. Lending is a proxy, because dealers also borrow bonds to settle trades.
 
-On 31 October it priced Edged about 12 months late, the most of any bond. On 25 November rating agencies confirmed its Chicago site had slipped. That is one case, and the news may have reached bondholders earlier. The reading is typically off by about six months, because it treats everything the model misses as lateness.
+![Short sellers](charts/04_short_sellers.png)
 
-## The desk view
+**Didn't the high income protect holders?** No. Spreads on four bonds rose further in seven weeks than six months of income could cover.
 
-- **Where the losses came from.** Fifteen bonds lost $2.2bn between 31 August and 21 December. About $1.4bn was the price of delay, $0.4bn tenants' credit and $0.4bn rates and time. The base premium gave back $0.3bn, and $0.2bn is unexplained.
-- **Who owns them.** 585 US funds report $9.7bn, about a quarter of the bonds. 327 of them own five or more, and 90% of the Nvidia bonds they hold sit with funds that also own CoreWeave landlords. Trouble at CoreWeave can reach Nvidia's bonds through selling alone.
-- **Short sellers were in the wrong bonds.** Funds must report bonds they have lent, usually to someone selling short. At the end of August, the four bonds that later fell most (Peru Ridge, South Valley, Edged and Galaxy) had none lent out by the funds that reported, though the biggest lenders owned $456m of them. Black Pearl, Cipher and Stingray were heavily lent and barely moved or tightened. Dealers also borrow bonds to settle trades, so this is a proxy.
-- **No sign of forced selling up to September.** The 402 funds reporting for September took in $10.3bn over three months. Among 332 funds that reported in both June and September, holdings of Peru Ridge rose 6%, while Meridian and ComputeCo 2 were cut by 21%. Most of the price fall came after September, and those filings are not out yet.
-- **How long the cash lasts.** Once a site is finished, its reserve usually covers six months of payments. The six Applied Digital, Core Scientific and Galaxy contracts also give six months to replace a lost tenant. The money and the deadline run out together.
-- **The 2030 and 2031 wall.** All 17 bonds come due between October 2030 and December 2031, with 83% of the debt still owed: $35.0bn, of which $15.4bn falls in one quarter, Q2 2031.
-- **Who could refinance.** At today's yields, rent after costs would cover interest on the debt left at 12 of the 14 sites with known rent. **The two that fail are Nvidia's**, at 0.89 and 0.92 times. That is the best reason I have found for an Nvidia-backed bond trading near 82. It is close: with no running costs at all, they would sit at about 0.99 and 1.02.
-- **What you would get back.** Peru Ridge owes $23.0m for each megawatt and South Valley $19.0m, against $5.6m to $13.5m elsewhere. At a sale value of $10m a megawatt, Peru Ridge returns 43 and Galaxy 74.
-- **Power may be the next thing priced.** On 21 December, missing grid power added 91bp a year (90% range 21 to 125) on top of the building date. Before that it added little. Without the two Nevada bonds it is 42bp, so this is a lead, not a finding.
+![Cushion](charts/05_cushion.png)
 
-Rent is assumed to rise 3% a year and leave 90% after costs (80% for Core Scientific).
+**Why does an Nvidia-backed bond trade near 82?** Its sites open last and owe about twice as much per megawatt as most others. At today's yields, the rent would not cover a new loan.
 
-## The run sheet
-
-`study/sheet.csv` lists each bond the way a desk would see it: yield, spread, dollars lost per 1bp, six-month carry and cushion. Cushion is how far the spread can rise in six months before the income stops covering the loss.
-
-**Four bonds used up more than six months of cushion in seven weeks.** Between 31 October and 21 December, spreads rose 228bp at Peru Ridge against a cushion of 114bp, 179bp at South Valley against 109bp, 115bp at APLD ComputeCo 2 against 77bp, and 102bp at Elk Grove against 80bp. High income did not protect holders from delay.
-
-## What could go wrong, in dollars
-
-The 17 bonds have a face value of $42bn. If the three numbers are right:
-
-| Shock | Holders lose |
-|---|---|
-| Every unfinished site slips six months | $1.6bn |
-| A year of delay costs twice as much | $2.6bn |
-| CoreWeave's spread rises 500bp | $0.5bn |
-| All three, and other tenants +50bp | $5.9bn |
-| CoreWeave defaults and its six landlord bonds fall to 60 | $4.2bn |
-
-If delay went back to its August price, they would gain $2.0bn.
+![Refinancing](charts/06_refinancing.png)
 
 ## The trade: none yet
 
-I tested six ideas, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It can probably be done: funds had lent out 34% of their ComputeCo 3 in August, so the bond can be borrowed. At half my assumed trading costs, the average result runs from +0.3 to -1.1 points, depending on what the site would sell for. That is still not a trade. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
+I tested six ideas and none makes money on average after costs. The closest is Oracle's landlord against CoreWeave's. I would do it if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers and the two trades I withdrew.
 
-## How hard I tried to break the headline
+![The closest trade](charts/07_trade.png)
 
-| Check | Cost of a year's delay |
-|---|---|
-| As reported | 257bp |
-| Only bonds with confirmed dates (10) | 320bp |
-| Dates wrong by about three months at random | 189 to 276bp |
-| Leaving out any one bond | 225 to 286bp |
-| Without CoreWeave's bonds | 292bp |
-| Without Nvidia's bonds | 180bp |
-| CoreWeave's risk from default swaps, not its bonds | 255bp |
-| Assuming the issuer repays early when that hurts holders | 262bp |
-| Counting bigger bonds more | 308bp |
-| Also allowing for deal size, coupon, life or a Texas site | 232 to 268bp |
-| Finish dates shuffled at random | matched 6 times in 10,000 |
+## How it was tested
 
-Eight of the spreads were also compared with an outside table from 8 December. They differ by 22bp on average.
-
-## How the model got here
-
-Versions 2 and 3 were tested on prices they had not seen, with the rules written first in [PREREGISTRATION.md](PREREGISTRATION.md). The rival "peer rule" moves a bond's spread by the average move of the others.
-
-| Test, average miss in points | Model | Peer rule | No change | BB move |
-|---|---|---|---|---|
-| Version 2, ten bonds, autumn | **1.03** | – | 1.41 | 1.21 |
-| Version 2, five new bonds | **1.90** | – | 1.93 | 1.94 |
-| Version 3, six untouched bonds | **1.26** | 1.50 | 1.77 | 2.32 |
-| Version 3, five newer bonds, December | 5.17 | **5.06** | 7.34 | 5.12 |
-| Version 4, 21 bonds, not a clean test | **1.25** | 1.71 | 2.14 | 2.11 |
-
-**What is proven:** version 3 passed its clean test, winning 95% of resamples, on 11 prices. **What failed:** the December check. The misses followed how late each building was, which led to version 4. **What is not proven:** version 4 was built after seeing every price here. Its own tests are fixed and running in `live/`.
-
-**New deals:** on four bonds priced since July, it missed the launch spread by 83bp on average, against 89bp for the plain average of other bonds. That is a tie.
-
-## What it leaves out
-
-- differences between guarantees
-- tenants with no traded credit, such as Anthropic and Jane Street
-- 2042 to 2049 bonds are priced off five-year tenant risk
-- trading costs and quotes: prices are fund valuations, not trades
-
-## Data
-
-- **Prices:** medians of fund valuations filed with the SEC, then one fund's published holdings.
-- **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing.
-- **Lending and fund flows:** `data/lending.csv`, from the same SEC filings, May to October 2026. Which funds report changes from month to month.
-- **Terms:** `data/bonds*.json` link each source and mark every estimate. Several finish dates are estimates, and the delay number depends on them.
-- **Corrections:** an audit on 22 December fixed two finish dates and two repayment rates (`data/corrections.json`). The delay number moved from 267bp to 257bp.
-
-## Run it
-
-```
-pip install numpy pandas scipy pytest openpyxl
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending page_data; do python study/$f.py; done
-python -m pytest
+```mermaid
+flowchart LR
+    A[Version 2<br/>beat simple rules<br/>on ten bonds] --> B[Version 3<br/>passed a clean test<br/>on six unseen bonds]
+    B --> C[Failed on<br/>December prices]
+    C --> E[Misses followed<br/>how late sites were]
+    E --> F[Version 4<br/>adds delay<br/>not yet proven]
+    F --> G[Live test<br/>to 30 June 2027]
 ```
 
-Student research, not investment advice. Default history: [Moody's, 1983 to 2015](https://www.almendron.com/tribuna/wp-content/uploads/2019/03/moodys-project-finance-default-study-1983-2015.pdf).
+- **Rules first:** the clean tests were written down before the results, in [PREREGISTRATION.md](PREREGISTRATION.md).
+- **Not proven:** the current version was built after seeing these prices.
+- **Biggest weakness:** prices are fund valuations, not trades. Several finish dates are estimates.
+
+[DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it.
+
+Student research, not investment advice.

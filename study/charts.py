@@ -1,0 +1,138 @@
+"""Draw every chart in the README from the saved results. Run last: python study/charts.py (needs matplotlib)."""
+import datetime as dt
+import json
+
+import matplotlib
+import numpy as np
+import pandas as pd
+from implied_dates import ROOT, terms
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+BLUE, ORANGE, GREY, INK, SOFT, LINE = "#1f63b8", "#d9822b", "#b6bec8", "#1d2733", "#5b6673", "#e3e7ec"
+OUT = ROOT / "charts"
+plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK,
+                     "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": LINE, "xtick.major.size": 0, "ytick.major.size": 0,
+                     "axes.grid.axis": "x", "grid.color": LINE, "grid.linewidth": .8, "axes.axisbelow": True})
+load = lambda n: json.loads((ROOT / f"study/{n}.json").read_text())  # noqa: E731
+short = lambda s: s.split(" (")[0]  # noqa: E731
+
+
+def start(title, sub, h=4.6):
+    f, a = plt.subplots(figsize=(10, h))
+    f.text(.012, 1 - .26 / h, title, fontsize=16, weight=600, va="top")
+    f.text(.012, 1 - .62 / h, sub, fontsize=11, color=SOFT, va="top")
+    return f, a
+
+
+def save(f, a, name, h, left=.22, bottom=.62, top=1.05, right=.97):
+    f.subplots_adjust(left=left, right=right, top=1 - top / h, bottom=bottom / h)
+    f.savefig(OUT / f"{name}.png", dpi=160, facecolor="white")
+    plt.close(f)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    names = {k: short(v["name"]) for k, v in terms().items()}
+    t, m = pd.read_csv(ROOT / "study/today.csv"), load("today")
+
+    h = 6.6
+    f, a = start("Late sites pay the most, even with the strongest tenants", "What the three numbers add up to for each bond, in bp over risk-free, 21 December 2026", h)
+    d = t.sort_values("spread").reset_index(drop=True)
+    left = np.zeros(len(d))
+    for v, c, n in ((np.full(len(d), m["base"]), GREY, "Base"), (m["share"] * d.tenant_bp, BLUE, "Tenant's credit"), (m["cost"] * d.years_left, ORANGE, "Delay")):
+        a.barh(d.index, v, .62, left=left, color=c, label=n, edgecolor="white", linewidth=1.2)
+        left += v
+    a.scatter(d.spread, d.index, marker="|", s=230, color=INK, linewidth=2.6, label="What the bond pays", zorder=4)
+    T = {"COREWEAVE": "CoreWeave", "ORACLE": "Oracle", "AMAZON COM": "Amazon", "ALPHABET": "Google", "META PLATFORMS": "Meta", "NVIDIA": "Nvidia"}
+    a.set_yticks(d.index, [f"{names[b]}, {T[x]}" for b, x in zip(d.bond, d.tenant)])
+    a.grid(True, axis="x")
+    a.legend(loc="lower right", frameon=False)
+    save(f, a, "01_what_you_are_paid_for", h, left=.285, bottom=.4)
+
+    h = 4.2
+    f, a = start("A year of delay costs three times what it did in August", "Extra yield for each year a site is unfinished, in bp. Thin lines show the 90% range.", h)
+    o = load("implied_dates")["over_time"]
+    x = np.arange(len(o))
+    a.bar(x, [r["cost"] for r in o], .5, color=[GREY] * (len(o) - 1) + [ORANGE])
+    a.vlines(x + .34, [r["low"] for r in o], [r["high"] for r in o], color=SOFT, linewidth=1.8)
+    for i, r in enumerate(o):
+        a.text(i, r["cost"] + 7, f"{r['cost']:.0f}", ha="center", fontsize=14)
+    a.set_xticks(x, [f"{dt.date.fromisoformat(r['date']):%-d %b}" for r in o], fontsize=12)
+    a.set_yticks([])
+    save(f, a, "02_price_of_delay", h, left=.03, bottom=.4)
+
+    h = 4.4
+    f, a = start("Bonds the model called cheap were bad buys", "Return after ranking on each date with that day's prices only, %", h)
+    p = load("ranking")["periods"]
+    x = np.arange(len(p))
+    for k, c, off, n in (("cheap", ORANGE, -.18, "Cheapest third"), ("dear", BLUE, .18, "Dearest third")):
+        v = [r[k] for r in p]
+        a.bar(x + off, v, .32, color=c, label=n)
+        for i, y in enumerate(v):
+            a.text(i + off, y + (.08 if y >= 0 else -.08), f"{y:+.1f}", ha="center", va="bottom" if y >= 0 else "top")
+    a.axhline(0, color=SOFT, linewidth=1)
+    a.set_xticks(x, [f"{dt.date.fromisoformat(r['start']):%-d %b} to {dt.date.fromisoformat(r['end']):%-d %b}" for r in p], fontsize=11.5)
+    a.set_yticks([])
+    a.set_ylim(-3.6, 1.2)
+    a.spines["bottom"].set_visible(False)
+    a.legend(loc="lower left", frameon=False)
+    save(f, a, "03_cheap_against_dear", h, left=.03, bottom=.4)
+
+    h = 5.2
+    f, a = start("The bonds that fell most were the ones nobody had borrowed", "Share lent out by reporting US funds, end of August, against the rise in spread to 21 December", h)
+    s = load("lending")
+    worst = set(s["worst_four"])
+    place = {"PERURIDGE": (9, 5), "SOUTHVALLEY": (9, -8), "EDGED": (9, -3), "GALAXY": (9, -12), "CORZ": (9, 4), "MERIDIAN": (9, -13), "STINGRAY": (9, 4),
+             "BLACKPEARL": (9, -6), "CIPHER": (9, -12), "APLD1": (9, 3), "FLASH": (9, -10)}
+    for b, l, w in s["august"]:
+        a.scatter(l, w, s=90, color=ORANGE if b in worst else BLUE, edgecolor="white", linewidth=1.5, zorder=3)
+        a.annotate(names[b], (l, w), xytext=place.get(b, (8, -4)), textcoords="offset points", fontsize=10.5)
+    a.axhline(0, color=SOFT, linewidth=1)
+    a.grid(True, axis="both")
+    a.set_xlabel("Lent out, %")
+    a.set_ylabel("Rise in spread, bp")
+    a.set_xlim(-1, 41)
+    a.set_ylim(-60, 345)
+    save(f, a, "04_short_sellers", h, left=.085)
+
+    h = 6.2
+    f, a = start("Four bonds used up six months of cushion in seven weeks", "Dot: rise in spread from 31 October to 21 December. Bar: how far it can rise in six months before you lose money. In bp.", h)
+    d = pd.read_csv(ROOT / "study/sheet.csv").dropna(subset=["since_october"]).sort_values("since_october").reset_index(drop=True)
+    hit = d.since_october > d.cushion
+    a.barh(d.index, d.cushion, .5, color=GREY, label="Six-month cushion")
+    a.scatter(d.since_october[~hit], d.index[~hit], s=80, color=BLUE, zorder=3, edgecolor="white", label="Rise within the cushion")
+    a.scatter(d.since_october[hit], d.index[hit], s=80, color=ORANGE, zorder=3, edgecolor="white", label="Rise beyond the cushion")
+    a.axvline(0, color=SOFT, linewidth=1)
+    a.set_yticks(d.index, [names[b] for b in d.bond])
+    a.grid(True, axis="x")
+    a.legend(loc="lower right", frameon=False)
+    save(f, a, "05_cushion", h, bottom=.4)
+
+    h = 5.4
+    f, a = start("Only Nvidia's landlords could not refinance today", "Rent after costs, divided by interest on a new loan at today's yield. Below 1.0, the rent does not cover it.", h)
+    d = pd.read_csv(ROOT / "study/cash.csv").dropna(subset=["cover"]).sort_values("cover", ascending=False).reset_index(drop=True)
+    a.barh(d.index, d.cover, .55, color=[ORANGE if c < 1 else BLUE for c in d.cover])
+    a.axvline(1, color=INK, linewidth=1.4)
+    for i, c in enumerate(d.cover):
+        a.text(c + (.05 if c > 1 else -.05), i, f"{c:.2f}x", va="center", ha="left" if c > 1 else "right", color=INK)
+    a.set_yticks(d.index, [names[b] for b in d.bond])
+    a.set_xticks([])
+    save(f, a, "06_refinancing", h, bottom=.25)
+
+    h = 4.9
+    f, a = start("The closest trade loses money if nothing changes", "Buy ComputeCo 2 (Oracle), sell ComputeCo 3 (CoreWeave). Points per 100 by June 2027, after costs.", h)
+    r = sorted(load("trades")["main"]["scenarios"], key=lambda z: z[1])
+    a.barh(range(len(r)), [v for _, v in r], .55, color=[ORANGE if v < 0 else BLUE for _, v in r])
+    for i, (_, v) in enumerate(r):
+        a.text(v + (.6 if v >= 0 else -.6), i, f"{v:+.1f}", va="center", ha="left" if v >= 0 else "right")
+    a.axvline(0, color=SOFT, linewidth=1)
+    a.set_yticks(range(len(r)), [n.replace(", the model's tenant difference", "") for n, _ in r], fontsize=10.5)
+    a.set_xticks([])
+    a.set_xlim(-36, 28)
+    save(f, a, "07_trade", h, left=.46, bottom=.25)
+
+
+if __name__ == "__main__":
+    main()
