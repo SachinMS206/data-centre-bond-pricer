@@ -82,3 +82,17 @@ Written on 22 December 2026, before collecting their terms or pricing them. I ha
 **Pass:** version 5 has the smallest average miss in bp. Three bonds cannot prove much either way, so the result is reported whatever it is, and the 17-bond fit is not changed to suit it.
 
 **Result, same day:** version 5 failed. Average misses were 28bp for version 4, 101bp for version 5, 189bp for the average spread and 208bp for the tenant alone. Both versions with delay beat both rivals without it. Adding debt made the test worse, mainly on SE Cosmos. Jane Street's spread came from its August bond sale because I found no December price. No fit was changed.
+
+# Two bonds I missed
+
+Written on 22 December 2026, before running any version of the model on them.
+
+**Correction:** the section above says the three bonds were every unused single-site data-centre bond in the holdings file. That was wrong. DDC 01 (CoreWeave) and Yondr JK 1 (Oracle) were in the same file, and my name search missed them. I have now read every secured bond due in 2030 or later in the seven files by eye and found no others.
+
+**Already seen:** both prices on 21 December (DDC 01 86.50, Yondr 85.61). A bond's rough yield can be worked out from its price, so this test is less blind than it should be.
+
+**Frozen:** the same two versions, the same rules for tenant spread, finish date and repayments, and the same rivals. Inputs are in `data/bonds_missed.json`, committed with this note.
+
+**Weak inputs, named before the result:** Yondr's finish date is known only as 2028, so the rule gives 31 December 2028. I will also show 30 June 2028. DDC 01 uses May 2027, and I will also show three months later.
+
+**Reported whatever happens:** the average miss on these two, and on all five unseen bonds together. The five-bond figure replaces the three-bond one as the headline test.
