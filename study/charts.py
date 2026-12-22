@@ -38,7 +38,7 @@ def main():
     t = pd.read_csv(ROOT / "study/today.csv")
 
     h = 6.6
-    f, a = start("Bonds pay for lateness and debt, not just the tenant", "What the model adds up to for each bond, in bp over risk-free, 21 December 2026", h)
+    f, a = start("What each bond pays for, if debt counts too", "What the version with debt adds up to for each bond, in bp over risk-free, 21 December 2026", h)
     d = t.sort_values("spread").reset_index(drop=True)
     left = np.zeros(len(d))
     k = load("attack")
@@ -176,6 +176,22 @@ def main():
     a.set_xlabel("Better rated on the left")
     a.set_ylabel("Extra yield, bp")
     save(f, a, "10_ratings", h, left=.085)
+
+    h = 4.6
+    u = load("unseen")
+    f, a = start("The delay model missed three unseen bonds by 28bp on average", "Extra yield in bp, 21 December 2026. The rules were published before the test. Adding debt made it worse.", h)
+    r = list(u["rows"].values())
+    x = np.arange(len(r))
+    for i, (key, c, n) in enumerate(((None, INK, "What it pays"), ("version 4", BLUE, "Tenant and delay"), ("version 5", ORANGE, "Tenant, delay and debt"), ("average", GREY, "Average of other bonds"))):
+        v = [z["pays"] if key is None else z["guess"][key] for z in r]
+        a.bar(x + (i - 1.5) * .2, v, .18, color=c, label=n)
+        for j, y in zip(x, v):
+            a.text(j + (i - 1.5) * .2, y + 10, f"{y:.0f}", ha="center", fontsize=11)
+    a.set_xticks(x, [z["name"] for z in r], fontsize=12)
+    a.set_yticks([])
+    a.set_ylim(0, 960)
+    a.legend(loc="upper center", ncol=4, frameon=False)
+    save(f, a, "11_unseen_bonds", h, left=.03, bottom=.4)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,23 @@ The short version is in [README.md](README.md). This page has every check, resul
 
 AI data centres are being built with bonds that rely on one tenant each. This project prices 23 of them, about $107bn, across Nvidia, Microsoft, Google, Amazon, Meta, Oracle and CoreWeave.
 
-## The answer: lateness and debt, not just the tenant
+## The test on three unseen bonds
+
+Rules first, in [PREREGISTRATION.md](PREREGISTRATION.md). I checked the full holdings of seven State Street bond funds, and these were the only single-site data-centre bonds I had not used.
+
+| Bond | Tenant | Pays | Tenant and delay | With debt | Average of others |
+|---|---|---|---|---|---|
+| Zenith Arc | Jane Street | 773bp | 710bp | 661bp | 451bp |
+| SE Cosmos | SoftBank | 596bp | 593bp | 741bp | 451bp |
+| Raylan | Anthropic, Google-backed | 552bp | 569bp | 505bp | 451bp |
+| **Average miss** | | | **28bp** | **101bp** | **189bp** |
+
+Using the tenant alone missed by 208bp. The debt version did worst on SE Cosmos, which has heavy debt but whose rent starts on a fixed date even if the site is late. Counting that as no delay would bring the debt version to 589bp, but I only noticed it while collecting the terms, so it does not count.
+
+Fitting all 20 bonds together gives 194bp for a year of delay and 15bp for debt, with an 84% fit.
+
+## With debt added
+
 
 **spread = 213bp + 0.29 × the tenant's own spread + 149bp × years until finished + 22bp × debt per megawatt above $10.75m**
 
@@ -23,9 +39,9 @@ AI data centres are being built with bonds that rely on one tenant each. This pr
 - **Credit ratings do not explain it.** The 17 bonds sit between BB+ and BB-. Ratings alone explain 4% of the differences and miss by 176bp, worse than guessing the average. The two Nvidia bonds average between BB+ and BB and pay 707bp, while the other 15 average about BB- and pay 417bp. Added to the full model, ratings cut the cost of delay only to 143bp and make the average miss slightly worse, 84bp against 81bp. Some ratings are from the sale and may have changed (`data/ratings.json`).
 - **Above the historical record.** Moody's found that about 1.4% of project loans defaulted in each of their first three years, and those failing during construction recovered 70%. At that recovery, 149bp fits about one site in 20 failing every year, close to four times the record. Investors always charge more than average losses, so this shows fear in the price. It does not prove the price is wrong.
 
-This is version 5. It was found on 22 December, after seeing every price here, so it is not proven.
+This is version 5. It was found on 22 December, after seeing every price here, and it lost to the simpler version on the three unseen bonds.
 
-## The simpler version used below
+## The simpler version, which won the test
 
 Most of the work below was done first, with three numbers and no debt:
 
@@ -178,7 +194,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

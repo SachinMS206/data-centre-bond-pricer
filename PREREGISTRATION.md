@@ -80,3 +80,5 @@ Written on 22 December 2026, before collecting their terms or pricing them. I ha
 **Rivals:** the average spread of the 17 bonds, and tenant's spread alone fitted on the 17.
 
 **Pass:** version 5 has the smallest average miss in bp. Three bonds cannot prove much either way, so the result is reported whatever it is, and the 17-bond fit is not changed to suit it.
+
+**Result, same day:** version 5 failed. Average misses were 28bp for version 4, 101bp for version 5, 189bp for the average spread and 208bp for the tenant alone. Both versions with delay beat both rivals without it. Adding debt made the test worse, mainly on SE Cosmos. Jane Street's spread came from its August bond sale because I found no December price. No fit was changed.

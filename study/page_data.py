@@ -41,7 +41,7 @@ def main():
                 sites=[[r.name, round(r.debt_per_mw, 2), r.price] for r in rec.itertuples(index=False)], calendar=json.loads((ROOT / "data/calendar.json").read_text()),
                 tests=tests, trade=trade, cost=[[x["date"], x["cost"], x["low"], x["high"], x["explained"]] for x in im["over_time"]],
                 late=late, power=[[x["date"], x["power"], x["power_low"], x["power_high"]] for x in load("power")["by_date"]], error=im["typical_error_years"],
-                ranking=[[x["start"], x["end"], x["cheap"], x["dear"]] for x in load("ranking")["periods"]], record=load("record"), four=[load("attack")["four"]["builder"][k] for k in ("base", "share", "delay", "debt")], siteDebt=load("attack")["site_debt"],
+                ranking=[[x["start"], x["end"], x["cheap"], x["dear"]] for x in load("ranking")["periods"]], record=load("record"), unseen=load("unseen")["rows"], four=[load("attack")["four"]["builder"][k] for k in ("base", "share", "delay", "debt")], siteDebt=load("attack")["site_debt"],
                 delayWithDebt=load("attack")["delay_with_debt"], exits=load("exits")["rows"],
                 lent=[[raw[b]["name"], round(l, 1), round(w)] for b, l, w in load("lending")["august"]],
                 sheet=json.loads(pd.read_csv(ROOT / "study/sheet.csv").to_json(orient="records")))

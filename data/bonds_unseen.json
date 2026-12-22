@@ -1,0 +1,11 @@
+{
+ "ZENITHARC": {"name": "Zenith Arc (Oklahoma)", "sponsor": "Fluidstack / Coatue", "tenant": "JANE STREET", "coupon": 8.875, "maturity": "2031-08-31", "size": 2250, "mw": 149, "repay": [0, 0], "repay_from": null, "built": "2028-09-30", "price": 86.884,
+  "tenant_yield": [7.294, "2026-08-31", 5.0], "estimated": ["tenant spread: from Jane Street's five-year sale in August, because no December price was found", "no early repayments"],
+  "notes": "Final phase targeted for September 2028. A flood permit was refused in September and later granted with conditions.", "sources": ["https://www.okmulgeefluidstack.io/", "https://ccir.io/credit/data-centers", "https://www.fi-desk.com/jane-street-launches-giant-bond-issuance/"]},
+ "SECOSMOS": {"name": "SE Cosmos (Austin)", "sponsor": "SB Energy", "tenant": "SOFTBANK", "coupon": 8.875, "maturity": "2031-05-31", "size": 999, "mw": 50, "repay": [0, 0], "repay_from": null, "built": "2027-12-31", "price": 93.316, "tenant_bp": 600,
+  "estimated": ["exact maturity day in May 2031", "tenant swap: reported above 600bp on 8 December", "no early repayments"], "notes": "Phases finish in 2026 and 2027, but rent starts by 11 December 2026 even if they are late.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm", "https://www.tradingview.com/news/tradingview:f574803687406:0-weekly-recap-softbank-s-cds-spread-tops-600-basis-points-and-bond-spread-hits-record/"]},
+ "RAYLAN": {"name": "Raylan (Kentucky)", "sponsor": "TeraWulf", "tenant": "ALPHABET", "coupon": 10.25, "maturity": "2031-12-15", "size": 5250, "mw": 401, "repay": [0, 0], "repay_from": null, "built": "2028-05-31", "price": 99.751, "tenant_bp": 90.1,
+  "estimated": ["exact maturity day in December 2031", "no early repayments"], "notes": "Leased to Anthropic. Google backs the lease only once each building is finished, and not if Anthropic leaves because of delay. Settles on 28 December.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/0001083301/000162828026079803/wulf-20261216.htm", "https://www.sec.gov/Archives/edgar/data/0001083301/000162828026078720/wulf-20261214.htm"]}
+}

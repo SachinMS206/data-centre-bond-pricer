@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml)
 
-AI data centres are being built with bonds that rely on one tenant each. I priced 23 of them, about $107bn, to find out what investors are really being paid for. **The answer is lateness and debt, not just the tenant.**
+AI data centres are being built with bonds that rely on one tenant each. I priced 23 of them, about $107bn, to find out what investors are really being paid for. **The answer is lateness, not just the tenant.**
 
 ```mermaid
 flowchart LR
@@ -16,32 +16,37 @@ flowchart LR
 
 ## The result
 
-**spread = 213bp + 0.29 × the tenant's own spread + 149bp for each year until the building is finished + 22bp for each $1m of debt per megawatt above a typical site**
+**A year of delay costs roughly 150 to 260bp**, as much as a tenant with 500 to 1,000bp more credit risk. Two versions of the model set that range:
 
-These explain 84% of the differences between 17 bonds on 21 December 2026. A year of delay costs as much as a tenant with about 500bp more credit risk.
+| Version | Spread equals | Fits 17 bonds | Miss on 3 unseen bonds |
+|---|---|---|---|
+| **Tenant and delay** | 176bp + 0.26 × tenant's spread + 257bp × years late | 74% | **28bp** |
+| Tenant, delay and debt | 213bp + 0.29 × tenant's spread + 149bp × years late + 22bp × extra debt | 84% | 101bp |
+| Average of other bonds | – | – | 189bp |
 
-![What each bond pays for](charts/01_what_you_are_paid_for.png)
+Years late means years until the building is finished. Extra debt is each $1m per megawatt above a typical site.
 
-**Why an Nvidia-backed bond pays 726bp:** at Peru Ridge, Nvidia's own credit explains 22bp, delay about 202bp and heavy debt about 265bp.
+## The test on bonds it had never seen
+
+I published the rules, then priced the only three data-centre bonds in the fund files that I had never used. **The delay model missed by 28bp on average. Ignoring delay missed by 189bp or more.** The version with debt failed. Three bonds is a small test, and Jane Street's own spread dates from August.
+
+![Three unseen bonds](charts/11_unseen_bonds.png)
 
 ## I tried to break it
 
-**My first headline was too high.** I started with 257bp for a year of delay. Then I tested a rival explanation: the late sites also carry the most debt. In December, debt explained the bonds as well as lateness did. With both in the model, delay costs 149bp, and its 90% range is wide: 26 to 237bp.
-
-![Price of delay](charts/02_price_of_delay.png)
-
-**What survived:**
-- **The finish dates I used:** builders' targets give 149bp and contract deadlines give 135bp.
-- **Every other reasonable choice:** I ran 280 versions, changing the dates, bonds, controls and method. Delay costs money in 277 of them, and more than 100bp a year in 260.
-- **Luck:** with debt kept in, shuffled finish dates match the result about 14 times in 10,000.
+- **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. That fits the 17 bonds better but failed on the three new ones, so debt is a maybe.
+- **Is it the credit rating?** No. Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more.
+- **Is it the dates I chose?** With debt included, builders' targets give 149bp and contract deadlines give 135bp.
+- **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them, and more than 100bp a year in 260.
+- **What did not survive:** my claim that the price of delay had tripled since August. Allowing for debt, it rose from 79bp to 149bp.
 
 ![Every version of the model](charts/09_every_version.png)
 
-**The credit rating is not the answer either.** Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more. With ratings added, a year of delay still costs 143bp.
-
 ![Credit ratings against yield](charts/10_ratings.png)
 
-**What did not survive:** the claim that the price of delay had tripled since August. And lateness and debt overlap, so 17 bonds cannot say exactly how much belongs to each.
+![What each bond pays for](charts/01_what_you_are_paid_for.png)
+
+![Price of delay](charts/02_price_of_delay.png)
 
 ## What makes lateness dangerous
 
@@ -84,12 +89,12 @@ flowchart LR
     A[Version 2<br/>beat simple rules<br/>on ten bonds] --> B[Version 3<br/>passed a clean test<br/>on six unseen bonds]
     B --> C[Failed on<br/>December prices]
     C --> E[Misses followed<br/>how late sites were]
-    E --> F[Version 4<br/>adds delay] --> H[Version 5<br/>adds debt<br/>not yet proven]
+    E --> F[Version 4<br/>adds delay] --> H[Priced three<br/>unseen bonds<br/>28bp average miss]
     H --> G[Live test<br/>to 30 June 2027]
 ```
 
 - **Rules first:** the clean tests were written down before the results, in [PREREGISTRATION.md](PREREGISTRATION.md).
-- **Not proven:** the current version was built after seeing these prices.
+- **Not yet proven:** both versions were built after seeing the 17 prices. The three-bond test is the only clean one for delay so far.
 - **Biggest weakness:** prices are fund valuations, not trades. Several finish dates are also estimates.
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it.

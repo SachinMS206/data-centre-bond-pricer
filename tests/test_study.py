@@ -160,7 +160,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 10 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 11 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -185,16 +185,23 @@ def test_debt_test_and_versions_quoted():
     x, text = json.loads((ROOT / "study/attack.json").read_text()), quoted()
     b, c = x["four"]["builder"], x["four"]["contract"]
     base = b["base"] + b["debt"] * x["typical_debt"]
-    assert f"spread = {base:.0f}bp + {b['share']:.2f} ×" in text and f"{b['delay']:.0f}bp for each year" in text and f"{b['debt']:.0f}bp for each $1m" in text
+    assert f"{base:.0f}bp + {b['share']:.2f} × tenant's spread + {b['delay']:.0f}bp × years late + {b['debt']:.0f}bp × extra debt" in text
     assert f"contract deadlines give {c['delay']:.0f}bp" in text and "{:.0f} to {:.0f}bp".format(*x["both"]["delay_range"]) in text
-    assert f"I ran {x['versions']} versions" in text and f"in {x['positive']} of them" in text and f"in {x['above_100']}." in text
+    assert f"I ran {x['versions']}. Delay costs money in {x['positive']} of them" in text and f"in {x['above_100']}." in text
     assert "123, 79, 98 and 161bp" in text and [round(v) for v in x["delay_with_debt"]] == [123, 79, 98, 161, 149]
-    assert f"about {1e4 * x['shuffled_share']:.0f} times in 10,000" in text
-    n = x["nevada"]["PERURIDGE"]
-    assert all(f"{n[k]:.0f}bp" in text for k in ("pays", "delay", "debt", "tenant"))
 
 
 def test_ratings_quoted():
     x, text = json.loads((ROOT / "study/rating.json").read_text()), quoted()
     assert f"explain {100 * x['rating']['fit']:.0f}% of the differences" in text and x["corr"] < 0
-    assert f"still costs {x['full_and_rating']['b'][2]:.0f}bp" in text and f"pay {x['nvidia_spread']:.0f}bp" in text and f"pay {x['others_spread']:.0f}bp" in text
+    assert f"only to {x['full_and_rating']['b'][2]:.0f}bp" in text and f"pay {x['nvidia_spread']:.0f}bp" in text and f"pay {x['others_spread']:.0f}bp" in text
+
+
+def test_unseen_bonds_use_frozen_numbers_and_failure_is_quoted():
+    import unseen
+    x, text = json.loads((ROOT / "study/unseen.json").read_text()), quoted()
+    b, m = json.loads((ROOT / "study/attack.json").read_text())["four"]["builder"], json.loads((ROOT / "study/today.json").read_text())
+    assert unseen.V5 == pytest.approx((b["base"], b["share"], b["delay"], b["debt"]), rel=1e-6)
+    assert unseen.V4 == pytest.approx((m["base"], m["share"], m["cost"]), rel=1e-6)
+    assert x["winner"] == "version 4" and "The version with debt failed" in text
+    assert "**{:.0f}bp** | **{:.0f}bp** | **{:.0f}bp**".format(*(x["miss_bp"][k] for k in ("version 4", "version 5", "average"))) in text
