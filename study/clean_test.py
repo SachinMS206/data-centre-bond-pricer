@@ -1,7 +1,6 @@
 """The third version on six bonds it was not designed, fitted or tested on. Rules: PREREGISTRATION.md."""
 import json
 
-import numpy as np
 import pandas as pd
 from run import CUT, ROOT, load
 from scipy.optimize import minimize_scalar

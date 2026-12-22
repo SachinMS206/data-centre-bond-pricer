@@ -1,0 +1,42 @@
+{
+ "2026-09-30": {
+  "prices": 21,
+  "bonds": 21,
+  "model": 0.702,
+  "peer": 0.626,
+  "same": 0.616,
+  "bb": 1.931,
+  "closer_than_peer": 10,
+  "beats_all_in_resamples": 0.165
+ },
+ "2026-10-31": {
+  "prices": 20,
+  "bonds": 20,
+  "model": 1.211,
+  "peer": 1.743,
+  "same": 2.329,
+  "bb": 1.578,
+  "closer_than_peer": 12,
+  "beats_all_in_resamples": 0.973
+ },
+ "2026-12-21": {
+  "prices": 15,
+  "bonds": 15,
+  "model": 2.078,
+  "peer": 3.181,
+  "same": 4.036,
+  "bb": 3.051,
+  "closer_than_peer": 11,
+  "beats_all_in_resamples": 0.865
+ },
+ "all": {
+  "prices": 56,
+  "bonds": 21,
+  "model": 1.252,
+  "peer": 1.709,
+  "same": 2.144,
+  "bb": 2.105,
+  "closer_than_peer": 33,
+  "beats_all_in_resamples": 0.985
+ }
+}

@@ -5,20 +5,32 @@ import re
 import pandas as pd
 from run import ROOT, TEST
 
-b = json.loads((ROOT / "data/bonds.json").read_text())
-t = pd.read_csv(ROOT / "study/breakeven.csv").set_index("bond")
-x = json.loads((ROOT / "study/results.json").read_text())
-r = json.loads((ROOT / "study/robustness.json").read_text())
-c = pd.read_csv(ROOT / "data/curve.csv")
-c = c[c.date == TEST]
-bonds = [dict(id=k, name=v["name"], tenant={"COREWEAVE": "CoreWeave", "ORACLE": "Oracle", "AMAZON COM": "Amazon", "ALPHABET": "Google",
-              "META PLATFORMS": "Meta"}[v["tenant"]], coupon=v["coupon"], maturity=v["maturity"], repay=v["repay"], from_=v["repay_from"],
-              built=v["built"], price=round(t.price[k], 2), spread=round(t.spread[k]), ten=round(t.tenant_bp[k]),
-              loss=round(t.ceiling_loss[k], 3), chg=None if pd.isna(t.change[k]) else round(t.change[k]), notes=v["notes"], est=v["estimated"],
-              src=v["contract"]) for k, v in b.items()]
-trade = json.loads((ROOT / "study/trades.json").read_text())["galaxy"]["scenarios"]
-data = dict(trade=[(n, round(v, 1)) for n, v in trade], asof=TEST, bonds=bonds, curve=[c.years.tolist(), c.df.tolist()], fit=x["fit"], ranges=r["ranges_90pct"],
-            bb=float(pd.read_csv(ROOT / "data/market.csv").set_index("date").bb_oas[TEST]))
-p = ROOT / "docs/index.html"
-s = re.sub(r"(/\*DATA\*/).*?(/\*END\*/)", lambda m: m[1] + json.dumps(data) + m[2], p.read_text(), flags=re.S)
-p.write_text(s)
+T = {"COREWEAVE": "CoreWeave", "ORACLE": "Oracle", "AMAZON COM": "Amazon", "ALPHABET": "Google", "META PLATFORMS": "Meta", "NVIDIA": "Nvidia",
+     "MICROSOFT": "Microsoft"}
+
+
+def main():
+    raw = {k: v for f in ("bonds", "bonds_new", "bonds_clean") for k, v in json.loads((ROOT / f"data/{f}.json").read_text()).items()}
+    t = pd.read_csv(ROOT / "study/today.csv").set_index("bond")
+    m = json.loads((ROOT / "study/today.json").read_text())
+    c = pd.concat([pd.read_csv(ROOT / "data/curve.csv"), pd.read_csv(ROOT / "data/long_curve.csv")])
+    c = c[c.date == TEST].sort_values("years").drop_duplicates("years")
+    load = lambda n: json.loads((ROOT / f"study/{n}.json").read_text())  # noqa: E731
+    bonds = [dict(id=k, name=raw[k]["name"], tenant=T[r.tenant], coupon=raw[k]["coupon"], maturity=raw[k]["maturity"], repay=raw[k]["repay"],
+                  from_=raw[k]["repay_from"], built=raw[k]["built"], price=round(r.price, 2), spread=round(r.spread), ten=round(r.tenant_bp),
+                  years=r.years_left, fair=round(r.fair), cheap=round(r.cheap_bp), notes=raw[k]["notes"], est=raw[k]["estimated"],
+                  src=raw[k]["contract"]) for k, r in t.iterrows()]
+    a, k, d, v = load("autumn_test"), load("clean_test")["all"], load("december_new"), load("delay_test")["all"]
+    two, new = a["autumn, unseen"], a["new companies, unseen"]
+    tests = [["Version 2, ten bonds, autumn", two["model"], min(two["same"], two["bb"])], ["Version 2, five new bonds", new["model"], min(new["same"], new["bb"])],
+             ["Version 3, six untouched bonds", k["model"], k["peer"]], ["Version 3, December, five newer bonds", d["model"], d["peer"]],
+             ["Version 4, 21 bonds, not a clean test", v["model"], v["peer"]]]
+    trade = [(n, round(x, 1)) for n, x in load("trades")["nevada"]["scenarios"]]
+    data = dict(asof=TEST, bonds=bonds, curve=[c.years.tolist(), c.df.tolist()], model=[m["base"], m["share"], m["cost"]], ranges=m["ranges"],
+                tests=tests, trade=trade)
+    p = ROOT / "docs/index.html"
+    p.write_text(re.sub(r"(/\*DATA\*/).*?(/\*END\*/)", lambda z: z[1] + json.dumps(data) + z[2], p.read_text(), flags=re.S))
+
+
+if __name__ == "__main__":
+    main()

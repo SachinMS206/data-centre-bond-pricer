@@ -117,9 +117,41 @@ def galaxy(bonds, dfs, a):
     return dict(gap=gap, ratio=ratio, carry6=c, price_at_peer_spread=peer, points=peer - pl0, breakeven_chance_of_loss=win / (win - lose)), rows, out
 
 
+def pair(long, short, cases, price_cases, target):
+    """Six-month results for a spread-duration-matched pair, from any of the 23 bonds."""
+    from delay_model import everything
+    bonds, dfs, _ = load(extra=True, new=True, clean=True)
+    a, df = everything().a, dfs[TEST]
+    q = a[a.date == TEST].set_index("bond")
+    L, S, day = bonds[long], bonds[short], D(TEST) + dt.timedelta(182)
+    pl0, ps0, sl, ss = q.price[long], q.price[short], q.spread[long], q.spread[short]
+    dur = lambda b, s: bond_at(b, D(TEST), df, s - 50) - bond_at(b, D(TEST), df, s + 50)  # noqa: E731
+    ratio = dur(L, sl) / dur(S, ss)
+    c = carry(L, pl0, df, 0.5) - ratio * carry(S, ps0, df, 0.5)
+    cost = COST_BOND * (1 + ratio) + BORROW * ratio
+    rows = [(n, bond_at(L, day, df, sl + x) - pl0 - ratio * (bond_at(S, day, df, ss + y) - ps0) + c - cost) for n, x, y in cases]
+    rows += [(n, x - pl0 - ratio * (y - ps0) + c - cost) for n, x, y in price_cases]
+    h = a[a.bond.isin([long, short])].pivot_table(index="date", columns="bond", values="spread").dropna()
+    return dict(gap=ss - sl, ratio=ratio, carry6=c, long_price=pl0, short_price=ps0, target=target,
+                history={d: round(float(v)) for d, v in (h[short] - h[long]).items()}), rows
+
+
 def main():
     bonds, dfs, a = load()
     res = {}
+    g = 109.0
+    k, rows = pair("PERURIDGE", "GALAXY",
+                   [("Gap widens to 200bp", 0.5 * (g - 200), 0.5 * (200 - g)), ("Gap widens to 285bp, the model's tenant difference", 0.5 * (g - 285), 0.5 * (285 - g)),
+                    ("Nothing changes", 0, 0), ("Both 100bp wider", 100, 100), ("Gap closes to zero", g / 2, -g / 2),
+                    ("Nevada power trouble: Peru Ridge +200bp", 200, 0)],
+                   [("CoreWeave defaults: Peru Ridge 75, Galaxy 45", 75, 45), ("CoreWeave defaults: Peru Ridge 70, Galaxy 60", 70, 60),
+                    ("Nevada project fails: Peru Ridge worth 50", 50, 88.709)], 200)
+    res["nevada"] = dict(k, scenarios=rows)
+    print("NEVADA", k)
+    print(*[f"  {n}: {v:+.1f}" for n, v in rows], sep="\n")
+    k, rows = pair("ELKGROVE", "APLD1", [("Gap returns to August's 82bp", 82 - 163.3, 0), ("Nothing changes", 0, 0)], [], 82)
+    res["elk"] = dict(k, scenarios=rows)
+    print("ELK", *[f"  {n}: {v:+.1f}" for n, v in rows], sep="\n")
     k, rows, hist = oracle(bonds, dfs, a)
     res["oracle"] = dict(k, scenarios=rows)
     print("ORACLE", {i: round(v, 2) for i, v in k.items()})

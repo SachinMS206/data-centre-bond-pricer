@@ -1,0 +1,10 @@
+{
+ "prices": 5,
+ "bonds": 5,
+ "model": 5.173,
+ "peer": 5.064,
+ "same": 7.337,
+ "bb": 5.115,
+ "closer_than_peer": 2,
+ "beats_all_in_resamples": 0.299
+}

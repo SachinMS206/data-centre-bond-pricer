@@ -1,72 +1,61 @@
-# Tenant spread: pricing data-centre bonds
+# Tenant spread: what data-centre bonds really pay you for
 
-The twelve high-yield bonds here raised about $26bn, each for one AI data-centre project or a small group of sites. Each has one main tenant, so each bond is partly a bet on that tenant. This project splits their prices into tenant risk, market risk and building risk.
+AI data centres are being built with bonds that rely on one tenant each. This project prices 23 of them, about $107bn, across Nvidia, Microsoft, Google, Amazon, Meta, Oracle and CoreWeave.
 
-## What it found (21 December 2026)
+## The answer: lateness, more than the tenant
 
-**1. CoreWeave's landlords are priced to do better than CoreWeave's own creditors.** If a bond's whole spread were pay for a CoreWeave default, holders would be expecting to lose at most:
+Three numbers explain 78% of the differences between 17 of these bonds on 21 December 2026:
 
-| Bond | Most they could lose |
-|---|---|
-| APLD ComputeCo (buildings finished) | 23% |
-| APLD ComputeCo 3 | 29% |
-| Core Scientific | 33% |
-| Galaxy Helios II (finishes 2028) | 52% |
-| CoreWeave's own unsecured bonds (assumed) | 60% |
+**spread = 133bp + 0.32 × the tenant's own spread + 300bp for each year until the building is finished**
 
-A bankrupt tenant may keep its lease, and a building can be re-let. This table uses no fitted numbers.
+| Number | Value | 90% range |
+|---|---|---|
+| Base | 133bp | 81 to 191 |
+| Share of the tenant's spread | 0.32 | 0.24 to 0.39 |
+| Each year unfinished | 300bp | 193 to 381 |
 
-**2. The autumn sell-off followed the tenant.** From 31 August, spreads on CoreWeave-tenant bonds rose 131bp on average and the Oracle one 108bp. Google-backed bonds rose 15bp and Amazon ones fell 5bp. That is ten bonds and only four tenants, so it is a pattern, not proof.
+- **A year of delay costs as much as a tenant with 950bp more credit risk.**
+- **The market changed its mind in the autumn.** The two Nvidia-leased bonds fell to about 81 while Nvidia's own credit barely moved. Their buildings finish in 2028 and full power comes later.
+- **CoreWeave's landlords are priced to do better than its own creditors.** If a CoreWeave default were the only risk, holders of its four landlord bonds in `study/breakeven.csv` would be pricing in a loss of at most 23% to 52%, against the usual 60% for unsecured debt.
 
-**3. Bonds with the same tenant still trade far apart.** Galaxy pays 459bp more than APLD ComputeCo with the same tenant. The market is charging for unfinished buildings and CoreWeave's right to leave if they are late.
+Pricing each bond from the other 16 misses by 2.8 points on average. Guessing the average spread misses by 5.5.
+
+## How the model got here
+
+Versions 2 and 3 were tested on prices they had not seen, with the rules written first in [PREREGISTRATION.md](PREREGISTRATION.md). The rival "peer rule" moves a bond's spread by the average move of the others.
+
+| Test, average miss in points | Model | Peer rule | No change | BB move |
+|---|---|---|---|---|
+| Version 2, ten bonds, autumn | **1.03** | – | 1.41 | 1.21 |
+| Version 2, five new bonds | **1.90** | – | 1.93 | 1.94 |
+| Version 3, six untouched bonds | **1.26** | 1.50 | 1.77 | 2.32 |
+| Version 3, five newer bonds, December | 5.17 | **5.06** | 7.34 | 5.12 |
+| Version 4, 21 bonds, not a clean test | **1.25** | 1.71 | 2.14 | 2.11 |
+
+**What is proven:** version 3 passed its clean test, winning 95% of resamples, on 11 prices. **What failed:** the December check. The misses followed how late each building was, which led to version 4. **What is not proven:** version 4 was built after seeing every price here. Its own tests are fixed and running in `live/`.
 
 ## The trade
 
-**Buy Galaxy Helios II, sell APLD ComputeCo 3.** Same tenant, both unfinished, yet Galaxy pays 364bp more, up from 205bp in August. If the first halls arrive on time and the gap halves by June 2027, it makes 5.1 points. If CoreWeave leaves, it loses about 39, so it needs that chance to be under 12%. [TRADES.md](TRADES.md) has the full case, the exits, and two ideas I tested and turned down.
-
-## The model
-
-Losses build up each year at `keep × tenant default rate + market × BB spread + build (while unfinished)`. Every promised payment, including scheduled repayments from each bond contract, is discounted at risk-free rates and that loss rate. See `tenant_spread/model.py`.
-
-| Fitted number | Value | 90% range |
-|---|---|---|
-| keep: loss when a tenant defaults | 16% | 7% to 23% |
-| market: share of the BB spread charged | 69% | 3% to 144% |
-| build: yearly cost while unfinished | 6.0% | 0% to 12% |
-
-The market and building numbers are poorly pinned down.
-
-## Does it work?
-
-It was fitted on prices to 31 August, then given December's tenant and market spreads and asked for December prices. That tests how it explains a move, not whether it can forecast one.
-
-| Average miss, points | Ten bonds |
-|---|---|
-| Model, keeping each bond's August gap | 1.6 |
-| August spread plus the move in BB spreads | 2.0 |
-| Model alone | 2.3 |
-| August spread unchanged | 2.4 |
-
-**The lead over the simple rule is not reliable.** The model was closer on 5 of 10 bonds. Leave out Galaxy and it loses, 1.95 to 1.48. In resamples it won 58% of the time. On August prices for bonds it had not seen, it missed by 2.6 points against 3.6 for using the average spread.
+**Buy Nvidia-leased Peru Ridge, sell CoreWeave-leased Galaxy.** Both finish in 2028, but the market pays only 109bp for the difference in tenant. It is a fairly priced bet on CoreWeave trouble, not free money. [TRADES.md](TRADES.md) has the numbers, and the earlier trade this model proved wrong.
 
 ## What it leaves out
 
-- CoreWeave's right to end the Galaxy lease after long delays, probably the main reason Galaxy is missed by 8 points
-- the issuer's right to repay early, which caps bonds above par
-- differences between the building companies' guarantees
-- the Raylan bond, whose tenant, Anthropic, has no traded credit
+- power dates, which can fall well after the buildings are finished
+- the issuer's right to repay early, and differences between guarantees
+- tenants with no traded credit, such as Anthropic and Jane Street
+- 2042 to 2049 bonds are priced off five-year tenant risk
 
 ## Data
 
-- **Prices:** medians of fund valuations filed with the SEC to July 2026, then one fund's published holdings. These are valuations, not trades.
-- **Tenant risk:** five-year credit default swaps from public trade reports. CoreWeave's can only be read from October 2026, so its own bonds are used throughout.
-- **Contracts:** `data/bonds.json` links each bond's indenture and marks every estimated input.
+- **Prices:** medians of fund valuations filed with the SEC, then one fund's published holdings. These are valuations, not trades.
+- **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing. CoreWeave uses its own bonds throughout.
+- **Terms:** `data/bonds*.json` link each source and mark every estimate. Several completion dates are estimates, and the delay number depends on them.
 
 ## Run it
 
 ```
 pip install numpy pandas scipy pytest openpyxl
-python study/run.py && python study/robustness.py && python study/breakeven.py && python study/trades.py && python study/page_data.py
+for f in run select_model autumn_test sector_model clean_test december_new delay_model today breakeven trades page_data; do python study/$f.py; done
 python -m pytest
 ```
 

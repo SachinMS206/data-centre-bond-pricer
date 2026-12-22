@@ -39,3 +39,12 @@ Written 22 December 2026. The third version (`study/sector_model.py`) was design
 # Last test: December for the newer bonds
 
 Written after the clean test above and before these prices were pulled. Same frozen third version. Targets are every bond in `bonds_new.json` and `bonds_clean.json` held by the JNK fund on its latest file. The premium move from 31 August comes only from the ten original bonds. Same rivals. This is the hardest case, because the original ten moved in very different directions.
+
+**Result:** the December check failed (5.17 against 5.06 for the peer rule). The misses lined up with how late each building was, which led to the fourth version.
+
+# Fourth version: what would prove it
+
+`study/delay_model.py` was designed after seeing every price here, so its scores are not proof. Fixed on 22 December 2026:
+
+1. **Daily, from 22 December:** the five bonds `study/today.csv` ranks cheapest should beat the five it ranks dearest (`live/track.csv`). Judged on 30 June 2027.
+2. **Fund filings for November 2026 to January 2027:** version four, unchanged, must beat the peer rule, no change and the BB move, and win at least 90% of resamples.

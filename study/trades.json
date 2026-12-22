@@ -1,4 +1,82 @@
 {
+ "nevada": {
+  "gap": 109.04381390293531,
+  "ratio": 0.9313675346008405,
+  "carry6": -1.32828378663864,
+  "long_price": 81.733,
+  "short_price": 88.709,
+  "target": 200,
+  "history": {
+   "2026-07-31": 168,
+   "2026-08-31": 156,
+   "2026-09-30": 187,
+   "2026-10-30": 217,
+   "2026-10-31": 217,
+   "2026-12-21": 109
+  },
+  "scenarios": [
+   [
+    "Gap widens to 200bp",
+    -0.10318689181693808
+   ],
+   [
+    "Gap widens to 285bp, the model's tenant difference",
+    2.251016321586611
+   ],
+   [
+    "Nothing changes",
+    -2.62360732551645
+   ],
+   [
+    "Both 100bp wider",
+    -2.6148297703634897
+   ],
+   [
+    "Gap closes to zero",
+    -5.643634098334848
+   ],
+   [
+    "Nevada power trouble: Peru Ridge +200bp",
+    -7.957618775521572
+   ],
+   [
+    "CoreWeave defaults: Peru Ridge 75, Galaxy 45",
+    30.48365036497844
+   ],
+   [
+    "CoreWeave defaults: Peru Ridge 70, Galaxy 60",
+    11.513137345965838
+   ],
+   [
+    "Nevada project fails: Peru Ridge worth 50",
+    -35.225493204889695
+   ]
+  ]
+ },
+ "elk": {
+  "gap": -163.3379303330147,
+  "ratio": 1.09630238279681,
+  "carry6": -0.8259866163088434,
+  "long_price": 90.497,
+  "short_price": 102.226,
+  "target": 82,
+  "history": {
+   "2026-08-31": -82,
+   "2026-09-30": -100,
+   "2026-10-31": -46,
+   "2026-12-21": -163
+  },
+  "scenarios": [
+   [
+    "Gap returns to August's 82bp",
+    0.6111407539536629
+   ],
+   [
+    "Nothing changes",
+    -2.02197611809153
+   ]
+  ]
+ },
  "oracle": {
   "at150_price": 89.61949872406548,
   "at150_still": -0.5418919873811272,
