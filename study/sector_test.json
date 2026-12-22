@@ -1,0 +1,49 @@
+{
+ "numbers": {
+  "keep": 0.0435,
+  "extra": 0.5141,
+  "tilt": 0.4145
+ },
+ "all": {
+  "prices": 40,
+  "bonds": 15,
+  "model": 1.018,
+  "peer": 1.291,
+  "same": 1.596,
+  "bb": 1.671,
+  "closer_than_peer": 24,
+  "beats_all_in_resamples": 0.993
+ },
+ "2026-09-30": {
+  "prices": 15,
+  "bonds": 15,
+  "model": 0.62,
+  "peer": 0.614,
+  "same": 0.575,
+  "bb": 1.838,
+  "closer_than_peer": 8,
+  "beats_all_in_resamples": 0.371
+ },
+ "2026-10-31": {
+  "prices": 15,
+  "bonds": 15,
+  "model": 0.789,
+  "peer": 1.324,
+  "same": 2.092,
+  "bb": 1.272,
+  "closer_than_peer": 9,
+  "beats_all_in_resamples": 0.981
+ },
+ "2026-12-21": {
+  "prices": 10,
+  "bonds": 10,
+  "model": 1.961,
+  "peer": 2.256,
+  "same": 2.385,
+  "bb": 2.02,
+  "closer_than_peer": 7,
+  "beats_all_in_resamples": 0.492
+ },
+ "without tenant": 1.12,
+ "without unfinished tilt": 1.038
+}

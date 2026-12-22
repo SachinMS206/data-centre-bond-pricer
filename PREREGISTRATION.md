@@ -23,3 +23,13 @@ Written 22 December 2026, after the autumn test and before collecting these bond
 **Same score:** start from the 31 August fund median, then price September and October. The model must beat no change and the BB move.
 
 **Known weaknesses, stated first:** River Bend (2042) and Beignet (2049) run far past five years, the longest tenant swap used. Two press reports read while collecting terms gave rough autumn prices for the Nvidia bonds, about 90 falling to 85, and one for Beignet, about 91. I also saw July prices for all five.
+
+# Third version frozen, with its own clean test
+
+Written 22 December 2026. The third version (`study/sector_model.py`) was designed after the two tests above, so its win on those prices is encouraging but not clean. Its three numbers were fitted only on prices to 31 August.
+
+**Frozen:** the form, and keep 0.0435, extra 0.5141, tilt 0.4145.
+
+**Clean test:** other single-tenant data-centre bonds that none of the versions has priced, on their September and October fund prices. Which bonds count is decided from their terms, before their price changes are looked at: issued by 31 August 2026, one main tenant with traded default swaps or bonds, and at least 3 fund prices. The premium move comes from the 15 earlier bonds only.
+
+**It must beat** the peer rule (August spread plus the average move of those 15), no change, and the BB move.
