@@ -1,0 +1,24 @@
+{
+ "autumn, unseen": {
+  "prices": 30,
+  "bonds": 10,
+  "model": 1.035,
+  "same": 1.407,
+  "bb": 1.211,
+  "closer_than_same": 22,
+  "closer_than_bb": 14,
+  "wins_in_resamples": 0.797,
+  "rank_corr": 0.72
+ },
+ "21 December, already seen": {
+  "prices": 10,
+  "bonds": 10,
+  "model": 2.176,
+  "same": 2.385,
+  "bb": 2.02,
+  "closer_than_same": 6,
+  "closer_than_bb": 4,
+  "wins_in_resamples": 0.321,
+  "rank_corr": 0.67
+ }
+}
