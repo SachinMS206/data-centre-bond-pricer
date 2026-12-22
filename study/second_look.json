@@ -1,0 +1,50 @@
+{
+ "bonds": 14,
+ "managers": 2,
+ "typical_gap": 0.11850000000000449,
+ "largest_gap": [
+  "SOUTHVALLEY",
+  0.1910000000000025
+ ],
+ "average_signed_gap": 0.09071428571428442,
+ "gaps": {
+  "APLD1": 0.07,
+  "APLD3": 0.189,
+  "APLD4": 0.07,
+  "BLACKPEARL": 0.017,
+  "CIPHER": 0.031,
+  "CSDC": 0.134,
+  "DDC01": 0.016,
+  "GALAXY": 0.166,
+  "MERIDIAN": 0.151,
+  "RAYLAN": 0.163,
+  "SECOSMOS": 0.115,
+  "SOUTHVALLEY": 0.191,
+  "STINGRAY": 0.097,
+  "WULF": 0.122
+ },
+ "date_gap_days": {
+  "WULF": 0,
+  "FLASH": 0,
+  "CIPHER": 30,
+  "GALAXY": -59,
+  "APLD3": -29
+ },
+ "typical_date_gap": 29.0,
+ "ours": {
+  "tenant and delay": 228.63902764324354,
+  "all three": 147.93403922935585
+ },
+ "other_prices": {
+  "tenant and delay": 228.35617841340286,
+  "all three": 147.0736359378462
+ },
+ "satellite_dates": {
+  "tenant and delay": 229.87610914685385,
+  "all three": 147.27591281752794
+ },
+ "both": {
+  "tenant and delay": 229.72659533019043,
+  "all three": 146.62106214262113
+ }
+}

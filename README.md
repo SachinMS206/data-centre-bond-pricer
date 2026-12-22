@@ -41,6 +41,7 @@ Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% rang
 - **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. On the five test bonds the two versions roughly tied, so debt probably matters but I cannot say how much.
 - **Is it the credit rating?** No. Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more.
 - **Is it the dates I chose?** I moved five sites to the latest finish date any source gives. A year of delay then costs 153bp, against 148bp. On the first 17 bonds, contract deadlines give 135bp.
+- **Is it one fund's prices?** No. First Trust and Capital Group hold 14 of the 22 bonds, and their prices for the same day are typically 0.12 points from mine. Using theirs gives 147bp.
 - **Is it one owner or one tenant?** No. Leaving out every bond from any one owner gives 129 to 173bp, and any one tenant 129 to 182bp.
 - **Is it luck?** Shuffling the finish dates at random matched the result 1 time in 10,000.
 - **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them, and more than 100bp a year in 260.

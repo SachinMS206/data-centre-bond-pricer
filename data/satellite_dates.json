@@ -1,0 +1,23 @@
+{
+ "about": "Finish dates from satellite images, permits and company statements. Source: Epoch AI, 'AI data centers', epoch.ai, December 2026, CC BY 4.0. Only sites that match a bond in the model and are not yet finished in both sources.",
+ "WULF": [
+  "2027-03-31",
+  "Lake Mariner, third building. The company had said Q4 2026; Epoch moved it later on the pace of the second building."
+ ],
+ "FLASH": [
+  "2026-12-31",
+  "Abernathy. About half built in the last image, May 2026, so this leans on the lease date."
+ ],
+ "CIPHER": [
+  "2027-04-30",
+  "Barber Lake, second phase. Epoch puts it about three months behind the company's target."
+ ],
+ "GALAXY": [
+  "2028-01-01",
+  "Helios, second and third buildings."
+ ],
+ "APLD3": [
+  "2027-06-01",
+  "Ellendale, third building. A quarter roofed in June 2026."
+ ]
+}

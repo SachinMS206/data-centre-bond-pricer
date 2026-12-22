@@ -219,3 +219,10 @@ def test_harder_tests_and_fairness_are_quoted():
     assert f"{f['without debt']['points']:.1f} points and {100 * f['without debt']['failures_needed']:.0f} failures" in text
     assert f"just {100 * f['with debt']['points'] / 55:.0f} failures in 100" in text
     assert x["shuffled_match"] <= 1.5e-4 and "1 time in 10,000" in text
+
+
+def test_other_managers_and_satellite_dates_quoted():
+    x, text = json.loads((ROOT / "study/second_look.json").read_text()), quoted()
+    assert f"hold {x['bonds']} of the 22 bonds" in text and f"typically {x['typical_gap']:.2f} points from mine and never more than {x['largest_gap'][1]:.2f}" in text
+    assert f"Using theirs gives {x['other_prices']['all three']:.0f}bp" in text and f"using them gives {x['satellite_dates']['all three']:.0f}bp" in text
+    assert max(abs(d) for d in x["date_gap_days"].values()) < 62

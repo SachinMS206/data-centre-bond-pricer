@@ -57,6 +57,10 @@ These use the model with debt, fitted to all 22 bonds (`study/late.py`). They we
 - **Debt adds little for a new tenant:** the version without it misses by 103bp.
 - **Each year costs about the same.** Letting the cost bend with time did not improve the fit.
 
+**Other managers' prices.** My December prices come from State Street funds. First Trust and Capital Group publish holdings for the same day, 21 December, covering 14 of the 22 bonds (`data/second_prices.csv`, `study/second_look.py`). Their prices are typically 0.12 points from mine and never more than 0.19. Using them, a year of delay costs 147bp. Funds often buy prices from the same suppliers, so this rules out a mistake at one fund, not a shared mistake.
+
+**Satellite-based dates.** [Epoch AI](https://epoch.ai/data/ai-data-centers) tracks five of the sites using satellite images, permits and company statements. Its dates are within two months of mine, and using them gives 147bp. For three of the five it mostly follows the company's own schedule. For Lake Mariner and Barber Lake it judged progress from images and moved the date about three months later than the company's first target. It has ComputeCo 3 finishing in June 2027, which supports the date I kept. Data: Epoch AI, "AI data centers", CC BY 4.0.
+
 **Is the price fair?** The average unfinished site has 0.9 years to go. With debt included, lateness takes 4.6 points off its bond, or 7.3 points without. At Moody's 70% recovery, that pays for 15 or 24 failures in every 100 sites. JLL found 57% of data-centre projects delayed by three months or more in 2025, so 27% or 43% of late sites would have to fail. Sightline Climate counted 26% of 2025 projects delayed, which would need 60% or 94% of late sites to fail. Recovery is the weak point. S&P's own estimate for DDC 01 is 75%, but [one analyst](https://www.groundbrkr.com/p/mark-to-swap-how-the-market-is-mispricing) says S&P assumes 35% to 55% for data centres in general. At 45%, the price covers 8 or 13 failures in 100. Some of the price is also pay for bonds that are hard to sell.
 
 **An outside check on size.** On 8 October Barclays, quoted in an [industry primer](https://www.crefc.org/common/uploaded%20files/Research/CREFC_Data_Center_Primer_Second_Edition_Nov2026.pdf), put ComputeCo 2 about 140bp above a loan on a finished site and called that generous pay for construction risk. Spread over the time left, that is about 120bp a year if the site finishes in November 2027, or about 290bp if it finishes in March. My range sits inside that. It is a rough check, because the tenants and structures differ.
@@ -228,7 +232,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ## Data
 
-- **Prices:** medians of fund valuations filed with the SEC, then one fund's published holdings.
+- **Prices:** medians of fund valuations filed with the SEC, then State Street's published holdings, checked against First Trust and Capital Group.
 - **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing.
 - **Lending and fund flows:** `data/lending.csv`, from the same SEC filings, May to October 2026. Which funds report changes from month to month.
 - **Terms:** `data/bonds*.json` link each source and mark every estimate. Several finish dates are estimates, and the delay number depends on them.
@@ -238,7 +242,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 
