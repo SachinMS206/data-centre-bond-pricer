@@ -1,0 +1,25 @@
+{
+ "ranges_90pct": {
+  "keep": [
+   0.073,
+   0.228
+  ],
+  "market": [
+   0.031,
+   1.443
+  ],
+  "build": [
+   0.0,
+   0.12
+  ]
+ },
+ "points_better_than_rule_90pct": [
+  -2.23,
+  0.88
+ ],
+ "share_of_resamples_better": 0.58,
+ "bonds_where_model_closer": 5,
+ "bonds": 10,
+ "rank_corr_spread_change": 0.73,
+ "rank_corr_spread_change_tenant_only": 0.83
+}

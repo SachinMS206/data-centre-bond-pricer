@@ -1,0 +1,28 @@
+{
+ "train_rows": 33,
+ "train_bonds": 10,
+ "fit": {
+  "keep": 0.1593,
+  "market": 0.6916,
+  "build": 0.06
+ },
+ "december_miss_old_bonds": {
+  "model": 2.26,
+  "model_plus_gap": 1.61,
+  "tenant_only": 5.98,
+  "market_only": 5.12,
+  "no_build": 3.54,
+  "same_spread": 2.39,
+  "spread_plus_BB_move": 2.02
+ },
+ "december_miss_new_bonds": {
+  "model": 2.86,
+  "tenant_only": 12.29,
+  "market_only": 2.96,
+  "no_build": 1.74
+ },
+ "august_leave_one_out": {
+  "model": 2.56,
+  "average_spread": 3.57
+ }
+}
