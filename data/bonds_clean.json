@@ -1,0 +1,125 @@
+{
+ "MERIDIAN": {
+  "name": "Meridian Arc (Indiana)",
+  "sponsor": "Fluidstack / Next Frontier",
+  "tenant": "ALPHABET",
+  "coupon": 6.25,
+  "maturity": "2031-04-15",
+  "size": 5700,
+  "repay": [
+   4,
+   0
+  ],
+  "repay_from": null,
+  "built": "2027-12-31",
+  "notes": "Tenant is Fluidstack with a Google guarantee.",
+  "estimated": [
+   "completion date: sources disagree",
+   "repayment rate"
+  ],
+  "contract": "https://www.lw.com/en/news/2026/04/latham-advises-on-meridian-arc-holdco-senior-secured-notes-offering-to-finance-ai-data-center",
+  "timing": "https://usdatacenterprojects.com/indiana/coatue-launches-next-frontier-venture-backs-57-billion-fluidstack-data-center-campus-in-indiana"
+ },
+ "SALINE": {
+  "name": "Related Digital Saline (Michigan)",
+  "sponsor": "Related / Blackstone",
+  "tenant": "ORACLE",
+  "coupon": 7.5,
+  "maturity": "2045-04-30",
+  "size": 14000,
+  "repay": [
+   4.4,
+   0.55
+  ],
+  "repay_from": "2032-04-30",
+  "built": "2028-03-31",
+  "notes": "Oracle lease. No repayments for six years, then fully repaid by 2045.",
+  "estimated": [
+   "completion date",
+   "repayment shape"
+  ],
+  "contract": "https://www.datacenterdynamics.com/en/news/or/",
+  "timing": "https://awells1000.substack.com/p/the-sovereign-sponsor-question"
+ },
+ "ELKGROVE": {
+  "name": "Prime Elk Grove Village",
+  "sponsor": "Prime Data Centers",
+  "tenant": "COREWEAVE",
+  "coupon": 7.5,
+  "maturity": "2031-06-15",
+  "size": 900,
+  "repay": [
+   0,
+   0
+  ],
+  "repay_from": null,
+  "built": "2026-08-31",
+  "notes": "Three halls running by June 2026, the fourth due in August.",
+  "estimated": [
+   "no early repayments"
+  ],
+  "contract": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101692883",
+  "timing": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101692883"
+ },
+ "SOPAIPILLA": {
+  "name": "Sopaipilla (Meta El Paso)",
+  "sponsor": "BlackRock / Meta",
+  "tenant": "META PLATFORMS",
+  "coupon": 7.534,
+  "maturity": "2048-11-30",
+  "size": 12547,
+  "repay": [
+   2.3,
+   0.285
+  ],
+  "repay_from": null,
+  "built": "2028-12-01",
+  "notes": "Meta guarantees rent from December 2028. Fully repaid by 2048.",
+  "estimated": [
+   "level repayment schedule"
+  ],
+  "contract": "https://restructuringnewsletter.com/p/data-center-financing-primer",
+  "timing": "https://wallstreetplumber.substack.com/p/off-the-balance-sheet-is-not-off"
+ },
+ "ODYSSEY": {
+  "name": "QTS Odyssey",
+  "sponsor": "QTS / Blackstone",
+  "tenant": "MICROSOFT",
+  "coupon": 6.625,
+  "maturity": "2031-09-01",
+  "size": 3900,
+  "repay": [
+   0,
+   0
+  ],
+  "repay_from": null,
+  "built": "2028-06-30",
+  "notes": "Leased to Microsoft.",
+  "estimated": [
+   "completion date",
+   "no early repayments"
+  ],
+  "contract": "https://cbonds.com/company/642285/",
+  "timing": "https://ccir.io/research/data-center-bonds-price-the-tenant"
+ },
+ "EDGED": {
+  "name": "Edged Compute (Chicago and Atlanta)",
+  "sponsor": "Edged US",
+  "tenant": "COREWEAVE",
+  "coupon": 7.5,
+  "maturity": "2031-04-30",
+  "size": 1300,
+  "repay": [
+   4,
+   0
+  ],
+  "repay_from": null,
+  "built": "2027-12-31",
+  "notes": "CoreWeave leases 72 of 114 MW and Alibaba the rest. Chicago slipped to 2028 in November; the earlier date is used.",
+  "estimated": [
+   "repayment rate"
+  ],
+  "contract": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3548533",
+  "timing": "https://dataphoenix.info/news/fitch-edged-compute-chicago-power-delay-rating-watch"
+ }
+}

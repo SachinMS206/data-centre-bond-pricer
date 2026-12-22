@@ -33,3 +33,5 @@ Written 22 December 2026. The third version (`study/sector_model.py`) was design
 **Clean test:** other single-tenant data-centre bonds that none of the versions has priced, on their September and October fund prices. Which bonds count is decided from their terms, before their price changes are looked at: issued by 31 August 2026, one main tenant with traded default swaps or bonds, and at least 3 fund prices. The premium move comes from the 15 earlier bonds only.
 
 **It must beat** the peer rule (August spread plus the average move of those 15), no change, and the BB move.
+
+**Bonds chosen for the clean test** (before looking at any price change): Meridian Arc (Google), Related Digital Saline (Oracle), Prime Elk Grove (CoreWeave), Sopaipilla (Meta), QTS Odyssey (Microsoft) and Edged (mostly CoreWeave). Terms and estimates are in `data/bonds_clean.json`. Left out: Jane Street and SoftBank-affiliate deals (no usable tenant credit here), Beacon Point (tenant not named) and Digital Drive (issued after August). I had seen one mid-autumn median each for Odyssey (97.6) and Edged (91.5), and no changes.
