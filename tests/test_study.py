@@ -334,3 +334,10 @@ def test_lateness_index_starts_where_the_model_does():
     first = pd.read_csv(ROOT / "live/index.csv").iloc[0]
     want = json.loads((ROOT / "study/bayes.json").read_text())["delay"]["middle"]
     assert first.date == "2026-12-21" and first.bonds == 22 and abs(first.lateness_index_bp - want) < 2
+
+
+def test_assumed_launch_prices_cannot_change_the_answer():
+    x, text = json.loads((ROOT / "study/launch.json").read_text())["assumed_prices"], quoted()
+    assert x["mixes"] == 3125 and len(x["bonds"]) == 5
+    assert f"between {x['launch_pay'][0]:.0f} and {x['launch_pay'][1]:.0f}bp a year" in text
+    assert f"cost {-x['gain_per_year'][1]:.1f} to {-x['gain_per_year'][0]:.1f} points" in text and x["gain_per_year"][1] < -8

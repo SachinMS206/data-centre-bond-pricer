@@ -70,7 +70,7 @@ This uses the prices investors paid when each bond was first sold, so it does no
 
 **What I take from it:** ask what a new bond pays for its building time before buying it. In spring, the answer was nothing.
 
-**Limits.** I found this after seeing the prices, and most of the loss came in one sell-off. For five of the 16, no launch price was published, so I assumed 100. Using only the other 11, the pattern points the same way but is not conclusive.
+**Limits.** I found this after seeing the prices, and most of the loss came in one sell-off. For five of the 16, no launch price was published, so I assumed 100. Trying every mix of prices from 97 to 101 changes little: launch pay stays between -55 and 18bp a year, and each year of building still cost 8.7 to 11.2 points. Using only the other 11, the pattern points the same way but is not conclusive.
 
 **The autumn move was partly ordinary risk.** On fund prices, each year left added about 114bp between August and December. Riskier bonds always move more in a sell-off, and allowing for that cuts it to 71bp (39 to 93bp leaving out any one bond). An earlier version of this page gave only the 114bp.
 

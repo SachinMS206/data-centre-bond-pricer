@@ -133,7 +133,7 @@ These use track record only, not building progress, so Flash's 70% leans on Tera
 
 - **Quickest five:** Elk Grove, ComputeCo, Stingray, Cipher and Core Scientific, 0.8 years to build on average, +3.7%. **Slowest five:** Meridian, Edged, Peru Ridge, South Valley and Yondr, 2.1 years, -10.7%.
 - **Without the two Nvidia bonds,** a year of building was worth -29bp at launch and cost 10.2 points of return since.
-- **Assumed prices.** South Valley, Edged, Peru Ridge, SE Cosmos and Yondr were reported with a coupon but no price, so I used 100. On the 11 with published prices, launch pay was -41bp a year with a range too wide to say anything (-232 to 316), and the later cost was 13.8 points (shuffled dates match 5% of the time).
+- **Assumed prices.** South Valley, Edged, Peru Ridge, SE Cosmos and Yondr were reported with a coupon but no price, so I used 100. Trying all 3,125 mixes of 97, 98, 99, 100 and 101, a year of building was worth -55 to 18bp at launch, cost 8.7 to 11.2 points of return, and left the slowest five at -11.4% to -8.5%. On the 11 with published prices, launch pay was -41bp a year with a range too wide to say anything (-232 to 316), and the later cost was 13.8 points (shuffled dates match 5% of the time).
 - **Corrected dates.** My first version used closing days for five sales. I replaced them with pricing days from company releases. Nothing changed by more than a few bp.
 - **Seven sales since July** are too few to test alone. They ran from 285bp to 618bp, against 188bp to 635bp before.
 - **It does not clash with the July figures above.** Those are fund valuations at the end of the month, on nine or ten bonds, and show the charge starting to appear.

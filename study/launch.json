@@ -166,6 +166,30 @@
    ]
   }
  },
+ "assumed_prices": {
+  "bonds": [
+   "SOUTHVALLEY",
+   "EDGED",
+   "PERURIDGE",
+   "SECOSMOS",
+   "YONDR"
+  ],
+  "from": 97,
+  "to": 101,
+  "mixes": 3125,
+  "launch_pay": [
+   -55.05309600281757,
+   18.360876606164588
+  ],
+  "gain_per_year": [
+   -11.222958250830354,
+   -8.745094207257953
+  ],
+  "slowest_five": [
+   -11.394130103482627,
+   -8.526611086884426
+  ]
+ },
  "without_nvidia": {
   "at_launch": {
    "effect": -28.727297086079055,

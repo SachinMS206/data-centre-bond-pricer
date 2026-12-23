@@ -1,4 +1,5 @@
 """Did buyers get paid for lateness when these bonds were first sold? Launch prices are real sales, not fund valuations."""
+import itertools
 import json
 
 import numpy as np
@@ -60,6 +61,21 @@ def slope(z, y, cols, n=5000, seed=0):
     return {"effect": real, "range": np.percentile(draws, [5, 95]).tolist(), "shuffle_chance": far, "without_one": [min(out), max(out)]}
 
 
+def assumed_prices(t, now, prices=(97, 98, 99, 100, 101)):
+    """Five launch prices were never published. Does any mix of them change the answer?"""
+    s = t[(t.priced < SPRING) & t.bond.isin(now.index)]
+    unknown = s.bond[s.price_known == 0].tolist()
+    end, order = now.price[s.bond].to_numpy(), np.argsort(s.yrs.to_numpy(), kind="stable")
+    X, W, rows = np.c_[np.ones(len(s)), s.ten, s.yrs], np.c_[np.ones(len(s)), s.yrs], []
+    for mix in itertools.product(prices, repeat=len(unknown)):
+        px = s.bond.map(dict(zip(unknown, mix))).fillna(s.price).to_numpy(float)
+        pay = np.array([100 * (yield_at(c, p) - r) for c, p, r in zip(s.coupon, px, s.treasury_5y)])
+        gain = (end - px + s.coupon * s.held) / px * 100
+        rows.append([ols(X, pay)[-1], ols(W, gain)[-1], gain.to_numpy()[order][-5:].mean()])
+    low, high = np.min(rows, axis=0), np.max(rows, axis=0)
+    return {"bonds": unknown, "from": min(prices), "to": max(prices), "mixes": len(rows), **{k: [low[i], high[i]] for i, k in enumerate(("launch_pay", "gain_per_year", "slowest_five"))}}
+
+
 def main():
     t = deals()
     now = table()[0].set_index("bond")
@@ -76,6 +92,7 @@ def main():
         "alone": ["yrs"], "tenant": ["ten_move", "yrs"], "tenant and debt": ["ten_move", "owe", "yrs"], "time held": ["held", "yrs"], "launch spread": ["y", "yrs"], "all of them": ["ten_move", "owe", "held", "y", "yrs"]}.items()}
     known = s[s.price_known == 1]
     out["known_prices_only"] = {"bonds": len(known), "at_launch": slope(known, "y", ["ten", "yrs"]), "gain": slope(known, "gain", ["ten_move", "yrs"])}
+    out["assumed_prices"] = assumed_prices(t, now)
     no = s[~s.bond.isin(["PERURIDGE", "SOUTHVALLEY"])]
     out["without_nvidia"] = {"at_launch": slope(no, "y", ["ten", "yrs"]), "gain": slope(no, "gain", ["ten_move", "yrs"])}
     q = s.sort_values("yrs")
