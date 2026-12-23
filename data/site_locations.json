@@ -1,0 +1,15 @@
+{
+ "about": "Centre of each building site. I started from the public address or map listing, then moved the point onto the building work visible in Sentinel-2 images from August 2025 and December 2026. half is half the width of the picture in metres. Not included: Cipher's Stingray site, which I could not find in the images, and sites with no exact public address.",
+ "sites": {
+  "WULF": {"name": "Lake Mariner, New York", "lat": 43.3571, "lon": -78.6023, "half": 1500, "source": "https://www.compute-atlas.com/facilities/terawulf-lake-mariner-ny"},
+  "CIPHER": {"name": "Barber Lake, Texas", "lat": 32.3979, "lon": -100.9227, "half": 1500, "source": "https://kiankyars.github.io/datacenter-atlas/sites/vcc-site-ad9a83cc2040a19f7750/"},
+  "BLACKPEARL": {"name": "Black Pearl, Texas", "lat": 31.6896, "lon": -103.0707, "half": 1500, "source": "https://www.datacentermap.com/c/cipher-mining-technologies-inc/"},
+  "FLASH": {"name": "Abernathy, Texas", "lat": 33.8701, "lon": -101.8474, "half": 1500, "source": "https://www.compute-atlas.com/facilities/fluidstack-abernathy-tx"},
+  "GALAXY": {"name": "Helios, Texas", "lat": 33.7719, "lon": -100.8682, "half": 1800, "source": "https://www.compute-atlas.com/facilities/galaxy-helios-dickens-tx"},
+  "APLD2": {"name": "Polaris Forge 2, North Dakota", "lat": 46.9709, "lon": -96.8577, "half": 1500, "source": "https://baxtel.com/campus/applied-digital-polaris-forge-2-campus"},
+  "APLD3": {"name": "Polaris Forge 1, North Dakota", "lat": 46.0178, "lon": -98.5732, "half": 1500, "source": "https://www.datacentermap.com/usa/north-dakota/ellendale/applied-digital-eln02/"},
+  "APLD4": {"name": "Delta Forge 1, Louisiana", "lat": 31.3843, "lon": -92.6884, "half": 1500, "source": "https://www.aterio.io/insights/us-data-centers/dc/applied-digital-52697-la"},
+  "CSDC": {"name": "Sandersville, Georgia", "lat": 33.0017, "lon": -82.8458, "half": 1500, "source": "https://www.datacentermap.com/usa/georgia/sandersville/cleanspark-sandersville/"},
+  "RAYLAN": {"name": "Hawesville, Kentucky", "lat": 37.9459, "lon": -86.7857, "half": 1500, "source": "https://investors.terawulf.com/news-events/press-releases/detail/152/terawulf-inc-announces-pricing-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus"}
+ }
+}
