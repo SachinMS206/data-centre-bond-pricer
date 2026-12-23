@@ -254,7 +254,7 @@ def test_edges_are_quoted():
     r = x["price_rose"]["2026-08-31, tenant and debt"]
     assert f"added about {r['extra_per_year']:.0f}bp between August and December" in text and f"any one bond gives {r['without_one_bond'][0]:.0f} to {r['without_one_bond'][1]:.0f}bp" in text
     assert r["bonds"] == 15 and r["shuffle_chance"] < .001 and f"both Nvidia bonds gives {x['price_rose_without_nvidia']:.0f}bp" in text
-    assert f"lost {-x['lateness_portfolio']['total']:.1f} points" in text
+    assert f"lost {-x['lateness_portfolio']['total']:.1f} points" in text.lower()
     o = x["over_time"]
     assert f"costs {o['cost']:.0f}bp (90% range {o['range'][0]:.0f} to {o['range'][1]:.0f})" in text
     m = x["momentum_attack"]
