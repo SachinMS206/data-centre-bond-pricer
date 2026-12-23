@@ -100,3 +100,18 @@ Written on 22 December 2026, before running any version of the model on them.
 **Result, same day:** on these two bonds, version 4 missed by 218bp, version 5 by 123bp, the tenant alone by 196bp and the average by 254bp. On all five, version 4 missed by 104bp, version 5 by 110bp, the tenant alone by 203bp and the average by 215bp. The 28bp headline and "adding debt failed" are both withdrawn. What stands is that including delay roughly halved the miss. No frozen number was changed.
 
 **Two corrections after the first run:** I had entered CoreWeave's 1,194bp swap for DDC 01, but every CoreWeave bond in the fit uses 965bp, so I changed it. That made the five-bond misses worse (92 to 104bp, and 97 to 110bp). I also found that an earlier version had priced DDC 01's September sale, listed as Digital Drive with a finish of December 2027. So these are bonds the frozen versions were not fitted on, not bonds the project had never touched. The finish date committed above stays; the later one would have shrunk the miss.
+
+# What should happen next: the forward test
+
+Written on 23 December 2026. Prices used: 21 December. No later price had been collected.
+
+**Prediction:** as time passes, bonds whose sites open or stay on schedule should tighten against bonds whose sites slip, by about 149 to 257bp for each year of difference (the two frozen numbers). `study/forecast.json` holds a price for each of the 22 bonds on 30 June 2027 if its site is on schedule and if it slips six months, with rates and everything else unchanged.
+
+**How it is judged,** on the first fund prices dated 30 June 2027 or later:
+1. For each bond, take its spread change since 21 December, less 0.293 of its tenant's spread change.
+2. Take the change in years left until its site is finished, using the latest date the company or a rating agency has given by then. A finished site counts as zero.
+3. Fit a line through the two. **Pass:** the slope is above zero and shuffled dates match it less than 10% of the time. **Right direction, not proof:** above zero only. **Fail:** zero or below.
+
+**Fixed in advance:** a site is finished when the company says all the space the bond pays for is delivered or in service. Bonds repaid early are dropped. If fewer than 15 remain, the result is reported as too small to judge. `python study/forecast.py score` does the sums.
+
+**Chance of passing:** in simulations where half the unfinished sites slip three to nine months, the test passes 79% to 100% of the time if the finding is true, and 8% to 12% if delay has no effect. Companies can be slow to admit a slip, which would make passing harder.

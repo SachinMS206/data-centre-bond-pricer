@@ -5,6 +5,7 @@ import subprocess
 import re
 import json
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -160,7 +161,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 12 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 13 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -226,3 +227,12 @@ def test_other_managers_and_satellite_dates_quoted():
     assert f"hold {x['bonds']} of the 22 bonds" in text and f"typically {x['typical_gap']:.2f} points from mine and never more than {x['largest_gap'][1]:.2f}" in text
     assert f"Using theirs gives {x['other_prices']['all three']:.0f}bp" in text and f"using them gives {x['satellite_dates']['all three']:.0f}bp" in text
     assert max(abs(d) for d in x["date_gap_days"].values()) < 62
+
+
+def test_forecast_is_quoted_and_frozen():
+    x, text = json.loads((ROOT / "study/forecast.json").read_text()), quoted()
+    late = sorted(b["slip_costs"] for b in x["bonds"] if b["years_now"] > .1)
+    lo, hi = (float(np.median([c[i] for c in late])) for i in (0, 1))
+    assert f"typically cost its bond {lo:.1f} to {hi:.1f} points" in text
+    assert x["asof"] == "2026-12-21" and x["cost"] == {"low": 148.8, "high": 256.9} and len(x["bonds"]) == 22
+    assert all(b["on_time"][0] >= b["slips"][0] for b in x["bonds"])

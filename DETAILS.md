@@ -67,6 +67,35 @@ These use the model with debt, fitted to all 22 bonds (`study/late.py`). They we
 
 **An outside check on the prices.** Reuters, using LSEG data, [found](https://privateequitywire.com/news/ai-debt-selloff-hits-data-centre-bonds-harder-than-cloud-and-chipmaker-debt) data-centre project spreads had widened by a median of 118bp in the three months to early December. Mine widened by a median of 88bp from 31 August to 21 December, on 15 bonds. The direction agrees, but the bonds and dates differ.
 
+## The forward test: prices for 30 June 2027
+
+Fixed on 23 December 2026 from 21 December prices (`study/forecast.py`). Each range uses the two frozen costs of delay, 149bp and 257bp a year. Rates and everything else are held still, so these are conditional prices, not a market forecast.
+
+| Bond | Site due | Price now | On schedule | Slips six months |
+|---|---|---|---|---|
+| Flash Compute (Abernathy) | 2026-12-31 | 98.3 | 98.5 to 98.6 | 98.5 to 98.5 |
+| APLD ComputeCo 2 | 2027-03-31 | 91.7 | 93.8 to 94.6 | 92.5 to 92.6 |
+| Black Pearl Compute | 2027-03-31 | 99.2 | 100.4 to 101.3 | 99.3 to 99.3 |
+| Cipher Compute (Barber Lake) | 2027-03-31 | 100.9 | 101.8 to 102.6 | 100.8 to 100.9 |
+| WULF Compute (Lake Mariner) | 2027-03-31 | 101.5 | 102.4 to 103.2 | 101.4 to 101.5 |
+| Stingray Compute | 2027-05-01 | 96.3 | 98.3 to 99.5 | 96.7 to 96.7 |
+| DDC 01 (Virginia) | 2027-05-31 | 86.5 | 89.7 to 91.1 | 87.6 to 87.7 |
+| APLD ComputeCo 3 | 2027-06-30 | 91.5 | 94.7 to 96.6 | 92.3 to 92.4 |
+| Core Scientific Finance I | 2027-06-30 | 93.4 | 96.3 to 97.8 | 94.0 to 94.0 |
+| APLD ComputeCo 4 | 2027-09-30 | 99.3 | 102.2 to 104.3 | 99.4 to 99.5 |
+| Meridian Arc (Indiana) | 2027-12-31 | 91.1 | 94.4 to 96.2 | 92.0 to 92.0 |
+| SE Cosmos (Austin) | 2027-12-31 | 93.3 | 96.4 to 98.3 | 94.0 to 94.1 |
+| Galaxy Helios II | 2028-02-29 | 88.7 | 92.0 to 93.7 | 89.7 to 89.8 |
+| CSDC Finance I (Sandersville) | 2028-03-31 | 99.5 | 102.4 to 104.5 | 99.6 to 99.7 |
+| Fleet Peru Ridge | 2028-04-30 | 81.7 | 85.7 to 87.3 | 83.4 to 83.5 |
+| Raylan (Kentucky) | 2028-05-31 | 99.8 | 102.7 to 104.8 | 99.8 to 99.9 |
+| Edged Compute (Chicago and Atlanta) | 2028-06-30 | 84.8 | 88.5 to 90.1 | 86.2 to 86.3 |
+| Fleet South Valley | 2028-06-30 | 81.3 | 85.3 to 86.9 | 83.2 to 83.2 |
+| Zenith Arc (Oklahoma) | 2028-09-30 | 86.9 | 90.4 to 92.2 | 88.0 to 88.1 |
+| Yondr JK 1 (Virginia) | 2028-12-31 | 85.6 | 89.3 to 91.1 | 87.0 to 87.1 |
+
+Most prices rise even with a slip, because bonds bought below 100 move towards it. Flash barely changes, since a six-month slip would still have it finished by about 30 June. ComputeCo 4 can also be repaid at about 95.9 if Louisiana has not approved its power by then. The rule for judging this is in [PREREGISTRATION.md](PREREGISTRATION.md).
+
 ## With debt added
 
 
@@ -242,7 +271,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

@@ -73,6 +73,14 @@ If a site is late enough, the tenant can walk away. For three of the five bonds 
 
 ![When tenants can leave](charts/08_when_tenants_can_leave.png)
 
+## What should happen next
+
+I fixed a price forecast for every bond on 23 December, before collecting any later price. **By 30 June 2027, a site that slips six months should typically cost its bond 2.3 to 3.9 points against one that stays on schedule.**
+
+![What should happen next](charts/13_forecast.png)
+
+The [pass or fail rule](PREREGISTRATION.md) is already written. If the finding is right, the test should pass about 8 times in 10 or more. If lateness does not matter, it should pass about 1 time in 10.
+
 ## The warning
 
 Bonds the model called cheap did worse than the ones it called dear in three of four periods. When a bond pays more than the model says, the market has usually known something. I use the gap to decide what to investigate, not what to buy.

@@ -214,6 +214,22 @@ def main():
     a.grid(axis="x")
     save(f, a, "12_stress_tests", h, left=.25)
 
+    r = sorted((b for b in load("forecast")["bonds"] if b["years_now"] > .1), key=lambda b: b["built"], reverse=True)
+    h = 8.2
+    f, a = start("What each bond should do by 30 June 2027", "Change in price from 21 December, in points, if nothing else moves. Bars span the two versions of the model.", h)
+    for i, b in enumerate(r):
+        for k, c, dy in (("on_time", BLUE, .17), ("slips", ORANGE, -.17)):
+            lo, hi = (v - b["price_now"] for v in b[k])
+            a.plot([lo, max(hi, lo + .12)], [i + dy] * 2, color=c, lw=6, solid_capstyle="butt")
+    a.plot([], [], color=BLUE, lw=6, label="Site stays on schedule")
+    a.plot([], [], color=ORANGE, lw=6, label="Site slips six months")
+    a.axvline(0, color=SOFT, lw=1)
+    a.set_yticks(range(len(r)), [f"{short(b['name'])}, due {dt.date.fromisoformat(b['built']):%b %Y}" for b in r])
+    a.set_ylim(-.7, len(r) - .3)
+    a.grid(axis="x")
+    a.legend(loc="lower center", bbox_to_anchor=(.5, -.12), ncol=2, frameon=False)
+    save(f, a, "13_forecast", h, left=.31, bottom=.95)
+
 
 if __name__ == "__main__":
     main()
