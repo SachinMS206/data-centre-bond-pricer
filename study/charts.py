@@ -232,6 +232,27 @@ def main():
     a.set_xlabel("Years left to build")
     save(f, a, "14_later_rose_more", h, left=.07, bottom=.75)
 
+    d = load("launch")
+    r = pd.DataFrame(d["points"])
+    h = 5.2
+    f, _ = plt.subplots(figsize=(10, h))
+    f.clf()
+    f.text(.012, 1 - .26 / h, "Buyers got nothing extra for late sites. Then the market started charging", fontsize=16, weight=600, va="top")
+    f.text(.012, 1 - .62 / h, "The same 16 bonds. Spread in bp after taking off the tenant's share, against years left to build", fontsize=11, color=SOFT, va="top")
+    for k, (x, y, ten, c, n) in enumerate((("yrs", "y", "ten", GREY, "When first sold, October 2025 to June 2026"), ("yrs_now", "y_now", "ten_now", ORANGE, "21 December 2026"))):
+        a = f.add_axes([.07 + .48 * k, .7 / h, .43, 1 - 2.05 / h])
+        X = np.c_[np.ones(len(r)), r[ten], r[x]]
+        b = np.linalg.lstsq(X, r[y], rcond=None)[0]
+        a.scatter(r[x], r[y] - b[1] * r[ten], s=60, color=c, edgecolor="white", zorder=3)
+        a.plot([0, 2.6], [b[0], b[0] + 2.6 * b[2]], color=INK, lw=1.5)
+        a.set_xlim(-.05, 2.65)
+        a.set_ylim(0, 820)
+        a.grid(axis="both")
+        a.set_title(n, loc="left", fontsize=12)
+        a.set_xlabel("Years left to build")
+    f.savefig(OUT / "15_launch.png", dpi=160, facecolor="white")
+    plt.close(f)
+
     r = sorted((b for b in load("forecast")["bonds"] if b["years_now"] > .1), key=lambda b: b["built"], reverse=True)
     h = 8.2
     f, a = start("What each bond should do by 30 June 2027", "Change in price from 21 December, in points, if nothing else moves. Bars span the two versions of the model.", h)

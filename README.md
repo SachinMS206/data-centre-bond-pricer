@@ -8,7 +8,8 @@ AI data centres are being built with bonds that rely on one tenant each. I price
 
 - **The finding:** a year of delay costs roughly 150 to 260bp, as much as a tenant with 500 to 1,000bp more credit risk.
 - **The test:** on five bonds the model was not fitted on, counting delay roughly halved the error, from 215bp to 104bp.
-- **New this autumn:** the market put its price up. On the same 15 bonds, each extra year left to build added about 114bp between August and December, after allowing for the tenant and debt.
+- **Buyers were not paid for it at first:** when 16 of these bonds were sold, up to June 2026, later sites paid nothing extra. By December, each year left to build cost 140 to 226bp on the same bonds.
+- **What that cost:** each extra year of building at launch meant about 10 points less return by December.
 - **What fails:** when a site slips, its bond has not fallen the way the model says. And I have no trade that makes money after costs.
 - **What happens next:** prices for 22 bonds and slip chances for nine sites were fixed on 23 December 2026. They get scored in summer 2027.
 
@@ -54,13 +55,21 @@ I froze both versions, saved the rules, then priced five bonds that neither had 
 
 Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% range 80 to 223bp) and 229bp without it.
 
-## What changed this autumn
+## Lateness was free, until it wasn't
 
-![Later sites widened more](charts/14_later_rose_more.png)
+![Launch against December](charts/15_launch.png)
 
-From 31 August to 21 December, the bonds with the most building left widened most. Allowing for the tenant and debt, that is about 114bp for each year left. Leaving out any one bond gives 97 to 131bp, leaving out both Nvidia bonds gives 107bp, and shuffled dates did as well less than 1 time in 1,000. It is one sell-off, so it shows what happened, not what always will.
+This uses the prices investors paid when each bond was first sold, so it does not rest on fund valuations alone.
 
-**This is why owning the late bonds lost money.** A portfolio that was long lateness and neutral on tenant risk lost 6.2 points per $100 on each side from July to December, even after its extra income. Lateness behaves like a risk whose price can jump, not like free yield.
+- **At launch, no charge.** Across 16 bonds sold from October 2025 to June 2026, each extra year of building changed the spread by -39bp (90% range -87 to 13). Buyers were paid for the tenant, not the wait.
+- **By December, a clear charge.** The same bonds paid 226bp more for each year left, or 140bp with debt counted.
+- **The bill:** the five quickest sites had returned +3.6% by 21 December, and the five slowest -10.7%, interest included. Each extra year of building at launch cost about 10 points. It still cost 5.5 points after allowing for the tenant, debt, time held and starting spread together.
+
+**What I take from it:** ask what a new bond pays for its building time before buying it. In spring, the answer was nothing.
+
+**Limits.** I found this after seeing the prices, and it covers one sell-off. For six of the 16, no launch price was published, so I assumed 100. Using only the other ten, the pattern points the same way but is not conclusive.
+
+**The autumn move was partly ordinary risk.** On fund prices, each year left added about 114bp between August and December. Riskier bonds always move more in a sell-off, and allowing for that cuts it to 71bp (39 to 93bp leaving out any one bond). An earlier version of this page gave only the 114bp.
 
 ## I tried to break it
 
@@ -76,10 +85,11 @@ From 31 August to 21 December, the bonds with the most building left widened mos
 
 ## Where could the edge be?
 
-I tested nine ideas. Most fail, and the failures are the useful part.
+I tested ten ideas. Most fail, and the failures are the useful part.
 
 | Idea | Result |
 |---|---|
+| Avoid the longest builds when a bond is first sold | **Best result so far.** Worth about 10 points a year of building, in one sell-off |
 | Own late bonds and collect the extra yield | **Fails.** Lost 6.2 points in under five months |
 | Sell when a slip is announced | **Fails.** Three slips, and none widened as predicted |
 | Watch each bond as its own dates move | **Not shown.** The answer could be anything from -368 to +72bp a year |
@@ -90,19 +100,15 @@ I tested nine ideas. Most fail, and the failures are the useful part.
 | Compare promised build times with real ones | **Promising.** Few sites open as fast as some of these promise |
 | Know about a slip three months early | **Small.** Worth 1.2 to 2.1 points, before about 1 point of costs |
 
-**So the best lead is spotting slips early, and it is thinner than it sounds.** Even perfect warning of a three-month slip would leave about 0.2 to 1.1 points after costs. It would need to be a long slip, or a bond that is cheap to trade.
+**Two leads survive.** The first is refusing to buy long builds that pay nothing for the wait. The second is spotting slips early, which is thinner than it sounds. Even perfect warning of a three-month slip would leave about 0.2 to 1.1 points after costs. It would need to be a long slip, or a bond that is cheap to trade.
 
-**Real building times are the best early warning I found.** Across 79 US sites tracked by Epoch AI, half took 29 months or longer from first ground work to first power. At the 17 built by landlords it was 21. Barber Lake first promised about 12 months and has since slipped to early 2027. Abernathy, due on 31 December, promised 13. By that age, about 1 in 4 landlord sites had power.
+**Real building times are the best early warning I found.** At 13 months, about 1 in 4 landlord-built sites had power. Abernathy promised to have it by then, and is due on 31 December.
 
 ## The result that cuts against me
 
 If lateness costs money, a bond should fall when its site slips. In the three cases I can test, none did: WULF, Cipher and Edged tightened 21 to 54bp against other bonds, when the model said 37 to 128bp wider. So the model explains why bonds differ from each other, not how a price reacts to a new date.
 
 Edged widened 249bp in the two months *before* its delay was announced. That is one case, but it is why I looked at early warning.
-
-## Is the price fair?
-
-**At normal recovery rates, investors are paid as if about 15 in 100 of these sites will fail.** [JLL](https://www.jll.com/content/dam/jllcom/en/global/documents/reports/research-reports/26-research-global-data-center-outlook-new.pdf) found 57% of data-centre projects ran three months late or more in 2025, but late is not lost. That looks generous, not proven: if a failed site were worth only 45, the price would cover just 8 failures in 100.
 
 ## What should happen next
 
@@ -111,6 +117,8 @@ I fixed a price forecast for every bond on 23 December, before collecting any la
 ![What should happen next](charts/13_forecast.png)
 
 The [pass or fail rule](PREREGISTRATION.md) is already written. If the finding is right, the test should pass about 8 times in 10 or more. If lateness does not matter, it should pass about 1 time in 10.
+
+**The next bond sales are a test too.** For the next five data-centre bonds sold, I have fixed what each should pay with and without counting lateness, and [how it will be judged](PREREGISTRATION.md).
 
 ## The trade: none yet
 

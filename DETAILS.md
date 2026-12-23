@@ -106,6 +106,51 @@ These use track record only, not building progress, so Flash's 70% leans on Tera
 
 **Elk Grove is not finished.** I had it done in August 2026. [Trade press](https://www.lowvoltagenation.com/datacenters/prime-ord01-01-coreweave-ai-data-center-3ec00a) citing S&P says only three of six halls were running in May, the last two were due in December 2026, and full power depends on a substation due in mid-2027. Using December leaves the cost of delay at 149bp, and mid-2027 gives 153bp. The frozen tests keep the old date.
 
+## Was lateness paid for when the bonds were sold?
+
+`study/launch.py`, on `data/launches.csv`: 23 sales from 16 October 2025 to 16 December 2026. Spread is the five-year yield at the sale price less the five-year Treasury that day. Tenant credit is the month-end nearest the sale. Finish dates are the ones guided at the time.
+
+**The 16 bonds sold before July 2026:**
+
+| Test | A year of building | 90% range | Shuffled dates match |
+|---|---|---|---|
+| At launch, allowing for the tenant | -39bp | -87 to 13 | 33% |
+| At launch, tenant and market level (CDX HY) | -57bp | -154 to -19 | 10% |
+| At launch, tenant and debt | -18bp | -99 to 75 | 67% |
+| Same bonds on 21 December, tenant | 226bp | 158 to 330 | under 1 in 1,000 |
+| Same bonds on 21 December, tenant and debt | 140bp | 72 to 219 | under 1 in 1,000 |
+
+**Return from launch to 21 December, interest included, for each extra year of building:**
+
+| Allowing for | Points | 90% range | Shuffled dates match |
+|---|---|---|---|
+| Nothing | -10.5 | -15.1 to -6.2 | 0.2% |
+| The move in the tenant's credit | -12.5 | -18.4 to -8.6 | under 0.1% |
+| Tenant and debt | -7.9 | -14.5 to -3.6 | 0.2% |
+| Time held | -8.1 | -12.0 to -4.2 | 0.1% |
+| Starting spread | -8.4 | -12.9 to -4.4 | 0.6% |
+| All four | -5.5 | -8.9 to -2.6 | 0.1% |
+
+- **Quickest five:** Elk Grove, ComputeCo, Stingray, Cipher and Core Scientific, 0.8 years to build on average, +3.6%. **Slowest five:** Meridian, Edged, Peru Ridge, South Valley and Yondr, 2.1 years, -10.7%.
+- **Without the two Nvidia bonds,** a year of building was worth -31bp at launch and cost 10.1 points of return since.
+- **Assumed prices.** Flash, South Valley, Edged, Peru Ridge, SE Cosmos and Yondr were reported with a coupon but no price, so I used 100. On the ten with published prices, launch pay was -40bp a year with a range too wide to say anything (-229 to 273), and the later cost was 13.9 points (shuffled dates match 6% of the time).
+- **Seven sales since July** are too few to test alone. They ran from 285bp to 618bp, against 188bp to 635bp before.
+- **It does not clash with the July figures above.** Those are fund valuations at the end of the month, on nine or ten bonds, and show the charge starting to appear.
+- **CDX HY** comes from public swap trade reports, which start on 9 December 2025 in my data. Earlier sales use that first day's level.
+- **Prices checked against** [American Compute's list](https://www.amcompute.com/gpu-debt/data-center-bonds) of 11 sales. Every row in the file has its source.
+
+**Tenants have started paying for it.** On the last sale, Raylan, Anthropic [agreed to pay](https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/) 1.69 points of the 10.25% interest. Its site opens in 2028.
+
+## Do riskier bonds simply fall more?
+
+![Later sites widened more](charts/14_later_rose_more.png)
+
+Partly. On the same 15 bonds, each year left added about 114bp between August and December after allowing for the tenant and debt. Leaving out any one bond gives 97 to 131bp, and leaving out both Nvidia bonds gives 107bp. Adding the bond's own spread on 31 August cuts that to 71bp (39 to 93bp leaving out any one bond, matched by shuffled dates 0.2% of the time). From 30 September the effect disappears once starting spread is counted, so most of the repricing I can pin on lateness came in September.
+
+**Other things that could stand in for lateness** on 21 December, added to the version with debt on 22 bonds: average life takes a year of delay from 148bp to 142bp, coupon to 138bp, deal size to 140bp, and all three to 130bp.
+
+**Completion guarantees do not explain it.** The owners of WULF, Applied Digital, Galaxy, SE Cosmos and Raylan all promise to fund the building if money runs short. They are close to standard, so they cannot separate these bonds, and at Raylan [the promise does not cover](https://files.media.anthropocenefii.org/dotorg/prod/media/documents/aff6bc6c41/AFII_TeraWulf.pdf) a tenant leaving over delay.
+
 ## Nine places an edge could be
 
 Run on 23 December 2026 after seeing every price (`study/edges.py`). With nine tries, one good-looking result by luck would be normal.
@@ -115,10 +160,12 @@ Run on 23 December 2026 after seeing every price (`study/edges.py`). With nine t
 3. **Did the price of lateness rise on the same bonds?** Yes. From 31 August, each year left added 114bp on 15 bonds (97 to 131bp leaving out any one, 107bp without both Nvidia bonds, matched by shuffled dates 4 times in 10,000). From 31 July it added 128bp on 9 bonds. From 30 September it added 52bp, which shuffled dates match 10% of the time. Leaving debt out makes all three larger.
 4. **A portfolio that owns only lateness.** Long $1 and short $1, no net tenant risk, rebuilt on each date. It lost 0.6, 0.7, 1.7 and 3.2 points in the four periods, 6.2 in all, before trading costs and including income.
 5. **Counting only undelivered megawatts** (`data/delivered.json`). The miss on a left-out bond goes from 106 to 102bp without debt and from 91 to 97bp with it. No clear gain, so the simpler rule stays.
-6. **Momentum.** A bond that widened 10bp more than the rest widened 5bp more the next month. Large studies do find [momentum in junk bonds](https://www.fdic.gov/analysis/cfr/working-papers/2010/2010-04.pdf). But shuffled moves match this 17% of the time, fund prices that lag would cause the same pattern, and buying the best third against the worst made 2.4 points before costs and lost 3.6 after.
+6. **Momentum.** A bond that widened 10bp more than the rest widened 5bp more the next month. Large studies do find [momentum in junk bonds](https://www.fdic.gov/analysis/cfr/working-papers/2010/2010-04.pdf). But shuffled moves match this 18% of the time, fund prices that lag would cause the same pattern, and buying the best third against the worst made 2.4 points before costs and lost 3.6 after.
 7. **Tenant first, landlord later.** Last month's move in the tenant's credit added 0.07bp per 1bp to the landlord's next move (90% range -0.17 to 0.29). Nothing there.
 8. **What early warning is worth.** Knowing about a three-month slip before anyone else is worth 1.2 to 2.1 points on the average unfinished bond, before about 1 point to trade. This assumes the price fully adjusts, which the three slips above did not.
 9. **Real building times** (`data/build_times.csv`). First ground work to first power at 79 US sites, from Epoch AI, counting 18 unfinished sites as "at least this long". Half needed 29 months or more, or 21 at the 17 sites built by landlords. At about 13 months, 10% of all sites and 24% of landlord sites had power. Start dates come from satellite images, first power is not full delivery, and some landlord sites were converted from bitcoin mines, which is faster. I found this after fixing the slip chances, so they are unchanged.
+
+**Real building times are the best early warning I found.** Across 79 US sites tracked by Epoch AI, half took 29 months or longer from first ground work to first power. At the 17 built by landlords it was 21. Barber Lake first promised about 12 months and has since slipped to early 2027. Abernathy, due on 31 December, promised 13. By that age, about 1 in 4 landlord sites had power.
 
 **Bonds the model should not be used on.** Three long-dated, investment-grade bonds priced on 21 December from Capital Group and First Trust holdings:
 
@@ -301,6 +348,10 @@ They are fund valuations, not trades, so I tested what that could do to the answ
 
 # More from the desk
 
+## Is the price fair, in short
+
+**At normal recovery rates, investors are paid as if about 15 in 100 of these sites will fail.** [JLL](https://www.jll.com/content/dam/jllcom/en/global/documents/reports/research-reports/26-research-global-data-center-outlook-new.pdf) found 57% of data-centre projects ran three months late or more in 2025, but late is not lost. That looks generous, not proven: if a failed site were worth only 45, the price would cover just 8 failures in 100.
+
 ## I tried to break it
 
 - **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. On the five test bonds the two versions roughly tied, so debt probably matters but I cannot say how much.
@@ -428,7 +479,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

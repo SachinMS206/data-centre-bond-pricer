@@ -60,7 +60,12 @@ def main():
             far = sum(abs(ols(np.c_[X[:, :-1], rng.permutation(z.yrs)], z.move)[-1]) >= abs(real) for _ in range(n))
             out["price_rose"][f"{d}, {name}"] = {"bonds": len(z), "extra_per_year": real, "shuffle_chance": far / n,
                                                   "without_one_bond": [f(ols(np.delete(X, i, 0), np.delete(z.move.to_numpy(), i))[-1] for i in range(len(z))) for f in (min, max)]}
-    z = pd.DataFrame({"move": s0[TEST] - s0["2026-08-31"], "ten": t0[TEST] - t0["2026-08-31"], "owe": owe, "yrs": k0["2026-08-31"]}).dropna().drop(["PERURIDGE", "SOUTHVALLEY"])
+    z = pd.DataFrame({"move": s0[TEST] - s0["2026-08-31"], "ten": t0[TEST] - t0["2026-08-31"], "owe": owe, "yrs": k0["2026-08-31"], "start": s0["2026-08-31"]}).dropna()
+    X = np.c_[np.ones(len(z)), z.ten, z.owe, z.start, z.yrs]
+    real = ols(X, z.move)[-1]
+    out["price_rose_allowing_for_risk"] = {"extra_per_year": real, "shuffle_chance": sum(abs(ols(np.c_[X[:, :-1], rng.permutation(z.yrs)], z.move)[-1]) >= abs(real) for _ in range(5000)) / 5000,
+                                           "without_one_bond": [f(ols(np.delete(X, i, 0), np.delete(z.move.to_numpy(), i))[-1] for i in range(len(z))) for f in (min, max)]}
+    z = z.drop(["PERURIDGE", "SOUTHVALLEY"])
     out["price_rose_without_nvidia"] = ols(np.c_[np.ones(len(z)), z.ten, z.owe, z.yrs], z.move)[-1]
 
     # The cost of delay on each date, with debt counted and only the finish dates known then.

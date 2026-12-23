@@ -139,3 +139,17 @@ Written on 23 December 2026, before any of these dates had passed.
 **A warning on the forward test above:** three past slips did not widen spreads as the model says (`study/slips.json`). I found this after fixing that test. It makes me less confident it will pass, and nothing in it has been changed.
 
 **Correction:** Elk Grove was treated as finished, but still has halls to complete. The frozen forecast keeps it as finished.
+
+# What the next bond sales should pay
+
+Written on 23 December 2026. The last sale I know of is Raylan, 16 December.
+
+**Which bonds:** the next five US bonds sold after today that fund a single data-centre project, mature in four to eight years, are at least $500m, and have a published price and finish date. In order of sale, no skipping.
+
+**Two rules, both already fitted to 21 December prices:**
+- **With lateness:** 175.5bp + 0.2562 × the tenant's spread + 256.9bp × years until finished
+- **Tenant only:** 398.8bp + 0.2371 × the tenant's spread
+
+**How it is judged:** spread is the five-year yield at the sale price less the five-year Treasury that day. Take each rule's five misses, remove that rule's average miss (so a general market move does not decide it), and compare the average size of what is left. **Pass:** the rule with lateness is closer. **Fail:** it is not. If fewer than five have sold by 31 December 2027, it is reported as too small to judge.
+
+**What I expect:** lateness should now be paid for. If new long builds sell at the same spread as short ones again, as they did in spring 2026, this fails, and it would say the market has forgotten.

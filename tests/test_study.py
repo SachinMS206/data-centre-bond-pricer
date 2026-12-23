@@ -161,7 +161,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = set(re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", quoted()))
-    assert len(links) == 14 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 15 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -276,3 +276,22 @@ def test_one_bond_pricer_uses_frozen_numbers():
     got = price.estimate(965, dt.date(2027, 6, 30), 7, dt.date(2031, 6, 15), 10.6, 7)
     late = price.estimate(965, dt.date(2027, 6, 30), 7, dt.date(2031, 6, 15), 10.6, 7, slip_months=6)
     assert all(late[k][0] > got[k][0] and late[k][1] < got[k][1] for k in got) and 80 < got["with debt"][1] < 95
+
+
+def test_launch_result_is_quoted():
+    x, text = json.loads((ROOT / "study/launch.json").read_text()), quoted()
+    a, d, g = x["at_launch"]["tenant"], x["same_bonds_december"], x["gain_per_year_of_building"]
+    assert x["spring_bonds"] == 16 and x["all_deals"] == 23
+    assert f"changed the spread by {a['effect']:.0f}bp (90% range {a['range'][0]:.0f} to {a['range'][1]:.0f})" in text
+    assert f"paid {d['tenant']['effect']:.0f}bp more for each year left, or {d['tenant and debt']['effect']:.0f}bp with debt counted" in text
+    assert f"returned +{x['shortest_five']['gain']:.1f}% by 21 December, and the five slowest {x['longest_five']['gain']:.1f}%" in text
+    assert -11 < g["alone"]["effect"] < -10 and f"still cost {-g['all of them']['effect']:.1f} points" in text
+    for v in g.values():
+        assert f"| {v['effect']:.1f} | {v['range'][0]:.1f} to {v['range'][1]:.1f} |" in text
+    r = json.loads((ROOT / "study/edges.json").read_text())["price_rose_allowing_for_risk"]
+    assert f"cuts it to {r['extra_per_year']:.0f}bp ({r['without_one_bond'][0]:.0f} to {r['without_one_bond'][1]:.0f}bp leaving out any one bond)" in text
+
+
+def test_next_sales_rules_are_frozen():
+    x, rules = json.loads((ROOT / "study/launch.json").read_text())["tenant_only_rule"], (ROOT / "PREREGISTRATION.md").read_text()
+    assert f"{x[0]:.1f}bp + {x[1]:.4f} × the tenant's spread" in rules
