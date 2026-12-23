@@ -1,6 +1,6 @@
 # Tenant spread: what data-centre bonds really pay you for
 
-[![tests](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/tenant-spread/actions/workflows/tests.yml)
+[![tests](../../actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 
 AI data centres are being built with bonds that rely on one tenant each. I priced 28 of them, about $118bn, to find out what investors are really being paid for. **The answer is lateness, not just the tenant.**
 
