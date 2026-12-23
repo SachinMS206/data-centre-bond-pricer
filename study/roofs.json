@@ -8,14 +8,14 @@
   },
   {
    "name": "Lake Mariner CB-4",
-   "quickest": 6.7351129363449695,
-   "slowest": 7.819301848049282
+   "quickest": 4.369609856262834,
+   "slowest": 5.125256673511293
   }
  ],
  "still_waiting": [
   {
    "name": "Lake Mariner CB-5",
-   "at_least": 2.135523613963039
+   "at_least": 1.051334702258727
   },
   {
    "name": "Barber Lake",
@@ -46,33 +46,25 @@
    "name": "Lake Mariner CB-5",
    "due": "2027-03-31",
    "allowed": [
-    5.3552361396303905,
-    6.176591375770021
+    4.271047227926078,
+    5.3552361396303905
    ],
    "finish": [
-    "2027-04-17",
-    "2027-06-14"
+    "2027-03-01",
+    "2027-04-26"
    ],
    "finish_by_cooling_units": [
     "2026-12-16",
     "2027-04-03"
    ],
-   "view": "clues disagree"
+   "view": "tight"
   },
   {
    "bond": "CIPHER",
    "name": "Barber Lake",
    "due": "2027-03-31",
-   "allowed": [
-    9.987679671457906,
-    11.794661190965092
-   ],
-   "finish": [
-    "2026-12-23",
-    "2027-02-01"
-   ],
-   "finish_by_cooling_units": null,
-   "view": "on track"
+   "finish": null,
+   "view": "already slower than the finished buildings"
   },
   {
    "bond": "APLD2",

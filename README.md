@@ -138,14 +138,16 @@ Free [Sentinel-2](https://en.wikipedia.org/wiki/Sentinel-2) pictures show ten of
 
 *Lake Mariner, New York: CB-4 on the left, CB-5 on the right.*
 
-**A roof is not a finished building.** Ellendale's second building opened 4 to 5 months after its roof was on, and Lake Mariner's CB-4 took 7 to 8. Harwood's first building has taken more than 8 so far. Barber Lake had its roof by the end of May, and its last hall is still due early next year.
+**A roof is not a finished building.** The two finished buildings here opened 4.3 to 5.1 months after their roofs were on. The others are not all so quick: Harwood's first building has taken more than 8 months so far. Barber Lake had its main roof by the end of May, and its last hall is still due early next year.
 
 ![From roof to opening](charts/18_roofs.png)
 
-- **Lake Mariner CB-5: the clues disagree.** It is CB-4's twin and its roof came about five months later, which points to a finish between April and June. The company says March. But its cooling units were less than four months behind, which points to the start of April at the latest.
+- **Lake Mariner CB-5: tight.** It is CB-4's twin. At CB-4's pace it would open between 1 March and 26 April 2027, and the company says by the end of March. Its cooling units, the grey blocks on the roof, point to early April at the latest.
 - **Abernathy: tight.** It is due on 31 December. To make it, it must match the quickest building here.
 - **Ellendale building 3: on track** for June 2027.
 - **Four sites had no roof yet** in the latest clear picture. Louisiana needs one by about late May 2027 to open on time, even at the quickest pace here.
+
+**A correction.** These roofs were first dated by eye. Measuring them in code agreed on five of eight and disagreed on three. It was right about both Lake Mariner buildings, where strips along the edges were still open, so those dates were changed. Before that, CB-5 looked late. At Barber Lake it had counted a pale strip beside the building, so the first date was kept.
 
 This rests on two finished buildings, so treat the dates as a first guess. Professional firms watch these sites with far sharper images.
 
@@ -193,7 +195,7 @@ I was not the first to link lateness to these spreads. Morgan Stanley's research
 - Prices are fund valuations, not trades, and several finish dates are estimates.
 - Both versions were built after seeing 17 of the prices. The five-bond test is the only one on other bonds.
 - Autumn 2026 is one sell-off.
-- Satellite dates are first readings by eye. A second reading is still to be done.
+- Satellite dates come from pictures at 10 metres a pixel, about once a month, so each could be weeks out.
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it. [PREREGISTRATION.md](PREREGISTRATION.md) has the rules I fixed in advance.
 

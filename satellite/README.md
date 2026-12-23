@@ -4,7 +4,7 @@ Six pictures of each site, oldest to newest. North is up. Every monthly picture 
 
 Contains modified Copernicus Sentinel data 2025 to 2026.
 
-**Second reading:** the roof dates in `data/roofs.json` are a first reading. [second_reading.csv](second_reading.csv) is for a second one, made without looking at the first.
+**Roof dates** are in `data/roofs.json`. They were read by eye, then checked by measurement in `study/roof_check.py`.
 
 ## Lake Mariner, New York
 

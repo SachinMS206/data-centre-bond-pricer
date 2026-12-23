@@ -115,13 +115,24 @@ These use track record only, not building progress, so Flash's 70% leans on Tera
 | Building | Roof on | Opened or due | View |
 |---|---|---|---|
 | Ellendale building 2 | 29 April to 24 May 2026 | Opened 1 October 2026 | 4.3 to 5.1 months |
-| Lake Mariner CB-4 | 22 April to 25 May 2026 | Opened 16 December 2026 | 6.7 to 7.8 months |
-| Lake Mariner CB-5 | 24 September to 19 October 2026 | 31 March 2027 | Clues disagree: 17 April to 14 June by its roof, by 3 April by its cooling units |
-| Barber Lake | 6 April to 31 May 2026 | 31 March 2027 | On track for the new date |
+| Lake Mariner CB-4 | 13 July to 5 August 2026 | Opened 16 December 2026 | 4.4 to 5.1 months |
+| Lake Mariner CB-5 | 19 October to 21 November 2026 | 31 March 2027 | Tight: 1 March to 26 April by its roof, by 3 April by its cooling units |
+| Barber Lake | 6 April to 31 May 2026 | 31 March 2027 | Already slower than the finished buildings |
 | Harwood building 1 | 5 November 2025 to 21 April 2026 | 31 March 2027 | Already slower than the finished buildings |
 | Harwood building 2 | 5 July to 27 August 2026 | 31 March 2027 | Tight |
 | Abernathy main building | 10 July to 9 August 2026 | 31 December 2026 | Tight |
 | Ellendale building 3 | 8 September to 1 October 2026 | 30 June 2027 | On track |
+
+**The check.** `study/roof_check.py` counts how much of each final roof is white in every picture, and calls it finished at 90%. It was written after the readings by eye, with that rule kept the same for every building.
+
+| Building | By eye | Measured | What I did |
+|---|---|---|---|
+| Five others | – | Same dates | Kept |
+| Lake Mariner CB-4 | 22 April to 25 May | 13 July to 5 August | Changed. Strips along two edges were open until August |
+| Lake Mariner CB-5 | 24 September to 19 October | 19 October to 21 November | Changed, for the same reason |
+| Barber Lake | 6 April to 31 May | 8 October to 12 November | Kept. The code counts a pale strip beside the building |
+
+With the first dates, CB-5 looked likely to open between 17 April and 14 June, after the company's date. That version was on this page for a short time on 23 December.
 
 **No roof yet.** The latest date for one at the quickest pace here, 4.3 months:
 
@@ -132,7 +143,7 @@ These use track record only, not building progress, so Flash's 70% leans on Tera
 | Sandersville | 11 December 2026 | 31 March 2028 | 22 November 2027 |
 | Hawesville | 2 December 2026 | 31 May 2028 | 22 January 2028 |
 
-**Limits.** Only two buildings are finished. A white roof in a 10-metre picture can hide unfinished edges, and CB-4 kept a grey patch until August. Nothing inside can be seen, and nor can power. Company dates are the ones the model already used. None of this changes the slip chances fixed on 23 December.
+**Limits.** Only two buildings are finished. A 10-metre picture can hide unfinished edges. Nothing inside can be seen, and nor can power. Company dates are the ones the model already used. None of this changes the slip chances fixed on 23 December.
 
 ## Can the parent keep its promise?
 
@@ -585,7 +596,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory bayes timeline scorecard roofs guarantees page_data charts satellite_charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory bayes timeline scorecard roof_check roofs guarantees page_data charts satellite_charts; do python study/$f.py; done
 python -m pytest
 pip install QuantLib && python study/crosscheck.py   # optional
 ```
