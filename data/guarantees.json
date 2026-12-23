@@ -1,0 +1,28 @@
+{
+ "about": "Parent companies that have promised to pay whatever it takes to finish the buildings behind these bonds. mw is critical megawatts not yet delivered on 23 December 2026. cash_m is what the parent itself can use, $m. Collected 23 December 2026 from filings and earnings calls.",
+ "overrun": {"site": "Barber Lake", "paid_m": 359.3, "mw": 207, "source": "https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000043/barberlakeleaseamendmentpr.htm", "note": "What Cipher took on above budget. Much of it was changes the tenant asked for, and it came with a lease extension from 10 to 20 years."},
+ "parents": {
+  "Cipher Digital": {
+   "cash_m": 724, "cash_note": "Unrestricted, after the October convertible and after paying for Barber Lake", "cash_source": "https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000047/cipherdigital_businessup.htm",
+   "promises": [
+    {"bond": "BLACKPEARL", "mw": 216, "source": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326001966/dp241421_8k.htm", "note": "Counts the whole site, though the first halls are open"},
+    {"bond": "STINGRAY", "mw": 70, "source": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326008994/dp248453_8k.htm"},
+    {"bond": "CIPHER", "mw": 0, "source": "https://investors.cipherdigital.com/static-files/d0f8e6b5-185d-4150-9f72-f83865841226", "note": "Its overrun is already paid for, so none is added"}
+   ]},
+  "TeraWulf": {
+   "cash_m": 800, "cash_note": "About $1.1bn at the parent on 30 September, less about $300m tied up behind letters of credit for another site", "cash_source": "https://6ix.com/event/terawulf-inc-wulf-q3-2026-earnings-call",
+   "backup_m": 930, "backup_note": "$400m credit line and letter-of-credit capacity, and about $530m due in instalments from selling its Abernathy share",
+   "promises": [
+    {"bond": "WULF", "mw": 168, "source": "https://www.stocktitan.net/sec-filings/WULF/8-k-terawulf-inc-reports-material-event-ded78b7444eb.html", "note": "CB-5 only; CB-4 opened in December"},
+    {"bond": "RAYLAN", "mw": 401, "source": "https://investors.terawulf.com/news-events/press-releases/detail/152/terawulf-inc-announces-pricing-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus"}
+   ]},
+  "Applied Digital": {
+   "cash_m": 2950, "cash_note": "Unrestricted, whole group, 31 August. Some may sit inside the building companies, so this is a ceiling", "cash_source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+   "promises": [
+    {"bond": "APLD2", "mw": 175, "source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000030/apld-20260228.htm", "note": "First 25 MW opened in November"},
+    {"bond": "APLD3", "mw": 150, "source": "https://www.sec.gov/Archives/edgar/data/0001144879/000114487926000059/apld-20260831.htm"},
+    {"bond": "APLD4", "mw": 150, "source": "https://mugglehead.com/applied-digital-delta-forge-1-senior-secured-notes-pricing/"}
+   ]}
+ },
+ "left_out": "Galaxy (Helios II) and SB Energy (SE Cosmos) have each made one such promise. They are left out because I did not find comparable parent cash."
+}

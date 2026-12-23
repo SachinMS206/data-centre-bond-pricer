@@ -12,6 +12,8 @@ AI data centres are being built with bonds that rely on one tenant each. I price
 - **What it should cost:** a simulation that never looks at bond prices says about 111bp a year. So buyers were paid too little in spring, and are probably paid more than enough now.
 - **What that cost:** each extra year of building at launch meant about 10 points less return by December.
 - **What fails:** when a site slips, its bond has not fallen the way the model says. And I have no trade that makes money after costs.
+- **From space:** monthly satellite pictures of ten sites date each roof. A roof is not a finished building: Barber Lake had one by the end of May and is still not fully open.
+- **Who pays if it is late:** three parent companies have promised to finish eight of these projects. TeraWulf's cash alone would not cover an overrun like Barber Lake's at both of its unfinished sites.
 - **What happens next:** prices for 22 bonds and slip chances for nine sites were fixed on 23 December 2026. They get scored in summer 2027.
 
 ```mermaid
@@ -128,6 +130,36 @@ I tested ten ideas. Most fail, and the failures are the useful part.
 
 **Real building times are the best early warning I found.** At 13 months, about 1 in 4 landlord-built sites had power. Abernathy promised to have it by then, and is due on 31 December.
 
+## Looking at the sites from space
+
+Free [Sentinel-2](https://en.wikipedia.org/wiki/Sentinel-2) pictures show ten of the sites about once a month, at 10 metres a pixel. [Every picture is here](satellite/README.md), and a weekly job adds new ones.
+
+![Lake Mariner's twin buildings](charts/20_lake_mariner.jpg)
+
+*Lake Mariner, New York: CB-4 on the left, CB-5 on the right.*
+
+**A roof is not a finished building.** Ellendale's second building opened 4 to 5 months after its roof was on, and Lake Mariner's CB-4 took 7 to 8. Harwood's first building has taken more than 8 so far. Barber Lake had its roof by the end of May, and its last hall is still due early next year.
+
+![From roof to opening](charts/18_roofs.png)
+
+- **Lake Mariner CB-5: the clues disagree.** It is CB-4's twin and its roof came about five months later, which points to a finish between April and June. The company says March. But its cooling units were less than four months behind, which points to the start of April at the latest.
+- **Abernathy: tight.** It is due on 31 December. To make it, it must match the quickest building here.
+- **Ellendale building 3: on track** for June 2027.
+- **Four sites had no roof yet** in the latest clear picture. Louisiana needs one by about late May 2027 to open on time, even at the quickest pace here.
+
+This rests on two finished buildings, so treat the dates as a first guess. Professional firms watch these sites with far sharper images.
+
+## Who pays if a site runs late?
+
+Cipher, TeraWulf and Applied Digital have each promised bondholders to fund a building if its own money runs out. Between them they have made eight of these promises. One parent's cash stands behind several buildings at once, so I asked what would happen if every unfinished site overran like Barber Lake, where Cipher took on $359m of extra cost.
+
+![Could the parent pay](charts/19_guarantees.png)
+
+- **TeraWulf** would owe about $1.0bn against roughly $0.8bn of usable cash. Its credit line and the sale of its Abernathy share would cover the gap.
+- **Cipher** would use about 69% of its cash, and **Applied Digital** about 28%.
+
+It is a stress test, not a forecast. Much of Barber Lake's extra cost was changes the tenant asked for, and Cipher got a lease twice as long in return.
+
 ## The result that cuts against me
 
 If lateness costs money, a bond should fall when its site slips. In the three cases I can test, none did: WULF, Cipher and Edged tightened 21 to 54bp against other bonds, when the model said 37 to 128bp wider. So the model explains why bonds differ from each other, not how a price reacts to a new date.
@@ -161,6 +193,7 @@ I was not the first to link lateness to these spreads. Morgan Stanley's research
 - Prices are fund valuations, not trades, and several finish dates are estimates.
 - Both versions were built after seeing 17 of the prices. The five-bond test is the only one on other bonds.
 - Autumn 2026 is one sell-off.
+- Satellite dates are first readings by eye. A second reading is still to be done.
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it. [PREREGISTRATION.md](PREREGISTRATION.md) has the rules I fixed in advance.
 

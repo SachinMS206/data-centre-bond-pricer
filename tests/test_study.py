@@ -161,7 +161,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = set(re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", quoted()))
-    assert len(links) == 17 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 20 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():

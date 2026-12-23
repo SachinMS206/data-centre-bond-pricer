@@ -1,0 +1,160 @@
+{
+ "read_on": "2026-12-23",
+ "finished": [
+  {
+   "name": "Ellendale building 2",
+   "quickest": 4.271047227926078,
+   "slowest": 5.092402464065708
+  },
+  {
+   "name": "Lake Mariner CB-4",
+   "quickest": 6.7351129363449695,
+   "slowest": 7.819301848049282
+  }
+ ],
+ "still_waiting": [
+  {
+   "name": "Lake Mariner CB-5",
+   "at_least": 2.135523613963039
+  },
+  {
+   "name": "Barber Lake",
+   "at_least": 6.767967145790554
+  },
+  {
+   "name": "Harwood building 1",
+   "at_least": 8.082135523613964
+  },
+  {
+   "name": "Harwood building 2",
+   "at_least": 3.8767967145790556
+  },
+  {
+   "name": "Abernathy main building",
+   "at_least": 4.468172484599589
+  },
+  {
+   "name": "Ellendale building 3",
+   "at_least": 2.726899383983573
+  }
+ ],
+ "quickest": 4.271047227926078,
+ "slowest": 8.082135523613964,
+ "waiting": [
+  {
+   "bond": "WULF",
+   "name": "Lake Mariner CB-5",
+   "due": "2027-03-31",
+   "allowed": [
+    5.3552361396303905,
+    6.176591375770021
+   ],
+   "finish": [
+    "2027-04-17",
+    "2027-06-14"
+   ],
+   "finish_by_cooling_units": [
+    "2026-12-16",
+    "2027-04-03"
+   ],
+   "view": "clues disagree"
+  },
+  {
+   "bond": "CIPHER",
+   "name": "Barber Lake",
+   "due": "2027-03-31",
+   "allowed": [
+    9.987679671457906,
+    11.794661190965092
+   ],
+   "finish": [
+    "2026-12-23",
+    "2027-02-01"
+   ],
+   "finish_by_cooling_units": null,
+   "view": "on track"
+  },
+  {
+   "bond": "APLD2",
+   "name": "Harwood building 1",
+   "due": "2027-03-31",
+   "finish": null,
+   "view": "already slower than the finished buildings"
+  },
+  {
+   "bond": "APLD2",
+   "name": "Harwood building 2",
+   "due": "2027-03-31",
+   "allowed": [
+    7.096509240246407,
+    8.837782340862423
+   ],
+   "finish": [
+    "2026-12-23",
+    "2027-04-30"
+   ],
+   "finish_by_cooling_units": null,
+   "view": "tight"
+  },
+  {
+   "bond": "FLASH",
+   "name": "Abernathy main building",
+   "due": "2026-12-31",
+   "allowed": [
+    4.731006160164271,
+    5.716632443531828
+   ],
+   "finish": [
+    "2026-12-23",
+    "2027-04-12"
+   ],
+   "finish_by_cooling_units": null,
+   "view": "tight"
+  },
+  {
+   "bond": "APLD3",
+   "name": "Ellendale building 3",
+   "due": "2027-06-30",
+   "allowed": [
+    8.936344969199178,
+    9.69199178644764
+   ],
+   "finish": [
+    "2027-01-16",
+    "2027-06-04"
+   ],
+   "finish_by_cooling_units": null,
+   "view": "on track"
+  }
+ ],
+ "no_roof": [
+  {
+   "bond": "APLD4",
+   "name": "Louisiana, first building",
+   "due": "2027-09-30",
+   "roof_needed_by": "2027-05-23",
+   "roof_wanted_by": "2027-01-27"
+  },
+  {
+   "bond": "GALAXY",
+   "name": "Helios phase two",
+   "due": "2028-02-29",
+   "roof_needed_by": "2027-10-22",
+   "roof_wanted_by": "2027-06-28"
+  },
+  {
+   "bond": "CSDC",
+   "name": "Sandersville",
+   "due": "2028-03-31",
+   "roof_needed_by": "2027-11-22",
+   "roof_wanted_by": "2027-07-29"
+  },
+  {
+   "bond": "RAYLAN",
+   "name": "Hawesville",
+   "due": "2028-05-31",
+   "roof_needed_by": "2028-01-22",
+   "roof_wanted_by": "2027-09-28"
+  }
+ ]
+}

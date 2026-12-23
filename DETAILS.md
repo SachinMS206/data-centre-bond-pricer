@@ -106,6 +106,49 @@ These use track record only, not building progress, so Flash's 70% leans on Tera
 
 **Elk Grove is not finished.** I had it done in August 2026. [Trade press](https://www.lowvoltagenation.com/datacenters/prime-ord01-01-coreweave-ai-data-center-3ec00a) citing S&P says only three of six halls were running in May, the last two were due in December 2026, and full power depends on a substation due in mid-2027. Using December leaves the cost of delay at 149bp, and mid-2027 gives 153bp. The frozen tests keep the old date.
 
+## Reading the sites from space
+
+**Pictures.** `live/satellite.py` keeps the clearest Sentinel-2 picture of each month if cloud, shadow and snow cover less than 3% of the site. That gave 200 pictures of ten sites from January 2025 to December 2026. Winter snow and cloud leave gaps. Positions are in `data/site_locations.json`. I could not find Cipher's Stingray site, so it is not there.
+
+**Readings.** `data/roofs.json` gives the last clear picture without a full roof and the first with one. The truth lies in between, and `study/roofs.py` carries both ends through.
+
+| Building | Roof on | Opened or due | View |
+|---|---|---|---|
+| Ellendale building 2 | 29 April to 24 May 2026 | Opened 1 October 2026 | 4.3 to 5.1 months |
+| Lake Mariner CB-4 | 22 April to 25 May 2026 | Opened 16 December 2026 | 6.7 to 7.8 months |
+| Lake Mariner CB-5 | 24 September to 19 October 2026 | 31 March 2027 | Clues disagree: 17 April to 14 June by its roof, by 3 April by its cooling units |
+| Barber Lake | 6 April to 31 May 2026 | 31 March 2027 | On track for the new date |
+| Harwood building 1 | 5 November 2025 to 21 April 2026 | 31 March 2027 | Already slower than the finished buildings |
+| Harwood building 2 | 5 July to 27 August 2026 | 31 March 2027 | Tight |
+| Abernathy main building | 10 July to 9 August 2026 | 31 December 2026 | Tight |
+| Ellendale building 3 | 8 September to 1 October 2026 | 30 June 2027 | On track |
+
+**No roof yet.** The latest date for one at the quickest pace here, 4.3 months:
+
+| Site | Last clear picture | Due | Roof needed by |
+|---|---|---|---|
+| Louisiana | 13 November 2026 | 30 September 2027 | 23 May 2027 |
+| Helios phase two | 7 December 2026 | 29 February 2028 | 22 October 2027 |
+| Sandersville | 11 December 2026 | 31 March 2028 | 22 November 2027 |
+| Hawesville | 2 December 2026 | 31 May 2028 | 22 January 2028 |
+
+**Limits.** Only two buildings are finished. A white roof in a 10-metre picture can hide unfinished edges, and CB-4 kept a grey patch until August. Nothing inside can be seen, and nor can power. Company dates are the ones the model already used. None of this changes the slip chances fixed on 23 December.
+
+## Can the parent keep its promise?
+
+A completion guarantee means the parent pays if the building company runs out of money. `data/guarantees.json` links each one, and `study/guarantees.py` adds up the bill if every unfinished megawatt overran by what Cipher absorbed at Barber Lake: $359m over 207 MW, or $1.7m a megawatt.
+
+| Parent | Promises | Unfinished MW | Bill | Its cash | Share |
+|---|---|---|---|---|---|
+| TeraWulf | 2 | 569 | $988m | $800m | 123% |
+| Cipher Digital | 3 | 286 | $496m | $724m | 69% |
+| Applied Digital | 3 | 475 | $824m | $2,950m | 28% |
+
+- **TeraWulf's backup:** $400m of credit lines and about $530m due from selling its Abernathy share. With both, the bill is 57% of what it could raise.
+- **The cash figures are not alike.** Cipher's is after paying for Barber Lake. TeraWulf's is my estimate: about $1.1bn at the parent, less $300m tied up elsewhere. Applied Digital's covers the whole group, so it is a ceiling.
+- **It ignores money already set aside** inside each project, which would be used first. It also assumes every site goes wrong at once.
+- **Left out:** Galaxy and SB Energy have each made one such promise, but I did not find comparable cash for the parent.
+
 ## Was lateness paid for when the bonds were sold?
 
 `study/launch.py`, on `data/launches.csv`: 23 sales from 16 October 2025 to 16 December 2026. Spread is the five-year yield at the sale price less the five-year Treasury that day. Tenant credit is the month-end nearest the sale. Finish dates are the ones guided at the time.
@@ -532,6 +575,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 - **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing.
 - **Lending and fund flows:** `data/lending.csv`, from the same SEC filings, May to October 2026. Which funds report changes from month to month.
 - **BB index spread:** only versions 2 and 3 use it. ICE does not allow it to be republished, so it is not here. `data/get_market.py` fetches it with your own free FRED key. Without it, the eight scripts for old versions skip themselves and everything else rebuilds.
+- **Satellite pictures:** contain modified Copernicus Sentinel data 2025 to 2026, found through the public [Earth Search](https://earth-search.aws.element84.com/v1) catalogue.
 - **Terms:** `data/bonds*.json` link each source and mark every estimate. Several finish dates are estimates, and the delay number depends on them.
 - **Corrections:** an audit on 22 December fixed two finish dates and two repayment rates (`data/corrections.json`). The delay number moved from 267bp to 257bp.
 
@@ -541,7 +585,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory bayes timeline scorecard page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory bayes timeline scorecard roofs guarantees page_data charts satellite_charts; do python study/$f.py; done
 python -m pytest
 pip install QuantLib && python study/crosscheck.py   # optional
 ```

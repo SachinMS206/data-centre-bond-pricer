@@ -1,0 +1,35 @@
+{
+ "per_mw_m": 1.7357487922705315,
+ "parents": {
+  "Cipher Digital": {
+   "promises": 3,
+   "unfinished": 2,
+   "mw": 286,
+   "cash_m": 724,
+   "bill_m": 496.424154589372,
+   "share_of_cash": 0.6856687218085249,
+   "share_with_backup": 0.6856687218085249,
+   "breakeven_per_mw_m": 2.5314685314685317
+  },
+  "TeraWulf": {
+   "promises": 2,
+   "unfinished": 2,
+   "mw": 569,
+   "cash_m": 800,
+   "bill_m": 987.6410628019324,
+   "share_of_cash": 1.2345513285024154,
+   "share_with_backup": 0.5708907877467817,
+   "breakeven_per_mw_m": 1.40597539543058
+  },
+  "Applied Digital": {
+   "promises": 3,
+   "unfinished": 3,
+   "mw": 475,
+   "cash_m": 2950,
+   "bill_m": 824.4806763285025,
+   "share_of_cash": 0.279484975026611,
+   "share_with_backup": 0.279484975026611,
+   "breakeven_per_mw_m": 6.2105263157894735
+  }
+ }
+}
