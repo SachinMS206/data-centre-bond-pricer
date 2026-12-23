@@ -1,0 +1,5 @@
+{
+ "about": "Share of the megawatts behind each bond already delivered or ready for service on 21 December 2026. Sites not listed have none reported.",
+ "APLD1": [1.0, "Both buildings delivered"], "APLD2": [0.25, "50 of 200 MW ready, 16 December"], "WULF": [0.56, "CB-3 and CB-4, 210 of 378 MW"], "CORZ": [0.82, "485 of 590 MW billing, 30 September"],
+ "CIPHER": [0.25, "Ready notice for 51 of 207 MW, 2 November"], "BLACKPEARL": [0.08, "18 of 216 MW, August"], "ELKGROVE": [0.67, "Four of six halls; the fourth was due in August"]
+}

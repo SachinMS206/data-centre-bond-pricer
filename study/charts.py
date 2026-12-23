@@ -214,6 +214,24 @@ def main():
     a.grid(axis="x")
     save(f, a, "12_stress_tests", h, left=.25)
 
+    r = pd.DataFrame(load("edges")["moves_since_august"])
+    h = 5.4
+    f, a = start("The later the site, the more its spread rose this autumn", "Rise in spread from 31 August to 21 December 2026, in bp, against years left to build on 31 August", h)
+    a.scatter(r.yrs, r.move, s=70, color=ORANGE, zorder=3, edgecolor="white")
+    b1, b0 = np.polyfit(r.yrs, r.move, 1)
+    a.plot([0, r.yrs.max()], [b0, b0 + b1 * r.yrs.max()], color=INK, lw=1.4)
+    place = {"PERURIDGE": (-8, 6, "right"), "SOUTHVALLEY": (9, -4, "left"), "EDGED": (-9, -4, "right"), "GALAXY": (0, -18, "center"), "MERIDIAN": (9, -4, "left"), "CIPHER": (9, -5, "left"), "BLACKPEARL": (9, -9, "left"),
+             "STINGRAY": (4, 9, "left"), "ELKGROVE": (9, -4, "left"), "APLD3": (9, 1, "left"), "CORZ": (9, -6, "left")}
+    for i in r[r.bond.isin(place)].itertuples():
+        x, y, side = place[i.bond]
+        a.annotate(names[i.bond], (i.yrs, i.move), xytext=(x, y), textcoords="offset points", fontsize=9.5, color=SOFT, ha=side)
+    a.axhline(0, color=SOFT, lw=1)
+    a.grid(axis="both")
+    a.set_xlim(-.05, r.yrs.max() + .35)
+    a.set_ylim(-60, 350)
+    a.set_xlabel("Years left to build")
+    save(f, a, "14_later_rose_more", h, left=.07, bottom=.75)
+
     r = sorted((b for b in load("forecast")["bonds"] if b["years_now"] > .1), key=lambda b: b["built"], reverse=True)
     h = 8.2
     f, a = start("What each bond should do by 30 June 2027", "Change in price from 21 December, in points, if nothing else moves. Bars span the two versions of the model.", h)

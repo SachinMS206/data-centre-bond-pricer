@@ -69,7 +69,7 @@ These use the model with debt, fitted to all 22 bonds (`study/late.py`). They we
 
 ## When sites slip
 
-**Three announced slips** (`study/slips.py`). For each, I took the bond's spread change over the month-ends around the news, then removed what the other bonds' moves say it should have done, given its tenant and years left. The leftover was −30bp for WULF, −21bp for Cipher and −54bp for Edged. The model says they should have widened. Cipher's tenant had asked for the changes and its lease was later extended to 20 years, so that slip may not have been bad news. For Cipher, WULF and Black Pearl, the earlier results use the later dates throughout, so their summer delay numbers know more than the market did. The December results are not affected.
+**Three announced slips** (`study/slips.py`). For each, I took the bond's spread change over the month-ends around the news, then removed what the other bonds' moves say it should have done, given its tenant and years left. The leftover was −30bp for WULF, −21bp for Cipher and −54bp for Edged. The model says they should have widened. Cipher's tenant had asked for the changes and its lease was later extended to 20 years, so that slip may not have been bad news. For Cipher, WULF and Black Pearl, the earlier results use the later dates throughout, so their summer delay numbers know more than the market did. The next section fixes that. The December results are not affected.
 
 **Developers' record.** Ten promises with a clear original date:
 
@@ -105,6 +105,30 @@ Seven slipped by 30 days or more, by about 90 days in the typical case. This is 
 These use track record only, not building progress, so Flash's 70% leans on TeraWulf, which has since sold its share.
 
 **Elk Grove is not finished.** I had it done in August 2026. [Trade press](https://www.lowvoltagenation.com/datacenters/prime-ord01-01-coreweave-ai-data-center-3ec00a) citing S&P says only three of six halls were running in May, the last two were due in December 2026, and full power depends on a substation due in mid-2027. Using December leaves the cost of delay at 149bp, and mid-2027 gives 153bp. The frozen tests keep the old date.
+
+## Nine places an edge could be
+
+Run on 23 December 2026 after seeing every price (`study/edges.py`). With nine tries, one good-looking result by luck would be normal.
+
+1. **The same bonds over time, using only dates known then.** The earlier tables use some finish dates that were announced later. Here Cipher, WULF, Black Pearl and Elk Grove use the date known on each day (`data/known_dates.json`). Comparing each bond only with itself, a year of delay costs -96bp (90% range -368 to 72). That is no evidence either way: time passes at the same speed for every bond, so only a few date changes can answer it.
+2. **The cost of delay without hindsight.** With debt counted, it was 118, 88, 109, 171 and 150bp on the five dates from 31 July to 21 December.
+3. **Did the price of lateness rise on the same bonds?** Yes. From 31 August, each year left added 114bp on 15 bonds (97 to 131bp leaving out any one, 107bp without both Nvidia bonds, matched by shuffled dates 4 times in 10,000). From 31 July it added 128bp on 9 bonds. From 30 September it added 52bp, which shuffled dates match 10% of the time. Leaving debt out makes all three larger.
+4. **A portfolio that owns only lateness.** Long $1 and short $1, no net tenant risk, rebuilt on each date. It lost 0.6, 0.7, 1.7 and 3.2 points in the four periods, 6.2 in all, before trading costs and including income.
+5. **Counting only undelivered megawatts** (`data/delivered.json`). The miss on a left-out bond goes from 106 to 102bp without debt and from 91 to 97bp with it. No clear gain, so the simpler rule stays.
+6. **Momentum.** A bond that widened 10bp more than the rest widened 5bp more the next month. Large studies do find [momentum in junk bonds](https://www.fdic.gov/analysis/cfr/working-papers/2010/2010-04.pdf). But shuffled moves match this 17% of the time, fund prices that lag would cause the same pattern, and buying the best third against the worst made 2.4 points before costs and lost 3.6 after.
+7. **Tenant first, landlord later.** Last month's move in the tenant's credit added 0.07bp per 1bp to the landlord's next move (90% range -0.17 to 0.29). Nothing there.
+8. **What early warning is worth.** Knowing about a three-month slip before anyone else is worth 1.2 to 2.1 points on the average unfinished bond, before about 1 point to trade. This assumes the price fully adjusts, which the three slips above did not.
+9. **Real building times** (`data/build_times.csv`). First ground work to first power at 79 US sites, from Epoch AI, counting 18 unfinished sites as "at least this long". Half needed 29 months or more, or 21 at the 17 sites built by landlords. At about 13 months, 10% of all sites and 24% of landlord sites had power. Start dates come from satellite images, first power is not full delivery, and some landlord sites were converted from bitcoin mines, which is faster. I found this after fixing the slip chances, so they are unchanged.
+
+**Bonds the model should not be used on.** Three long-dated, investment-grade bonds priced on 21 December from Capital Group and First Trust holdings:
+
+| Bond | Pays | Tenant and delay says |
+|---|---|---|
+| River Bend | 265bp | 462bp |
+| Saline | 476bp | 599bp |
+| Sopaipilla | 298bp | 700bp |
+
+They pay far less for lateness than the high-yield bonds. A different group of buyers and stronger tenants could explain it, but I have not tested why. [Pimco](https://www.fa-mag.com/news/pimco-sees-data-center-spreads-tightening-versus-tech-debt-89242.html) put investment-grade data-centre bonds about 146bp above their tenants' own debt on 10 November, before counting any lateness separately.
 
 ## The forward test: prices for 30 June 2027
 
@@ -275,6 +299,97 @@ They are fund valuations, not trades, so I tested what that could do to the answ
 - **Random errors barely matter.** If every price were wrong by about 1 point at random, a year of delay would still cost 233 to 281bp.
 - **What would break it:** halving the cost of delay needs the unfinished bonds to be marked 3.1 points too low on average, with the latest ones furthest out. That is possible in a thin market, and only real trades would settle it.
 
+# More from the desk
+
+## I tried to break it
+
+- **Is it debt?** Partly, perhaps. Late sites also carry the most debt. With both in the model, delay falls to 149bp, with a 90% range of 26 to 237bp. On the five test bonds the two versions roughly tied, so debt probably matters but I cannot say how much.
+- **Is it the credit rating?** No. Ratings alone explain 4% of the differences, and the wrong way round: better-rated bonds pay slightly more.
+- **Is it the dates I chose?** I moved five sites to the latest finish date any source gives. A year of delay then costs 153bp, against 148bp. On the first 17 bonds, contract deadlines give 135bp.
+- **Is it one fund's prices?** No. First Trust and Capital Group hold 14 of the 22 bonds, and their prices for the same day are typically 0.12 points from mine. Using theirs gives 147bp.
+- **Is it one owner or one tenant?** No. Leaving out every bond from any one owner gives 129 to 173bp, and any one tenant 129 to 182bp.
+- **Is it luck?** Shuffling the finish dates at random matched the result 1 time in 10,000.
+- **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them, and more than 100bp a year in 260.
+- **What did not survive:** my claim that the price of delay had tripled since August. Allowing for debt, it rose from 79bp to 149bp.
+
+![Every version of the model](charts/09_every_version.png)
+
+![Credit ratings against yield](charts/10_ratings.png)
+
+![What each bond pays for](charts/01_what_you_are_paid_for.png)
+
+![Price of delay](charts/02_price_of_delay.png)
+
+![Trying to break it](charts/12_stress_tests.png)
+
+## Slips: the result that cuts against me
+
+If lateness costs money, a bond should fall when its site slips. **In the three cases I can test, none fell the way the model says.**
+
+| Bond | Slip | Model says | Actual move against other bonds |
+|---|---|---|---|
+| WULF Compute | about 3 months | 37 to 64bp wider | 30bp tighter |
+| Cipher Compute | about 6 months | 74 to 128bp wider | 21bp tighter |
+| Edged Compute | about 6 months | 74 to 128bp wider | 54bp tighter |
+
+So the model explains why bonds differ from each other. It does not show that a price moves when a date does. Three cases with month-end prices prove little, but they all point the same way.
+
+**Edged hints at where the edge is.** Its bond widened 249bp in the two months *before* the delay was announced, against 74bp for other CoreWeave sites, and nothing extra after. If that is common, the money is in spotting slips early, not in trading the news.
+
+So I built a record of what developers promised and what they delivered. **Seven of the ten promises I could check slipped, typically by about three months.** From that, I set a chance of slipping for each of the nine sites due by June 2027, to be [scored on 31 July](PREREGISTRATION.md).
+
+## Is the price fair, in full
+
+**At normal recovery rates, investors are paid as if about 15 in 100 of these sites will fail.** With debt included, lateness takes about 4.6 points off the average unfinished bond. If a failed site loses 30 points, as Moody's found for construction loans, that covers 15 failures in 100. Leaving debt out makes it 7.3 points and 24 failures.
+
+Sites do run late: [JLL](https://www.jll.com/content/dam/jllcom/en/global/documents/reports/research-reports/26-research-global-data-center-outlook-new.pdf) found 57% of data-centre projects were delayed by three months or more in 2025. But late is not lost. More than one late site in four would have to fail to use up the price. That looks generous, but it is not proof. If a failed site were worth only 45, the price would cover just 8 failures in 100.
+
+## What makes lateness dangerous
+
+If a site is late enough, the tenant can walk away. For three of the five bonds with public terms, that takes about six to eight months. Nvidia's exits come only after the bonds are due, so the danger there is refinancing, not losing the tenant early.
+
+![When tenants can leave](charts/08_when_tenants_can_leave.png)
+
+## The warning
+
+Bonds the model called cheap did worse than the ones it called dear in three of four periods. When a bond pays more than the model says, the market has usually known something. I use the gap to decide what to investigate, not what to buy.
+
+![Cheap against dear](charts/03_cheap_against_dear.png)
+
+## What a trader would ask
+
+**Who was short?** Probably not in the bonds that crashed. The four that fell most had none lent out by the US funds that reported. Lending is a proxy, because dealers also borrow bonds to settle trades.
+
+![Short sellers](charts/04_short_sellers.png)
+
+**Didn't the high income protect holders?** No. Spreads on four bonds rose further in seven weeks than six months of income could cover.
+
+![Cushion](charts/05_cushion.png)
+
+**How fast could you sell?** Data-centre high-yield bonds traded about $92bn in the first nine months of 2026, twice the amount outstanding. At a tenth of average daily volume, $10m of the bonds in my closest trade would take four to six days.
+
+**Why does an Nvidia-backed bond trade near 82?** Its sites open last and owe about twice as much per megawatt as most others. At today's yields, the rent would not cover a new loan.
+
+![Refinancing](charts/06_refinancing.png)
+
+## How it was tested
+
+```mermaid
+flowchart LR
+    A[Version 2<br/>beat simple rules<br/>on ten bonds] --> B[Version 3<br/>passed a clean test<br/>on six unseen bonds]
+    B --> C[Failed on<br/>December prices]
+    C --> E[Misses followed<br/>how late sites were]
+    E --> F[Version 4<br/>adds delay] --> H[Five other bonds<br/>error roughly halved<br/>by counting delay]
+    H --> G[Live test<br/>to 30 June 2027]
+```
+
+- **Rules first:** the clean tests were written down before the results, in [PREREGISTRATION.md](PREREGISTRATION.md).
+- **Not yet proven:** both versions were built after seeing the 17 prices. The five-bond test is the only one on other bonds, and I had already seen their prices when I set its rules.
+- **Biggest weakness:** prices are fund valuations, not trades. Several finish dates are also estimates.
+
+[DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it.
+
+Student research, not investment advice.
 ## How the model got here
 
 Versions 2 and 3 were tested on prices they had not seen, with the rules written first in [PREREGISTRATION.md](PREREGISTRATION.md). The rival "peer rule" moves a bond's spread by the average move of the others.
@@ -309,9 +424,11 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ## Run it
 
+`python price.py --help` prices one bond. To rebuild everything:
+
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

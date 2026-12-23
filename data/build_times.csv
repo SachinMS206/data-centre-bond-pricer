@@ -1,0 +1,80 @@
+site,started,first_power,months_so_far,finished,built_by_landlord
+Colossus 1,2024-04-24,2024-08-11,3.6,1,0
+CoreWeave Chester VA,2023-09-18,2024-01-31,4.4,1,1
+QTS Richmond 1,2023-09-01,2024-01-29,4.9,1,0
+CoreWeave Denton TX,2024-11-01,2025-05-31,6.9,1,1
+Colossus 2,2025-02-28,2025-10-19,7.7,1,0
+OpenAI Stargate Wisconsin,2026-01-02,,11.5,0,0
+Anthropic Lake Mariner,2025-06-11,2026-05-31,11.6,1,1
+Core42 Lake Mariner,2024-10-01,2025-10-01,12.0,1,1
+OpenAI Stargate Michigan,2025-12-04,,12.5,0,0
+Anthropic Abernathy,2025-12-01,,12.6,0,1
+xAI QTS Atlanta,2024-01-23,2025-02-20,12.9,1,0
+Crusoe Abilene Expansion,2025-11-02,,13.5,0,1
+OpenAI Stargate Lordstown,2025-10-12,,14.2,0,0
+OpenAI Stargate New Mexico,2025-10-01,,14.6,0,0
+OpenAI Stargate Milam,2025-09-27,,14.7,0,0
+Anthropic Barber Lake,2025-09-18,,15.0,0,1
+Anthropic River Bend,2025-09-01,,15.5,0,1
+OpenAI Stargate Abilene,2024-05-31,2025-09-26,15.9,1,1
+Coreweave Helios,2025-05-01,2026-08-30,16.0,1,1
+Anthropic-Amazon New Carlisle,2024-02-09,2025-06-23,16.4,1,0
+OpenAI Stargate Shackelford,2025-08-01,,16.6,0,1
+CoreWeave Lancaster Greenfield site,2025-07-15,,17.1,0,0
+Goodnight,2025-05-19,,19.0,0,1
+Meta Los Lunas,2024-07-24,2026-03-01,19.2,1,0
+Google Arcola,2024-10-01,2026-06-16,20.5,1,0
+CoreWeave Marble NC,2024-06-25,2026-03-13,20.6,1,1
+CoreWeave Dalton 1 & 2,2024-06-03,2026-02-20,20.6,1,1
+Amazon Madison Mega Site,2023-10-02,2025-06-23,20.7,1,0
+Microsoft Goodyear,2021-06-21,2023-04-24,22.1,1,0
+QTS Richmond 3,2024-04-01,2026-02-13,22.4,1,0
+Microsoft-Nebius New Jersey,2024-05-31,2026-04-15,22.5,1,1
+Google Mesa,2023-08-01,2025-07-01,23.0,1,0
+CoreWeave Ellendale ND,2023-10-31,2025-10-27,23.9,1,1
+Meta Hyperion,2024-12-20,,23.9,0,0
+Meta Sarpy,2024-08-01,2026-08-02,24.0,1,0
+Google The Dalles,2023-03-01,2025-03-07,24.2,1,0
+Microsoft Project Osmium,2018-12-18,2021-01-01,24.5,1,0
+QTS Cedar Rapids,2024-12-01,,24.5,0,0
+CoreWeave Muskogee OK,2024-11-18,,25.0,0,1
+Meta Bowling Green,2024-11-01,,25.5,0,0
+Vantage TX1,2023-12-15,2026-02-15,26.1,1,0
+Google Council Bluffs (East),2022-09-06,2024-11-19,26.4,1,0
+Amazon Ridgeland,2024-02-24,2026-05-15,26.6,1,0
+Meta Cheyenne,2024-05-01,2026-07-25,26.8,1,0
+Google Lancaster,2021-10-01,2024-01-01,27.0,1,0
+Meta Montgomery,2024-03-01,2026-06-18,27.6,1,0
+Meta-QTS Hillsboro 2,2021-04-01,2023-08-02,28.0,1,0
+Meta Jeffersonville,2024-02-01,2026-06-04,28.1,1,0
+Meta Eagle Mountain,2023-08-01,2025-12-07,28.2,1,0
+Google Omaha,2021-11-25,2024-04-08,28.4,1,0
+Microsoft SAT14,2022-02-18,2024-07-01,28.4,1,0
+Meta Rosemount,2024-02-01,2026-06-19,28.6,1,0
+Google Midlothian,2023-11-28,2026-04-19,28.7,1,0
+Meta Aiken,2024-03-01,2026-08-07,29.2,1,0
+Google Red Oak,2023-03-01,2025-08-25,29.8,1,0
+Google Columbus,2021-10-01,2024-04-01,30.0,1,0
+AWS New Albany,2022-06-01,2024-12-01,30.0,1,0
+Microsoft Fairwater Atlanta,2023-04-09,2025-10-14,30.2,1,0
+Google Cedar Rapids,2024-05-01,,31.6,0,0
+Google Kansas City East,2023-12-01,2026-08-01,32.0,1,0
+QTS Eagle Mountain,2024-04-01,,32.6,0,0
+Google Fort Wayne,2024-03-01,2026-12-01,33.0,1,0
+Stream Phoenix,2023-08-01,2026-05-01,33.0,1,0
+Microsoft Fairwater Wisconsin,2023-07-14,2026-04-16,33.1,1,0
+Google Bristow,2021-07-01,2024-04-29,33.9,1,0
+QTS Richmond 2,2022-04-01,2025-02-04,34.2,1,0
+Google Papillion,2020-03-04,2023-01-23,34.7,1,0
+Google Lincoln,2023-06-01,2026-05-12,35.4,1,0
+Meta Gallatin,2023-09-11,2026-08-24,35.4,1,0
+Google New Albany,2021-03-01,2024-04-20,37.7,1,0
+Meta Prometheus,2022-04-14,2025-07-01,38.6,1,0
+Meta Temple,2022-04-01,2025-12-09,44.3,1,0
+Meta Kuna,2022-07-01,2026-06-01,47.0,1,0
+AWS Berwick,2021-07-01,2025-09-09,50.3,1,0
+Meta Huntsville,2021-12-13,2026-03-04,50.7,1,0
+Google Storey County,2019-03-18,2023-08-30,53.4,1,0
+STACK Infrastructure NVA02,2019-10-19,2024-10-01,59.4,1,0
+Google Pryor (North),2019-08-01,2024-07-19,59.6,1,0
+Microsoft SAT40,2018-12-28,2024-05-24,64.9,1,0

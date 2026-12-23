@@ -160,8 +160,8 @@ def test_lending_numbers_quoted():
 
 
 def test_readme_charts_exist():
-    links = re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", (ROOT / "README.md").read_text())
-    assert len(links) == 13 and all((ROOT / x).exists() for x in links)
+    links = set(re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", quoted()))
+    assert len(links) == 14 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -247,3 +247,32 @@ def test_slips_are_quoted():
     assert (x["slipped"], x["promises"], x["typical_days"]) == (7, 10, 90)
     rules = (ROOT / "PREREGISTRATION.md").read_text()
     assert all(f"| {100 * v:.0f}% |" in rules for v in x["chance_of_slip"].values())
+
+
+def test_edges_are_quoted():
+    x, text = json.loads((ROOT / "study/edges.json").read_text()), quoted()
+    r = x["price_rose"]["2026-08-31, tenant and debt"]
+    assert f"added about {r['extra_per_year']:.0f}bp between August and December" in text and f"any one bond gives {r['without_one_bond'][0]:.0f} to {r['without_one_bond'][1]:.0f}bp" in text
+    assert r["bonds"] == 15 and r["shuffle_chance"] < .001 and f"both Nvidia bonds gives {x['price_rose_without_nvidia']:.0f}bp" in text
+    assert f"lost {-x['lateness_portfolio']['total']:.1f} points" in text
+    o = x["over_time"]
+    assert f"costs {o['cost']:.0f}bp (90% range {o['range'][0]:.0f} to {o['range'][1]:.0f})" in text
+    m = x["momentum_attack"]
+    assert f"+{m['total']:.1f} points before, {m['after_costs']:.1f} after" in text and f"{100 * m['shuffle_chance']:.0f}% of the time" in text
+    p, b = x["perfect_forecast"]["points"], x["build_speed"]
+    assert f"Worth {p[0]:.1f} to {p[1]:.1f} points" in text and f"half took {b['median']} months or longer" in text and f"it was {b['landlord_median']}." in text
+    assert (b["sites"], b["landlord_sites"]) == (79, 17)
+    gaps = [v["model"] - v["pays"] for v in x["long_bonds"].values()]
+    assert f"pay {min(gaps):.0f} to {max(gaps):.0f}bp less" in text
+    assert "{:.0f}, {:.0f}, {:.0f}, {:.0f} and {:.0f}bp on the five dates".format(*x["cost_as_known"].values()) in text
+
+
+def test_one_bond_pricer_uses_frozen_numbers():
+    import datetime as dt
+
+    import price
+    m, b = json.loads((ROOT / "study/today.json").read_text()), json.loads((ROOT / "study/attack.json").read_text())["four"]["builder"]
+    assert price.SIMPLE == pytest.approx((m["base"], m["share"], m["cost"]), rel=1e-3) and price.DEBT == pytest.approx((b["base"], b["share"], b["delay"], b["debt"]), rel=2e-3)
+    got = price.estimate(965, dt.date(2027, 6, 30), 7, dt.date(2031, 6, 15), 10.6, 7)
+    late = price.estimate(965, dt.date(2027, 6, 30), 7, dt.date(2031, 6, 15), 10.6, 7, slip_months=6)
+    assert all(late[k][0] > got[k][0] and late[k][1] < got[k][1] for k in got) and 80 < got["with debt"][1] < 95
