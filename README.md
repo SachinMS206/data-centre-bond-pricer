@@ -164,4 +164,4 @@ I was not the first to link lateness to these spreads. Morgan Stanley's research
 
 [DETAILS.md](DETAILS.md) has every check, the full results, the data sources and how to run it. [PREREGISTRATION.md](PREREGISTRATION.md) has the rules I fixed in advance.
 
-Student research, not investment advice.
+Code under the [MIT License](LICENSE). Student research, not investment advice.
