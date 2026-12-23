@@ -7,3 +7,5 @@ Compared with the first day, and with 2026-12-21.
 **Cheap five against dear five:** +0.00% against +0.00%.
 
 Written automatically from one fund's published holdings. Not investment advice.
+
+**Lateness index:** 149bp for each year left to build, from 22 bonds.

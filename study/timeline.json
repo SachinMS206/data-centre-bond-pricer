@@ -1,0 +1,83 @@
+{
+ "month_ends": [
+  {
+   "date": "2026-04-30",
+   "bonds": 7,
+   "points_per_year_of_building": -3.774593453897589,
+   "shuffle_chance": 0.17733333333333334,
+   "quick": 6.866372381079911,
+   "slow": -0.7204787816563987,
+   "quick_bonds": 5
+  },
+  {
+   "date": "2026-05-31",
+   "bonds": 7,
+   "points_per_year_of_building": -4.764422694191252,
+   "shuffle_chance": 0.06933333333333333,
+   "quick": 8.62416563322565,
+   "slow": 0.5891752224503786,
+   "quick_bonds": 5
+  },
+  {
+   "date": "2026-06-30",
+   "bonds": 8,
+   "points_per_year_of_building": -4.2607408203162915,
+   "shuffle_chance": 0.091,
+   "quick": 7.485023035325501,
+   "slow": 0.8888887748117673,
+   "quick_bonds": 6
+  },
+  {
+   "date": "2026-07-31",
+   "bonds": 8,
+   "points_per_year_of_building": -6.6125497251986936,
+   "shuffle_chance": 0.019,
+   "quick": 5.936295290415095,
+   "slow": -4.242457221081451,
+   "quick_bonds": 6
+  },
+  {
+   "date": "2026-08-31",
+   "bonds": 14,
+   "points_per_year_of_building": -5.742325426597478,
+   "shuffle_chance": 0.0016666666666666668,
+   "quick": 4.066045425476028,
+   "slow": -3.7551813655030832,
+   "quick_bonds": 10
+  },
+  {
+   "date": "2026-09-30",
+   "bonds": 14,
+   "points_per_year_of_building": -6.492480714864726,
+   "shuffle_chance": 0.0003333333333333333,
+   "quick": 3.1882852347892774,
+   "slow": -5.772858726899383,
+   "quick_bonds": 10
+  },
+  {
+   "date": "2026-10-31",
+   "bonds": 14,
+   "points_per_year_of_building": -8.060843429606626,
+   "shuffle_chance": 0.0003333333333333333,
+   "quick": 3.237770443382195,
+   "slow": -7.917454500342232,
+   "quick_bonds": 10
+  },
+  {
+   "date": "2026-12-21",
+   "bonds": 16,
+   "points_per_year_of_building": -8.020150766876899,
+   "shuffle_chance": 0.0003333333333333333,
+   "quick": 3.3564085578670033,
+   "slow": -9.077942276979238,
+   "quick_bonds": 10
+  }
+ ],
+ "bonds": 16,
+ "face_bn": 36.447,
+ "fair_cost": 110.85310749554442,
+ "free_wait_bn": {
+  "fair cost": 2.3324658893062438,
+  "December price, debt counted": 3.1309083901208554
+ }
+}

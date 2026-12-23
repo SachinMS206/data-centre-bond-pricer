@@ -1,0 +1,48 @@
+{
+ "tests": 7,
+ "survive": 5,
+ "rows": [
+  {
+   "idea": "Late sites pay more on 21 December, 22 bonds",
+   "chance": 0.0001,
+   "limit": 0.0071428571428571435,
+   "survives": true
+  },
+  {
+   "idea": "Later sites widened more this autumn, tenant and debt",
+   "chance": 0.0004,
+   "limit": 0.014285714285714287,
+   "survives": true
+  },
+  {
+   "idea": "Longer builds at launch returned less by 31 August",
+   "chance": 0.0016666666666666668,
+   "limit": 0.021428571428571432,
+   "survives": true
+  },
+  {
+   "idea": "Longer builds at launch returned less by December",
+   "chance": 0.002,
+   "limit": 0.028571428571428574,
+   "survives": true
+  },
+  {
+   "idea": "Later sites widened more this autumn, starting spread too",
+   "chance": 0.0022,
+   "limit": 0.03571428571428571,
+   "survives": true
+  },
+  {
+   "idea": "Bonds that moved last month keep moving",
+   "chance": 0.1806,
+   "limit": 0.042857142857142864,
+   "survives": false
+  },
+  {
+   "idea": "Late sites paid more at launch, 16 bonds",
+   "chance": 0.363,
+   "limit": 0.05,
+   "survives": false
+  }
+ ]
+}

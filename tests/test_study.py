@@ -161,7 +161,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = set(re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", quoted()))
-    assert len(links) == 15 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 17 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -295,3 +295,42 @@ def test_launch_result_is_quoted():
 def test_next_sales_rules_are_frozen():
     x, rules = json.loads((ROOT / "study/launch.json").read_text())["tenant_only_rule"], (ROOT / "PREREGISTRATION.md").read_text()
     assert f"{x[0]:.1f}bp + {x[1]:.4f} × the tenant's spread" in rules
+
+
+def test_first_principles_model_is_quoted():
+    x, text = json.loads((ROOT / "study/theory.json").read_text()), quoted()
+    g, r = x["all_32_combinations"], x["changes"]
+    assert f"should cost about {x['cost_of_a_year']:.0f}bp** if" in text and f"**Only {r['slips']['record']:.0f}bp**" in text
+    assert f"{g['low']:.0f} to {g['high']:.0f}bp across 32 mixes" in text
+    assert f"a {x['fit_with_market']:.2f} correlation" in text and f"against {x['same_with_tenant_alone']:.2f} for the tenant" in text
+    assert f"says {x['average_covers']:.0f}bp covers losses, or {x['average_covers_record']:.0f}bp on my records" in text
+    for k, label in (("value", "$7m, or $13m"), ("half_built", "three quarters"), ("leave", "or never"), ("fail", "as often, or never"), ("keep_lease", "or 25%")):
+        assert f"{label} | {', '.join(f'{v:.0f}bp' for v in r[k].values())} |" in text, k
+
+
+def test_simulation_behaves():
+    import theory
+    from run import load
+    t, raw = theory.inputs()
+    df, u = load(extra=True, new=True, clean=True, fixed=True)[1][theory.TEST], theory.draws()
+    x = next(r for r in t.itertuples() if r.bond == "EDGED")
+    base = theory.fair(x, raw, df, u)[0]
+    assert theory.fair(x, raw, df, u, 1.0)[0] > base > 0                                  # later costs more
+    assert theory.fair(x, raw, df, u, value=100, fail=0)[0] < 5                           # a site worth plenty loses nothing
+    assert theory.fair(x, raw, df, u, value=5)[0] > base
+
+
+def test_blended_estimate_and_crosscheck_quoted():
+    b, c, s, text = (json.loads((ROOT / f"study/{n}.json").read_text()) for n in ("bayes", "crosscheck", "scorecard", "bayes"))
+    text = quoted()
+    d = b["delay"]
+    assert f"**{d['middle']:.0f}bp**, with a 90% range of {d['range'][0]:.0f} to {d['range'][1]:.0f}bp and a {100 * d['above_0']:.0f}% chance" in text
+    assert f"inside its 80% range {b['left_out']['inside_80_range']} times in {b['left_out']['of']}" in text
+    assert c["bonds"] == c["payment_dates_match"] == 22 and c["largest_gap_bp"] < .6
+    assert (s["survive"], s["tests"]) == (5, 7) and "Five of the seven" in text
+
+
+def test_lateness_index_starts_where_the_model_does():
+    first = pd.read_csv(ROOT / "live/index.csv").iloc[0]
+    want = json.loads((ROOT / "study/bayes.json").read_text())["delay"]["middle"]
+    assert first.date == "2026-12-21" and first.bonds == 22 and abs(first.lateness_index_bp - want) < 2

@@ -114,32 +114,94 @@ These use track record only, not building progress, so Flash's 70% leans on Tera
 
 | Test | A year of building | 90% range | Shuffled dates match |
 |---|---|---|---|
-| At launch, allowing for the tenant | -39bp | -87 to 13 | 33% |
-| At launch, tenant and market level (CDX HY) | -57bp | -154 to -19 | 10% |
-| At launch, tenant and debt | -18bp | -99 to 75 | 67% |
+| At launch, allowing for the tenant | -37bp | -85 to 15 | 36% |
+| At launch, tenant and market level (CDX HY) | -47bp | -156 to -4 | 21% |
+| At launch, tenant and debt | -14bp | -96 to 83 | 74% |
 | Same bonds on 21 December, tenant | 226bp | 158 to 330 | under 1 in 1,000 |
-| Same bonds on 21 December, tenant and debt | 140bp | 72 to 219 | under 1 in 1,000 |
+| Same bonds on 21 December, tenant and debt | 140bp | 73 to 219 | under 1 in 1,000 |
 
 **Return from launch to 21 December, interest included, for each extra year of building:**
 
 | Allowing for | Points | 90% range | Shuffled dates match |
 |---|---|---|---|
-| Nothing | -10.5 | -15.1 to -6.2 | 0.2% |
-| The move in the tenant's credit | -12.5 | -18.4 to -8.6 | under 0.1% |
-| Tenant and debt | -7.9 | -14.5 to -3.6 | 0.2% |
-| Time held | -8.1 | -12.0 to -4.2 | 0.1% |
-| Starting spread | -8.4 | -12.9 to -4.4 | 0.6% |
-| All four | -5.5 | -8.9 to -2.6 | 0.1% |
+| Nothing | -10.6 | -15.4 to -6.2 | 0.2% |
+| The move in the tenant's credit | -12.7 | -18.7 to -8.7 | under 1 in 1,000 |
+| Tenant and debt | -8.0 | -14.8 to -3.8 | 0.1% |
+| Time held | -8.0 | -12.0 to -4.0 | under 1 in 1,000 |
+| Starting spread | -8.6 | -13.1 to -4.5 | 0.6% |
+| All four | -5.8 | -9.7 to -2.6 | 0.2% |
 
-- **Quickest five:** Elk Grove, ComputeCo, Stingray, Cipher and Core Scientific, 0.8 years to build on average, +3.6%. **Slowest five:** Meridian, Edged, Peru Ridge, South Valley and Yondr, 2.1 years, -10.7%.
-- **Without the two Nvidia bonds,** a year of building was worth -31bp at launch and cost 10.1 points of return since.
-- **Assumed prices.** Flash, South Valley, Edged, Peru Ridge, SE Cosmos and Yondr were reported with a coupon but no price, so I used 100. On the ten with published prices, launch pay was -40bp a year with a range too wide to say anything (-229 to 273), and the later cost was 13.9 points (shuffled dates match 6% of the time).
+- **Quickest five:** Elk Grove, ComputeCo, Stingray, Cipher and Core Scientific, 0.8 years to build on average, +3.7%. **Slowest five:** Meridian, Edged, Peru Ridge, South Valley and Yondr, 2.1 years, -10.7%.
+- **Without the two Nvidia bonds,** a year of building was worth -29bp at launch and cost 10.2 points of return since.
+- **Assumed prices.** South Valley, Edged, Peru Ridge, SE Cosmos and Yondr were reported with a coupon but no price, so I used 100. On the 11 with published prices, launch pay was -41bp a year with a range too wide to say anything (-232 to 316), and the later cost was 13.8 points (shuffled dates match 5% of the time).
+- **Corrected dates.** My first version used closing days for five sales. I replaced them with pricing days from company releases. Nothing changed by more than a few bp.
 - **Seven sales since July** are too few to test alone. They ran from 285bp to 618bp, against 188bp to 635bp before.
 - **It does not clash with the July figures above.** Those are fund valuations at the end of the month, on nine or ten bonds, and show the charge starting to appear.
 - **CDX HY** comes from public swap trade reports, which start on 9 December 2025 in my data. Earlier sales use that first day's level.
 - **Prices checked against** [American Compute's list](https://www.amcompute.com/gpu-debt/data-center-bonds) of 11 sales. Every row in the file has its source.
 
 **Tenants have started paying for it.** On the last sale, Raylan, Anthropic [agreed to pay](https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/) 1.69 points of the 10.25% interest. Its site opens in 2028.
+
+**When the cost appeared** (`study/timeline.py`), allowing for time held:
+
+![Since launch](charts/17_since_launch.png)
+
+| Month-end | Bonds | Points lost per extra year of building | Shuffled dates match |
+|---|---|---|---|
+| 2026-04-30 | 7 | 3.8 | 18% |
+| 2026-05-31 | 7 | 4.8 | 7% |
+| 2026-06-30 | 8 | 4.3 | 9% |
+| 2026-07-31 | 8 | 6.6 | 1.9% |
+| 2026-08-31 | 14 | 5.7 | 0.2% |
+| 2026-09-30 | 14 | 6.5 | under 1 in 1,000 |
+| 2026-10-31 | 14 | 8.1 | under 1 in 1,000 |
+| 2026-12-21 | 16 | 8.0 | under 1 in 1,000 |
+
+So the cost was clear by the end of August, before most of the autumn fall. The early months have only two slow bonds, both Nvidia's, so read them lightly.
+
+**What the free wait was worth.** The 16 bonds have a face value of $36bn. At the 111bp a year the simulation says covers losses, buyers went without about $2.3bn of value at launch. At December's price of delay it is $3.1bn.
+
+**Why it matters next year.** JPMorgan [expects](https://en.sedaily.com/world/2026/12/22/ai-data-center-bond-sales-set-to-jump-fivefold-in-2027) sales of data-centre and chip bonds to rise from $43bn in 2026 to $225bn in 2027.
+
+## What should lateness cost?
+
+`study/theory.py` simulates each site 20,000 times without looking at its bond's price. On each path:
+
+1. **The tenant defaults** at the rate its own swaps imply. Half the time the lease is lost.
+2. **The building fails** before it is finished, at 1.4% a year, Moody's record for project loans, recovering at least 70%.
+3. **The tenant leaves** once the site is late enough. I use the real limit where it is public and 270 days elsewhere. Half the time it goes and is not replaced.
+4. **The bond comes due** before the site is finished.
+5. **Nobody refinances it,** because rent would not cover a new loan.
+
+A lost site is worth $10m a megawatt finished and half that for work in progress, plus building money not yet spent. Everything is discounted at risk-free rates, so the answer is the extra coupon that covers expected losses, with nothing added for taking risk.
+
+| Changing one assumption | Fair cost of a year's delay |
+|---|---|
+| **As built** | **111bp** |
+| A megawatt sells for $7m, or $13m | 123bp, 95bp |
+| Work in progress sells for a quarter, or three quarters | 165bp, 63bp |
+| Tenants always leave when allowed, or never | 157bp, 73bp |
+| Buildings fail three times as often, or never | 122bp, 106bp |
+| A defaulting tenant keeps its lease 75% of the time, or 25% | 112bp, 110bp |
+| **Sites slip like the 79 promises in my records** | **16bp** |
+| 32 mixes of the first five | 34 to 261bp |
+
+- **The slip record matters most.** The industry figure (nine in ten late, by 34% on average) comes from [Foresight](https://www.fierce-network.com/cloud/optimism-could-kill-data-center-boom), which sells scheduling software and gave no sample size. My own records say 39% slip, typically by 62 days. Those are dates promised close to delivery, so they should slip less.
+- **Pay above expected losses:** bonds pay 500bp on average. The simulation says 245bp covers losses, or 146bp on my records. The rest is pay for risk, for bonds that are hard to sell, or for something I have missed.
+- **It does not make these bonds cheap.** Earlier "cheap" signals here failed, and I have not tested this one on past prices.
+- **Two mistakes I caught:** my first version forgot that unspent building money is still there when a site fails, which gave 171bp instead of 111bp. It also counted being repaid early in full as a loss. A test that a site worth plenty should lose nothing found that one.
+
+## One estimate from eight models
+
+`study/bayes.py` fits every mix of tenant, delay and debt to the 22 bonds and weighs each by its BIC, which charges for extra inputs. All three together get 95% of the weight, tenant and delay 3%, tenant and debt 2%. Drawing from all eight, a year of delay costs 149bp (90% range 69 to 229), with a 98% chance of being above zero and 86% of being above 100bp. Leaving each bond out in turn, the average miss is 93bp, and 17 of 22 land inside their 80% range.
+
+## Allowing for how much I tried
+
+Seven results here have a luck test. Using the Benjamini and Hochberg method, which allows for trying many ideas, five survive (`study/scorecard.py`): late sites pay more in December, later sites widened more this autumn (two versions), and longer builds had returned less by August and by December. Momentum fails. So does any claim that late sites paid more at launch, which is the point.
+
+## Is the pricing code right?
+
+`study/crosscheck.py` hands the same payments and rates to QuantLib. Its spreads match mine on all 22 bonds to within 0.6bp, and the payment dates it builds from the terms match on all 22. The gap comes from rounding dates to whole days.
 
 ## Do riskier bonds simply fall more?
 
@@ -479,8 +541,9 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory bayes timeline scorecard page_data charts; do python study/$f.py; done
 python -m pytest
+pip install QuantLib && python study/crosscheck.py   # optional
 ```
 
 Student research, not investment advice. Default history: [Moody's, 1983 to 2015](https://www.almendron.com/tribuna/wp-content/uploads/2019/03/moodys-project-finance-default-study-1983-2015.pdf).

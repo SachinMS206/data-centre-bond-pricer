@@ -9,6 +9,7 @@ AI data centres are being built with bonds that rely on one tenant each. I price
 - **The finding:** a year of delay costs roughly 150 to 260bp, as much as a tenant with 500 to 1,000bp more credit risk.
 - **The test:** on five bonds the model was not fitted on, counting delay roughly halved the error, from 215bp to 104bp.
 - **Buyers were not paid for it at first:** when 16 of these bonds were sold, up to June 2026, later sites paid nothing extra. By December, each year left to build cost 140 to 226bp on the same bonds.
+- **What it should cost:** a simulation that never looks at bond prices says about 111bp a year. So buyers were paid too little in spring, and are probably paid more than enough now.
 - **What that cost:** each extra year of building at launch meant about 10 points less return by December.
 - **What fails:** when a site slips, its bond has not fallen the way the model says. And I have no trade that makes money after costs.
 - **What happens next:** prices for 22 bonds and slip chances for nine sites were fixed on 23 December 2026. They get scored in summer 2027.
@@ -61,15 +62,36 @@ Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% rang
 
 This uses the prices investors paid when each bond was first sold, so it does not rest on fund valuations alone.
 
-- **At launch, no charge.** Across 16 bonds sold from October 2025 to June 2026, each extra year of building changed the spread by -39bp (90% range -87 to 13). Buyers were paid for the tenant, not the wait.
+- **At launch, no charge.** Across 16 bonds sold from October 2025 to June 2026, each extra year of building changed the spread by -37bp (90% range -85 to 15). Buyers were paid for the tenant, not the wait.
 - **By December, a clear charge.** The same bonds paid 226bp more for each year left, or 140bp with debt counted.
-- **The bill:** the five quickest sites had returned +3.6% by 21 December, and the five slowest -10.7%, interest included. Each extra year of building at launch cost about 10 points. It still cost 5.5 points after allowing for the tenant, debt, time held and starting spread together.
+- **The bill:** the five quickest sites had returned +3.7% by 21 December, and the five slowest -10.7%, interest included. Each extra year of building at launch cost about 10 points. It still cost 5.8 points after allowing for the tenant, debt, time held and starting spread together.
+
+**It started before the autumn.** By 31 August, each year of building had already cost 5.7 points, and shuffled dates matched that less than 1 time in 500.
 
 **What I take from it:** ask what a new bond pays for its building time before buying it. In spring, the answer was nothing.
 
-**Limits.** I found this after seeing the prices, and it covers one sell-off. For six of the 16, no launch price was published, so I assumed 100. Using only the other ten, the pattern points the same way but is not conclusive.
+**Limits.** I found this after seeing the prices, and most of the loss came in one sell-off. For five of the 16, no launch price was published, so I assumed 100. Using only the other 11, the pattern points the same way but is not conclusive.
 
 **The autumn move was partly ordinary risk.** On fund prices, each year left added about 114bp between August and December. Riskier bonds always move more in a sell-off, and allowing for that cuts it to 71bp (39 to 93bp leaving out any one bond). An earlier version of this page gave only the 114bp.
+
+## What should lateness cost?
+
+![Should pay against does pay](charts/16_should_pay.png)
+
+I built a second model that never sees a bond's price. It runs 20,000 futures for each site: the tenant fails, the building fails, the tenant walks away because the site is late, or nobody will refinance the bond. Then it asks what spread would just cover the losses.
+
+- **A year of delay should cost about 111bp** if sites run as late as [one industry estimate](https://www.fierce-network.com/cloud/optimism-could-kill-data-center-boom): nine in ten late, by 34% on average.
+- **Only 16bp** if they slip like the 79 developer promises in my records.
+- **The range is wide:** 34 to 261bp across 32 mixes of my assumptions.
+- **It explains prices it never saw.** Its answers have a 0.74 correlation with what bonds pay, against 0.47 for the tenant's credit alone.
+
+**So how late sites really run decides whether today's price is a bargain.** The nine slip forecasts below are the first test of that.
+
+**The two Nvidia bonds pay for refinancing, not lateness.** They fail to cover a new loan in about half the futures, and covering that uses up most of their spread. Most others pay well above their losses.
+
+## One number instead of two
+
+Weighing all eight mixes of tenant, delay and debt by how well they fit, a year of delay costs **149bp**, with a 90% range of 69 to 229bp and a 98% chance of being above zero. Priced from the other 21, a bond lands inside its 80% range 17 times in 22, about as often as it should.
 
 ## I tried to break it
 
@@ -79,6 +101,8 @@ This uses the prices investors paid when each bond was first sold, so it does no
 - **Is it one fund's prices?** No. Two other managers' prices for 14 of the bonds give 147bp.
 - **Is it one owner or tenant?** No. Leaving any one out gives 129 to 182bp.
 - **Is it luck?** Shuffling the finish dates matched the result 1 time in 10,000.
+- **Is it the code?** No. QuantLib, a library banks use, gives the same spread on all 22 bonds to within 0.6bp.
+- **Is it because I tried so many things?** Five of the seven results with a luck test survive a correction for that.
 - **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them.
 
 ![Trying to break it](charts/12_stress_tests.png)
@@ -117,6 +141,8 @@ I fixed a price forecast for every bond on 23 December, before collecting any la
 ![What should happen next](charts/13_forecast.png)
 
 The [pass or fail rule](PREREGISTRATION.md) is already written. If the finding is right, the test should pass about 8 times in 10 or more. If lateness does not matter, it should pass about 1 time in 10.
+
+**The lateness index** is refitted every weekday from fund prices: what the market charges for one more year of building. It started at 149bp on 21 December. [Latest reading](live/latest.md), [history](live/index.csv).
 
 **The next bond sales are a test too.** For the next five data-centre bonds sold, I have fixed what each should pay with and without counting lateness, and [how it will be judged](PREREGISTRATION.md).
 

@@ -253,6 +253,37 @@ def main():
     f.savefig(OUT / "15_launch.png", dpi=160, facecolor="white")
     plt.close(f)
 
+    t = load("theory")
+    r = sorted((b for b in t["bonds"] if b["years"] > .1), key=lambda b: b["pays"])
+    h = 7.2
+    f, a = start("What each bond should pay to cover its losses, and what it does pay", "Spread in bp, 21 December 2026. The simulation never looks at the bond's price. Unfinished sites only.", h)
+    for i, b in enumerate(r):
+        lo, hi = sorted((b["record"], b["covers_losses"]))
+        a.plot([lo, max(hi, lo + 6)], [i, i], color=BLUE, lw=8, solid_capstyle="butt")
+        a.plot(b["pays"], i, "o", color=ORANGE, ms=10, zorder=3)
+    a.plot([], [], color=BLUE, lw=8, label="Covers expected losses: sites slip like developers' record, up to industry average")
+    a.plot([], [], "o", color=ORANGE, ms=10, label="Pays")
+    long = {b["bond"]: short(b["name"]) for b in load("forecast")["bonds"]}
+    a.set_yticks(range(len(r)), [long[b["bond"]] for b in r])
+    a.set_xlim(0, 900)
+    a.legend(loc="lower center", bbox_to_anchor=(.42, -.15), ncol=2, frameon=False)
+    save(f, a, "16_should_pay", h, left=.25, bottom=.95)
+
+    r = pd.DataFrame(load("timeline")["month_ends"])
+    h = 4.6
+    f, a = start("Slow sites were already costing buyers before the autumn sell-off", "Average return since launch, interest included, sold by June 2026. Quick is under 1.25 years to build. 2 slow bonds to July, 4 to October, 6 now.", h)
+    x = np.arange(len(r))
+    for v, col, off, n in ((r.quick, BLUE, -.2, "Quick sites"), (r.slow, ORANGE, .2, "Slow sites")):
+        a.bar(x + off, v, .38, color=col, label=n)
+        for i, z in enumerate(v):
+            a.text(i + off, z + (.35 if z >= 0 else -.35), f"{z:+.1f}", ha="center", va="bottom" if z >= 0 else "top", fontsize=9.5)
+    a.axhline(0, color=SOFT, lw=1)
+    a.set_xticks(x, [f"{dt.date.fromisoformat(d):%-d %b}" for d in r.date])
+    a.set_ylim(-12, 11.5)
+    a.grid(axis="y")
+    a.legend(loc="lower left", frameon=False)
+    save(f, a, "17_since_launch", h, left=.06)
+
     r = sorted((b for b in load("forecast")["bonds"] if b["years_now"] > .1), key=lambda b: b["built"], reverse=True)
     h = 8.2
     f, a = start("What each bond should do by 30 June 2027", "Change in price from 21 December, in points, if nothing else moves. Bars span the two versions of the model.", h)

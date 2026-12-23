@@ -1,0 +1,161 @@
+{
+ "bonds": 22,
+ "largest_gap_bp": 0.57147986925861,
+ "payment_dates_match": 22.0,
+ "rows": [
+  {
+   "bond": "APLD1",
+   "mine": 376.24819973738806,
+   "quantlib": 375.99067187999236,
+   "gap": 0.2575278573957007,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "APLD2",
+   "mine": 458.5282878744981,
+   "quantlib": 458.21444236367506,
+   "gap": 0.31384551082305734,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "APLD3",
+   "mine": 470.8850840120862,
+   "quantlib": 470.56278072662593,
+   "gap": 0.3223032854602934,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "APLD4",
+   "mine": 395.70793553514545,
+   "quantlib": 395.43708821445796,
+   "gap": 0.2708473206874942,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "BLACKPEARL",
+   "mine": 172.0999661455638,
+   "quantlib": 171.98217013861952,
+   "gap": 0.11779600694427472,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "CIPHER",
+   "mine": 213.26827038094808,
+   "quantlib": 213.12229620545696,
+   "gap": 0.14597417549111924,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "CORZ",
+   "mine": 518.8478002607209,
+   "quantlib": 518.4926683101684,
+   "gap": 0.35513195055250435,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "CSDC",
+   "mine": 330.5501793221239,
+   "quantlib": 330.3239300551162,
+   "gap": 0.2262492670076881,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "FLASH",
+   "mine": 310.04516624910127,
+   "quantlib": 309.8329518984821,
+   "gap": 0.21221435061914917,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "GALAXY",
+   "mine": 834.9320890165438,
+   "quantlib": 834.3606091472852,
+   "gap": 0.57147986925861,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "STINGRAY",
+   "mine": 241.3885346444467,
+   "quantlib": 241.22331319707413,
+   "gap": 0.1652214473725735,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "WULF",
+   "mine": 248.555272091953,
+   "quantlib": 248.3851452426427,
+   "gap": 0.17012684931029298,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "EDGED",
+   "mine": 737.388043805216,
+   "quantlib": 736.8833291962196,
+   "gap": 0.5047146089963235,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "ELKGROVE",
+   "mine": 539.5861300704028,
+   "quantlib": 539.2168034990264,
+   "gap": 0.3693265713764049,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "MERIDIAN",
+   "mine": 412.0172876471032,
+   "quantlib": 411.73527718695516,
+   "gap": 0.282010460148058,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "PERURIDGE",
+   "mine": 725.8882751136085,
+   "quantlib": 725.3914316672882,
+   "gap": 0.4968434463203266,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "SOUTHVALLEY",
+   "mine": 687.6497190927198,
+   "quantlib": 687.179048314969,
+   "gap": 0.47067077775079724,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "ZENITHARC",
+   "mine": 772.598632143249,
+   "quantlib": 772.069817200281,
+   "gap": 0.5288149429679834,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "SECOSMOS",
+   "mine": 596.1128466969658,
+   "quantlib": 595.7048296903288,
+   "gap": 0.4080170066370101,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "RAYLAN",
+   "mine": 551.5279049068389,
+   "quantlib": 551.1504046306788,
+   "gap": 0.377500276160049,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "DDC01",
+   "mine": 795.0012864063193,
+   "quantlib": 794.4570769886328,
+   "gap": 0.5442094176864885,
+   "payments_match": 1.0
+  },
+  {
+   "bond": "YONDR",
+   "mine": 615.7077296522177,
+   "quantlib": 615.2863008809923,
+   "gap": 0.4214287712254645,
+   "payments_match": 1.0
+  }
+ ]
+}

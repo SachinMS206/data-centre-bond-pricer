@@ -153,3 +153,7 @@ Written on 23 December 2026. The last sale I know of is Raylan, 16 December.
 **How it is judged:** spread is the five-year yield at the sale price less the five-year Treasury that day. Take each rule's five misses, remove that rule's average miss (so a general market move does not decide it), and compare the average size of what is left. **Pass:** the rule with lateness is closer. **Fail:** it is not. If fewer than five have sold by 31 December 2027, it is reported as too small to judge.
 
 **What I expect:** lateness should now be paid for. If new long builds sell at the same spread as short ones again, as they did in spring 2026, this fails, and it would say the market has forgotten.
+
+# How late do sites really run?
+
+Written on 23 December 2026. My simulation says a year of delay should cost 111bp if sites slip like the industry estimate, and 16bp if they slip like the 79 promises in my records. On 31 July 2027, count how many of the nine sites above slipped by 30 days or more. **Seven or more** supports the industry estimate, so today's price is close to fair. **Four or fewer** supports my records, so lateness is overpaid. **Five or six** settles nothing.
