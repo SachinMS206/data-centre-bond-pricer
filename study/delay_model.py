@@ -10,7 +10,7 @@ import json
 import numpy as np
 import pandas as pd
 from clean_test import FROZEN
-from run import CUT, ROOT, TEST, D, load, spread
+from run import CUT, D, ROOT, TEST, load, need_market, spread
 from scipy.optimize import least_squares
 from sector_model import summary, value
 from select_model import Panel
@@ -51,6 +51,7 @@ def daily(p, others):
 
 
 def main():
+    need_market()
     p, out, res = everything(), {}, []
     for d in ("2026-09-30", "2026-10-31", TEST):
         m = pairs(p, d)

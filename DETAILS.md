@@ -264,6 +264,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 - **Prices:** medians of fund valuations filed with the SEC, then State Street's published holdings, checked against First Trust and Capital Group.
 - **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing.
 - **Lending and fund flows:** `data/lending.csv`, from the same SEC filings, May to October 2026. Which funds report changes from month to month.
+- **BB index spread:** only versions 2 and 3 use it. ICE does not allow it to be republished, so it is not here. `data/get_market.py` fetches it with your own free FRED key. Without it, the eight scripts for old versions skip themselves and everything else rebuilds.
 - **Terms:** `data/bonds*.json` link each source and mark every estimate. Several finish dates are estimates, and the delay number depends on them.
 - **Corrections:** an audit on 22 December fixed two finish dates and two repayment rates (`data/corrections.json`). The delay number moved from 267bp to 257bp.
 

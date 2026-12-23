@@ -12,7 +12,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from run import CUT, ROOT, TEST, load
+from run import CUT, ROOT, TEST, load, need_market
 from scipy.optimize import least_squares, minimize_scalar
 from select_model import Panel
 
@@ -76,6 +76,7 @@ def summary(t, cols=("model", "peer", "same", "bb")):
 
 
 def main():
+    need_market()
     bonds, dfs, a = load(extra=True, new=True)
     p = Panel(a, bonds, dfs)
     x = fit(p, p.a.index[p.a.date <= CUT].to_numpy())

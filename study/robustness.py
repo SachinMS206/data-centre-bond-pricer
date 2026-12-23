@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from run import CUT, D, ROOT, TEST, clean_price, fit, load, predict, spread
+from run import CUT, D, ROOT, TEST, clean_price, fit, load, need_market, predict, spread
 
 
 def score(bonds, dfs, a, fit_on=None):
@@ -26,6 +26,7 @@ def score(bonds, dfs, a, fit_on=None):
 
 
 def main():
+    need_market()
     bonds, dfs, a = load()
     x, e = score(bonds, dfs, a)
     print(e.round(1).to_string(index=False))

@@ -3,6 +3,7 @@
 The model's form and its inputs were fixed before the December errors were
 looked at. Nothing here is tuned to December.
 """
+from collections import defaultdict
 import datetime as dt
 import json
 import pathlib
@@ -51,7 +52,8 @@ def load(extra=False, new=False, clean=False, fixed=False):
     for d, g in curve.sort_values("years").groupby("date"):
         x, y = np.r_[0, g.years], np.r_[0, np.log(g.df)]
         dfs[d] = lambda t, x=x, y=y: np.exp(np.interp(t, x, y))
-    bb = table("market").set_index("date").bb_oas / 100
+    have = (ROOT / "data/market.csv").exists()                      # not published: see data/get_market.py
+    bb = table("market").set_index("date").bb_oas / 100 if have else defaultdict(lambda: float("nan"))
     cds = table("tenant_cds").set_index(["date", "tenant"]).cds_bp.to_dict()
     # CoreWeave's swaps can only be read from October 2026, so its own bonds are used throughout.
     own = p[p.bond.isin(OWN)]
@@ -65,6 +67,13 @@ def load(extra=False, new=False, clean=False, fixed=False):
                              tenant_bp=cds[(r.date, raw[r.bond]["tenant"])], bb=bb[r.date],
                              spread=spread(bonds[r.bond], D(r.date), dfs[r.date], r.price)))
     return bonds, dfs, pd.DataFrame(rows)
+
+
+def need_market():
+    """Stop early in the scripts for versions 2 and 3, which use the BB index."""
+    if not (ROOT / "data/market.csv").exists():
+        print("Skipped: needs the BB index spread. Run data/get_market.py with your own FRED key. Saved results are unchanged.")
+        sys.exit(0)
 
 
 def predict(x, d, bonds, dfs):
@@ -84,6 +93,7 @@ def fit(d, bonds, dfs, use=(1, 1, 1)):
 
 
 def main():
+    need_market()
     bonds, dfs, a = load()
     tr, te = a[a.date <= CUT], a[a.date == TEST].copy()
     out = {"train_rows": len(tr), "train_bonds": int(tr.bond.nunique())}

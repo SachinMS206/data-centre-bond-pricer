@@ -10,7 +10,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from run import CUT, D, ROOT, load
+from run import CUT, D, ROOT, load, need_market
 from scipy.optimize import least_squares
 
 from tenant_spread.model import flows, hazard
@@ -108,6 +108,7 @@ def new_bond(p, form, idx):
 
 
 def main():
+    need_market()
     bonds, dfs, a = load()
     a = a[a.date <= CUT]                       # nothing later is visible here
     p = Panel(a, bonds, dfs)

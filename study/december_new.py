@@ -3,12 +3,13 @@ import json
 
 import pandas as pd
 from clean_test import moves
-from run import ROOT, TEST, D, load, spread
+from run import D, ROOT, TEST, load, need_market, spread
 from sector_model import summary
 from select_model import Panel
 
 
 def main():
+    need_market()
     bonds, dfs, a = load(extra=True, new=True, clean=True)
     raw = {k: v for f in ("new", "clean") for k, v in json.loads((ROOT / f"data/bonds_{f}.json").read_text()).items()}
     px = pd.read_csv(ROOT / "live/prices.csv")

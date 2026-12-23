@@ -2,7 +2,7 @@
 import json
 
 import pandas as pd
-from run import CUT, ROOT, load
+from run import CUT, ROOT, load, need_market
 from scipy.optimize import minimize_scalar
 from sector_model import rate, summary, value
 from select_model import Panel
@@ -30,6 +30,7 @@ def moves(p, day, names, x=FROZEN, base=CUT):
 
 
 def main():
+    need_market()
     bonds, dfs, a = load(extra=True, new=True, clean=True)
     names = list(json.loads((ROOT / "data/bonds_clean.json").read_text()))
     p = Panel(a, bonds, dfs)

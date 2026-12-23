@@ -3,7 +3,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from run import CUT, ROOT, TEST, load
+from run import CUT, ROOT, TEST, load, need_market
 from select_model import Panel
 
 
@@ -31,6 +31,7 @@ def summary(t):
 
 
 def main():
+    need_market()
     f = json.loads((ROOT / "study/frozen.json").read_text())
     bonds, dfs, a = load(extra=True)
     p, x = Panel(a, bonds, dfs), np.array(f["numbers"])
