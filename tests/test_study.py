@@ -236,3 +236,14 @@ def test_forecast_is_quoted_and_frozen():
     assert f"typically cost its bond {lo:.1f} to {hi:.1f} points" in text
     assert x["asof"] == "2026-12-21" and x["cost"] == {"low": 148.8, "high": 256.9} and len(x["bonds"]) == 22
     assert all(b["on_time"][0] >= b["slips"][0] for b in x["bonds"])
+
+
+def test_slips_are_quoted():
+    x, text = json.loads((ROOT / "study/slips.json").read_text()), quoted()
+    for e in x["events"]:
+        assert e["extra"] < 0 and f"{e['model'][0]:.0f} to {e['model'][1]:.0f}bp wider | {-e['extra']:.0f}bp tighter" in text
+    b = x["edged_before_news"]
+    assert f"widened {b['moved']:.0f}bp in the two months" in text and f"against {b['other_coreweave_sites']:.0f}bp for other CoreWeave sites" in text
+    assert (x["slipped"], x["promises"], x["typical_days"]) == (7, 10, 90)
+    rules = (ROOT / "PREREGISTRATION.md").read_text()
+    assert all(f"| {100 * v:.0f}% |" in rules for v in x["chance_of_slip"].values())

@@ -67,6 +67,45 @@ These use the model with debt, fitted to all 22 bonds (`study/late.py`). They we
 
 **An outside check on the prices.** Reuters, using LSEG data, [found](https://privateequitywire.com/news/ai-debt-selloff-hits-data-centre-bonds-harder-than-cloud-and-chipmaker-debt) data-centre project spreads had widened by a median of 118bp in the three months to early December. Mine widened by a median of 88bp from 31 August to 21 December, on 15 bonds. The direction agrees, but the bonds and dates differ.
 
+## When sites slip
+
+**Three announced slips** (`study/slips.py`). For each, I took the bond's spread change over the month-ends around the news, then removed what the other bonds' moves say it should have done, given its tenant and years left. The leftover was −30bp for WULF, −21bp for Cipher and −54bp for Edged. The model says they should have widened. Cipher's tenant had asked for the changes and its lease was later extended to 20 years, so that slip may not have been bad news. For Cipher, WULF and Black Pearl, the earlier results use the later dates throughout, so their summer delay numbers know more than the market did. The December results are not affected.
+
+**Developers' record.** Ten promises with a clear original date:
+
+| Developer | What | Promised | Delivered |
+|---|---|---|---|
+| Galaxy | Helios first phase, 133 MW | June 2026 | June 2026 |
+| Applied Digital | Ellendale first building, 100 MW | Q4 2025 | November 2025 |
+| Applied Digital | Ellendale second building, 150 MW | June 2026 | 1 October 2026 |
+| TeraWulf | Lake Mariner CB-3, 42 MW | mid-May 2026 | July 2026 |
+| TeraWulf | Lake Mariner CB-4, 168 MW | Q3 2026 | 16 December 2026 |
+| TeraWulf | Lake Mariner CB-5, 168 MW | Q4 2026 | Q1 2027 (now targeted) |
+| Cipher | Barber Lake, 300 MW gross | September 2026 | Q1 2027 (now targeted) |
+| Cipher | Black Pearl, first halls | October 2026 | August 2026 |
+| Core Scientific | 250 MW billing for CoreWeave | December 2025 | after 2 March 2026 |
+| Edged | Chicago site, 72 MW | late 2027 | Q2 2028 (now targeted) |
+
+Seven slipped by 30 days or more, by about 90 days in the typical case. This is my own list and may miss promises that were kept. A larger count by [Delivery Dates Report](https://deliverydates.substack.com/p/79-promises-whose-dates-have-already) covers 79 dates at bitcoin miners and AI data centres: 31 slipped, and those delivered late were typically 62 days late.
+
+**Chance of slipping,** fixed on 23 December 2026. Each mixes the developer's own record with the outside 39% rate, which counts as three promises:
+
+| Site | Due | Chance it slips 30 days or more |
+|---|---|---|
+| Flash Compute | 31 December 2026 | 70% |
+| WULF Compute | 31 March 2027 | 70% |
+| Core Scientific | 30 June 2027 | 54% |
+| Cipher Compute | 31 March 2027 | 44% |
+| Black Pearl Compute | 31 March 2027 | 44% |
+| Stingray Compute | 1 May 2027 | 44% |
+| APLD ComputeCo 2 | 31 March 2027 | 44% |
+| APLD ComputeCo 3 | 30 June 2027 | 44% |
+| DDC 01 | 31 May 2027 | 39% |
+
+These use track record only, not building progress, so Flash's 70% leans on TeraWulf, which has since sold its share.
+
+**Elk Grove is not finished.** I had it done in August 2026. [Trade press](https://www.lowvoltagenation.com/datacenters/prime-ord01-01-coreweave-ai-data-center-3ec00a) citing S&P says only three of six halls were running in May, the last two were due in December 2026, and full power depends on a substation due in mid-2027. Using December leaves the cost of delay at 149bp, and mid-2027 gives 153bp. The frozen tests keep the old date.
+
 ## The forward test: prices for 30 June 2027
 
 Fixed on 23 December 2026 from 21 December prices (`study/forecast.py`). Each range uses the two frozen costs of delay, 149bp and 257bp a year. Rates and everything else are held still, so these are conditional prices, not a market forecast.
@@ -272,7 +311,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast page_data charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips page_data charts; do python study/$f.py; done
 python -m pytest
 ```
 

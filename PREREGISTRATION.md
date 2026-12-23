@@ -115,3 +115,27 @@ Written on 23 December 2026. Prices used: 21 December. No later price had been c
 **Fixed in advance:** a site is finished when the company says all the space the bond pays for is delivered or in service. Bonds repaid early are dropped. If fewer than 15 remain, the result is reported as too small to judge. `python study/forecast.py score` does the sums.
 
 **Chance of passing:** in simulations where half the unfinished sites slip three to nine months, the test passes 79% to 100% of the time if the finding is true, and 8% to 12% if delay has no effect. Companies can be slow to admit a slip, which would make passing harder.
+
+# Which sites will slip
+
+Written on 23 December 2026, before any of these dates had passed.
+
+| Site | Due | Chance it slips 30 days or more |
+|---|---|---|
+| Flash Compute | 31 December 2026 | 70% |
+| WULF Compute | 31 March 2027 | 70% |
+| Core Scientific | 30 June 2027 | 54% |
+| Cipher Compute | 31 March 2027 | 44% |
+| Black Pearl Compute | 31 March 2027 | 44% |
+| Stingray Compute | 1 May 2027 | 44% |
+| APLD ComputeCo 2 | 31 March 2027 | 44% |
+| APLD ComputeCo 3 | 30 June 2027 | 44% |
+| DDC 01 | 31 May 2027 | 39% |
+
+**Rule for the numbers:** (the developer's slips + 3 × 39%) ÷ (the developer's promises + 3), from `data/promises.json`. A developer with no record gets 39%.
+
+**How it is judged, on 31 July 2027:** a site slipped if the company had not said that all the space the bond pays for was delivered or in service within 30 days of the date above. Score the nine chances with the Brier score (the average squared miss). **Pass:** they score better than giving every site 39%, and better than assuming every site opens on time. Nine sites is a small test, and one owner's sites tend to slip together.
+
+**A warning on the forward test above:** three past slips did not widen spreads as the model says (`study/slips.json`). I found this after fixing that test. It makes me less confident it will pass, and nothing in it has been changed.
+
+**Correction:** Elk Grove was treated as finished, but still has halls to complete. The frozen forecast keeps it as finished.

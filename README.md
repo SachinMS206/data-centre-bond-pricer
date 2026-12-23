@@ -57,6 +57,22 @@ Fitted to all 22 bonds, a year of delay costs 148bp with debt included (90% rang
 
 ![Trying to break it](charts/12_stress_tests.png)
 
+## The result that cuts against me
+
+If lateness costs money, a bond should fall when its site slips. **In the three cases I can test, none fell the way the model says.**
+
+| Bond | Slip | Model says | Actual move against other bonds |
+|---|---|---|---|
+| WULF Compute | about 3 months | 37 to 64bp wider | 30bp tighter |
+| Cipher Compute | about 6 months | 74 to 128bp wider | 21bp tighter |
+| Edged Compute | about 6 months | 74 to 128bp wider | 54bp tighter |
+
+So the model explains why bonds differ from each other. It does not show that a price moves when a date does. Three cases with month-end prices prove little, but they all point the same way.
+
+**Edged hints at where the edge is.** Its bond widened 249bp in the two months *before* the delay was announced, against 74bp for other CoreWeave sites, and nothing extra after. If that is common, the money is in spotting slips early, not in trading the news.
+
+So I built a record of what developers promised and what they delivered. **Seven of the ten promises I could check slipped, typically by about three months.** From that, I set a chance of slipping for each of the nine sites due by June 2027, to be [scored on 31 July](PREREGISTRATION.md).
+
 ## Is the price fair?
 
 **At normal recovery rates, investors are paid as if about 15 in 100 of these sites will fail.** With debt included, lateness takes about 4.6 points off the average unfinished bond. If a failed site loses 30 points, as Moody's found for construction loans, that covers 15 failures in 100. Leaving debt out makes it 7.3 points and 24 failures.

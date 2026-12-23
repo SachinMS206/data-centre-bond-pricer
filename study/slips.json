@@ -1,0 +1,54 @@
+{
+ "events": [
+  {
+   "bond": "WULF",
+   "what": "Lake Mariner CB-5 moved from Q4 2026 to early 2027 on 5 August",
+   "moved": -11.671311142629605,
+   "extra": -29.575424958330803,
+   "model": [
+    37.2,
+    64.225
+   ]
+  },
+  {
+   "bond": "CIPHER",
+   "what": "Barber Lake moved from September 2026 to Q1 2027 on 25 September. The tenant had asked for changes",
+   "moved": -30.971432575384767,
+   "extra": -20.832550360379763,
+   "model": [
+    74.4,
+    128.45
+   ]
+  },
+  {
+   "bond": "EDGED",
+   "what": "Chicago moved from late 2027 to Q2 2028 on 25 November",
+   "moved": 29.06401210218246,
+   "extra": -53.62165109244063,
+   "model": [
+    74.4,
+    128.45
+   ]
+  }
+ ],
+ "edged_before_news": {
+  "moved": 248.66120957528892,
+  "other_coreweave_sites": 73.8346986162628
+ },
+ "promises": 10,
+ "slipped": 7,
+ "typical_days": 90.0,
+ "outside_rate": 0.3924050632911392,
+ "chance_of_slip": {
+  "FLASH": 0.6962025316455697,
+  "WULF": 0.6962025316455697,
+  "CORZ": 0.5443037974683544,
+  "CIPHER": 0.43544303797468353,
+  "BLACKPEARL": 0.43544303797468353,
+  "STINGRAY": 0.43544303797468353,
+  "APLD2": 0.43544303797468353,
+  "APLD3": 0.43544303797468353,
+  "DDC01": 0.3924050632911393
+ },
+ "expected": 4.506329113924051
+}

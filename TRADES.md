@@ -68,7 +68,7 @@ Cheaper trading helps, but the answer still turns on what the site would sell fo
 
 ## Looked at and passed
 
-- **Prime Elk Grove against APLD ComputeCo.** Both CoreWeave, both finished, 163bp apart. If the gap goes back to August's 82bp, it makes only 0.6 points.
+- **Prime Elk Grove against APLD ComputeCo.** Both CoreWeave, 163bp apart. I first called both finished, but Elk Grove still has halls to complete, which may explain part of the gap. If the gap goes back to August's 82bp, it makes only 0.6 points.
 - **Applied Digital's Meta bond against CleanSpark's.** Needs a 91% chance that Louisiana approves a power deal by June. Look again after the vote, due by March 2027.
 - **ComputeCo 2 plus Oracle default protection.** Held flat through the sell-off, but standing still now loses 0.8 points.
 

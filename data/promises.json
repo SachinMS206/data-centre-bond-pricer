@@ -1,0 +1,22 @@
+{
+ "about": "Delivery dates developers gave for sites behind these bonds, and what happened. Collected 23 December 2026 from press, filings and a delivery-date newsletter. A promise counts as slipped if it was missed or moved later by 30 days or more. Not complete: only milestones with a clear original date.",
+ "outside": {"promises": 79, "slipped": 31, "median_late_days": 62, "source": "https://deliverydates.substack.com/p/79-promises-whose-dates-have-already", "note": "Bitcoin miners and AI data centres, dates due December 2021 to September 2026"},
+ "record": [
+  ["Galaxy", "Helios first phase, 133 MW", "June 2026", "June 2026", 0, "https://deliverydates.substack.com/p/galaxy-helios-delivery-dates"],
+  ["Applied Digital", "Ellendale first building, 100 MW", "Q4 2025", "November 2025", 0, "https://deliverydates.substack.com/p/applied-digital-ellendale-delivery-dates"],
+  ["Applied Digital", "Ellendale second building, 150 MW", "June 2026", "1 October 2026", 93, "https://deliverydates.substack.com/p/applied-digital-ellendale-delivery-dates"],
+  ["TeraWulf", "Lake Mariner CB-3, 42 MW", "mid-May 2026", "July 2026", 60, "https://www.lowvoltagenation.com/posts/terawulf-lake-mariner-cb5-cabling-barker-ny"],
+  ["TeraWulf", "Lake Mariner CB-4, 168 MW", "Q3 2026", "16 December 2026", 77, "https://deliverydates.substack.com/p/the-dec-31-checkpoint-two-delivery"],
+  ["TeraWulf", "Lake Mariner CB-5, 168 MW", "Q4 2026", "Q1 2027 (now targeted)", 90, "https://theamericandeveloper.com/news/terawulf-lake-mariner-q3-2026-102-mw-336-mw-under-construction/"],
+  ["Cipher", "Barber Lake, 300 MW gross", "September 2026", "Q1 2027 (now targeted)", 182, "https://deliverydates.substack.com/p/the-dec-31-checkpoint-two-delivery"],
+  ["Cipher", "Black Pearl, first halls", "October 2026", "August 2026", -60, "https://kiankyars.github.io/datacenter-atlas/sites/vcc-site-6bedc032f2f6fb914715/"],
+  ["Core Scientific", "250 MW billing for CoreWeave", "December 2025", "after 2 March 2026", 61, "https://www.globaldatacenterhub.com/p/bitcoin-mine-to-ai-data-center"],
+  ["Edged", "Chicago site, 72 MW", "late 2027", "Q2 2028 (now targeted)", 182, "https://www.datacenterdigest.net/edged-compute-downgraded-as-comed-power-delays-hit-72mw-chicago-site/"]
+ ],
+ "events": [
+  ["WULF", "2026-07-31", "2026-08-31", 0.25, "Lake Mariner CB-5 moved from Q4 2026 to early 2027 on 5 August"],
+  ["CIPHER", "2026-08-31", "2026-09-30", 0.5, "Barber Lake moved from September 2026 to Q1 2027 on 25 September. The tenant had asked for changes"],
+  ["EDGED", "2026-10-31", "2026-12-21", 0.5, "Chicago moved from late 2027 to Q2 2028 on 25 November"]
+ ],
+ "developer": {"FLASH": "TeraWulf", "WULF": "TeraWulf", "CIPHER": "Cipher", "BLACKPEARL": "Cipher", "STINGRAY": "Cipher", "APLD2": "Applied Digital", "APLD3": "Applied Digital", "CORZ": "Core Scientific", "DDC01": ""}
+}
