@@ -11,7 +11,7 @@ AI data centres are being built with bonds that rely on one tenant each. I price
 - **Buyers were not paid for it at first:** when 16 of these bonds were sold, up to June 2026, later sites paid nothing extra. By December, each year left to build cost 140 to 226bp on the same bonds.
 - **What it should cost:** a simulation that never looks at bond prices says about 114bp a year. So buyers were paid too little in spring, and are probably paid more than enough now.
 - **What that cost:** each extra year of building at launch meant about 10 points less return by December.
-- **A trade that has worked so far:** each month, buy the bonds that pay most for the losses that simulation expects, and sell those that pay least. It won in 8 months out of 8, and made 6.7 points after costs. It is not proven: the real test runs to June 2027.
+- **A trade that has worked so far:** each month, buy the bonds that pay most for the losses that simulation expects, and sell those that pay least. It won in 8 months out of 8 before costs and 5 after them, making 6.7 points in all. It is not proven: the real test runs to June 2027.
 - **What fails:** when a site slips, its bond has not fallen the way the model says.
 - **From space:** monthly satellite pictures of ten sites date each roof. A roof is not a finished building: Barber Lake had one by the end of May and is still not fully open.
 - **Who pays if it is late:** three parent companies have promised to finish eight of these projects. TeraWulf's cash alone would not cover an overrun like Barber Lake's at both of its unfinished sites.
@@ -190,7 +190,7 @@ The [pass or fail rule](PREREGISTRATION.md) is already written. If the finding i
 
 ![Best third against worst third](charts/21_simulation_trade.png)
 
-**From 31 March to 21 December 2026 it won in all 8 months: +11.6 points before costs, +6.7 after.** I assumed 1 point for each round trip and 0.5% a year to borrow. It would break even at about 2.4 points a round trip.
+**From 31 March to 21 December 2026 it made +11.6 points before costs, +6.7 after.** It won in all 8 months before costs and in 5 after them. I assumed 1 point for each round trip and 0.5% a year to borrow. It would break even at about 2.4 points a round trip.
 
 - **It is not just a bet on falling prices.** It made 5.0 points in the three months when these bonds rose, and 6.6 in the five when they fell.
 - **It is not stale prices.** Using a signal a month old, it won in 7 months out of 7.

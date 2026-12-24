@@ -4,7 +4,7 @@ Updated 24 December 2026, on 21 December prices. Results are points per 100 of t
 
 ## 1. Best against worst, by pay for expected loss
 
-The bonds that pay most for each 1bp of loss the simulation expects, against those that pay least. **It won in 8 months of 8 and made 6.7 points after costs** ([how, and why it may not last](README.md#a-trade-that-has-worked-so-far)).
+The bonds that pay most for each 1bp of loss the simulation expects, against those that pay least. **It won in 8 months of 8 before costs and 5 of 8 after, making 6.7 points in all** ([how, and why it may not last](README.md#a-trade-that-has-worked-so-far)).
 
 | | Buy | Sell |
 |---|---|---|
