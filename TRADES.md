@@ -1,14 +1,40 @@
 # Trades
 
-Draft of 22 December 2026, on 21 December prices. Results are points per 100 of the bond bought, over six months, after assumed costs: 1 point per bond round trip and 0.25 to borrow a bond.
+Updated 24 December 2026, on 21 December prices. Results are points per 100 of the bond bought, over six months, after assumed costs: 1 point per bond round trip and 0.25 to borrow a bond.
 
-## The call: no trade yet
+## 1. Best against worst, by pay for expected loss
 
-I tested six ideas. None makes money on average once trading costs are paid. One is close, and there is a price at which I would do it.
+The bonds that pay most for each 1bp of loss the simulation expects, against those that pay least. **It won in 8 months of 8 and made 6.7 points after costs** ([how, and why it may not last](README.md#a-trade-that-has-worked-so-far)).
 
-The model's own record argues for patience too. Ranked on each earlier date, the bonds it called cheap did worse than the ones it called expensive in three of four periods (`study/ranking.py`).
+| | Buy | Sell |
+|---|---|---|
+| Bonds | Core Scientific, ComputeCo, ComputeCo 4, Flash, Cipher, ComputeCo 2, Raylan | South Valley, Peru Ridge, Galaxy, Yondr, WULF, SE Cosmos, CSDC |
+| Average pay | 403bp | 571bp |
+| Price move for each 100bp | 3.4% | 3.6% |
 
-## First on the list: Oracle's landlord against CoreWeave's
+The averages leave out Yondr, which my main price source did not hold that day.
+
+- **To make money by June it must gain more than about 3 points:** 0.8 of lost interest and 2.25 of costs.
+- **It loses if** the weakest bonds bounce hardest, as they often do when a sell-off ends.
+- **Watch Flash.** Google's promise to stand behind its tenant [starts only when the lease does](https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001104659-25-102858/0001104659-25-102858.pdf). The site is due on 31 December, and until it opens, holders do not have Google behind them.
+
+## 2. A landlord against its own tenant
+
+**Buy APLD ComputeCo. Sell 0.4 as much of CoreWeave's own bonds.** ComputeCo is finished, and its building backs the bond. CoreWeave's bonds are backed by CoreWeave alone.
+
+Over 12 months to 21 December it made 13.7 points before costs and won in 9 months. I picked the 0.4 after seeing the results, but any ratio from 0.2 to 0.6 made 13.2 to 14.1.
+
+**Most of that is gone.** ComputeCo's spread fell from 639 to 376bp. Today the two sides pay about the same, so it is a bet on CoreWeave failing that costs almost nothing to hold. If CoreWeave defaulted and its bonds fell to about 25, ComputeCo would need to be worth more than about 75 for the trade to win after costs.
+
+## The six pair trades that did not work
+
+None makes money on average once trading costs are paid. One is close, and there is a price at which I would do it.
+
+The simpler model's record argues for patience too. Ranked on each earlier date, the bonds it called cheap did worse than the ones it called expensive in three of four periods (`study/ranking.py`).
+
+## The closest: Oracle's landlord against CoreWeave's
+
+![The closest trade](charts/07_trade.png)
 
 **Buy $10m of APLD ComputeCo 2 at 91.7. Sell $9.3m of APLD ComputeCo 3 at 91.5.**
 
@@ -71,6 +97,12 @@ Cheaper trading helps, but the answer still turns on what the site would sell fo
 - **Prime Elk Grove against APLD ComputeCo.** Both CoreWeave, 163bp apart. I first called both finished, but Elk Grove still has halls to complete, which may explain part of the gap. If the gap goes back to August's 82bp, it makes only 0.6 points.
 - **Applied Digital's Meta bond against CleanSpark's.** Needs a 91% chance that Louisiana approves a power deal by June. Look again after the vote, due by March 2027.
 - **ComputeCo 2 plus Oracle default protection.** Held flat through the sell-off, but standing still now loses 0.8 points.
+
+## A payout that is not there
+
+These bonds let holders sell at 101 if the parent company is taken over. With many of them at 80 to 95, a takeover looks like a free win. I read all twelve public contracts, and it mostly is not.
+
+**In eleven of the twelve, a normal full buyout does not count.** A company that buys the whole parent, and is not controlled by one holder itself, is let off. Galaxy's test is different: it needs a loss of control over running the site, and a rating cut. So if CoreWeave bought Core Scientific outright, holders should not expect 101. This is my reading, not legal advice (`data/takeovers.json`).
 
 ## Limits
 

@@ -161,7 +161,7 @@ def test_lending_numbers_quoted():
 
 def test_readme_charts_exist():
     links = set(re.findall(r"!\[[^\]]*\]\((charts/[^)]+)\)", quoted()))
-    assert len(links) == 20 and all((ROOT / x).exists() for x in links)
+    assert len(links) == 21 and all((ROOT / x).exists() for x in links)
 
 
 def test_price_quality_quoted():
@@ -327,7 +327,7 @@ def test_blended_estimate_and_crosscheck_quoted():
     assert f"**{d['middle']:.0f}bp**, with a 90% range of {d['range'][0]:.0f} to {d['range'][1]:.0f}bp and a {100 * d['above_0']:.0f}% chance" in text
     assert f"inside its 80% range {b['left_out']['inside_80_range']} times in {b['left_out']['of']}" in text
     assert c["bonds"] == c["payment_dates_match"] == 22 and c["largest_gap_bp"] < .6
-    assert (s["survive"], s["tests"]) == (5, 7) and "Five of the seven" in text
+    assert (s["survive"], s["tests"]) == (6, 8) and "Six of the eight" in text
 
 
 def test_lateness_index_starts_where_the_model_does():
@@ -341,3 +341,41 @@ def test_assumed_launch_prices_cannot_change_the_answer():
     assert x["mixes"] == 3125 and len(x["bonds"]) == 5
     assert f"between {x['launch_pay'][0]:.0f} and {x['launch_pay'][1]:.0f}bp a year" in text
     assert f"cost {-x['gain_per_year'][1]:.1f} to {-x['gain_per_year'][0]:.1f} points" in text and x["gain_per_year"][1] < -8
+
+
+def test_simulation_trade_is_quoted():
+    x, m, text = json.loads((ROOT / "study/strategy.json").read_text()), json.loads((ROOT / "study/strategy_mixes.json").read_text()), quoted()
+    a = x["main"]
+    assert a["won"] == a["months"] == 8 and f"+{a['gross']:.1f} points before costs, +{a['net']:.1f} after" in text
+    assert f"break even at about {x['break_even_cost']:.1f} points" in text
+    assert f"made {x['months_bonds_rose']['gross']:.1f} points in the three months when these bonds rose, and {x['months_bonds_fell']['gross']:.1f} in the five" in text
+    for label, v in (("Signal a month old", x["signal_a_month_old"]), ("Without Nvidia's landlords", x["without_tenant"]["NVIDIA"]), ("Without CoreWeave's landlords", x["without_tenant"]["COREWEAVE"]),
+                     ("Without Google's landlords", x["without_tenant"]["ALPHABET"]), ("Sites slip like the 79 promises", x["my_slip_records"]["all"])):
+        assert f"{label} | {v['won']} of {v['months']} | +{v['gross']:.1f} | +{v['net']:.1f} |" in text, label
+    low, mid, high = m["all"]["net"]
+    assert f"+{mid:.1f} ({low:.1f} to {high:.1f})" in text
+    assert 1 / x["luck"]["best_of_all_sorts"] == pytest.approx(700, abs=60)
+    worst = min(x["without_bond"].values(), key=lambda v: v["gross"])
+    assert f"worst case | | +{worst['gross']:.1f} | +{worst['net']:.1f} |" in text
+
+
+def test_simulation_never_sees_a_price():
+    """Change every price but CoreWeave's own bonds, which measure a tenant. The expected losses must not move."""
+    from strategy import OWN, Market
+    m = Market()
+    before = m.signal("2026-10-31").covers.to_numpy()
+    m.p.loc[~m.p.index.get_level_values("bond").isin(list(OWN)), ["price", "spread"]] *= 1.3
+    assert np.array_equal(before, m.signal("2026-10-31").covers.to_numpy())
+
+
+def test_live_lists_match_the_fixed_ones():
+    import sys
+    sys.path.insert(0, str(ROOT / "live"))
+    import track
+    x, rules = json.loads((ROOT / "study/strategy.json").read_text())["today"], (ROOT / "PREREGISTRATION.md").read_text()
+    assert set(track.BUY) == set(x["buy"]) and set(track.SELL) == set(x["sell"])
+    assert "Core Scientific, APLD ComputeCo, APLD ComputeCo 4, Flash Compute, Cipher Compute, APLD ComputeCo 2, Raylan." in rules
+    days = {"2026-12-22": {"CORZ": 50.0}, "2026-12-24": {b: 100.0 for b in track.COUPON}, "2027-06-24": {b: 100.0 + (b in track.BUY) for b in track.COUPON}}
+    assert track.new_trades("2026-12-22", days) == ["", ""] and track.new_trades("2026-12-24", days) == [0, 0]
+    extra = np.mean([track.COUPON[b] for b in track.BUY]) - np.mean([track.COUPON[b] for b in track.SELL])
+    assert track.new_trades("2027-06-24", days)[0] == pytest.approx(1 + extra * 182 / 365.25, abs=.02)

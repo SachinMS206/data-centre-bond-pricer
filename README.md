@@ -9,12 +9,13 @@ AI data centres are being built with bonds that rely on one tenant each. I price
 - **The finding:** a year of delay costs roughly 150 to 260bp, as much as a tenant with 500 to 1,000bp more credit risk.
 - **The test:** on five bonds the model was not fitted on, counting delay roughly halved the error, from 215bp to 104bp.
 - **Buyers were not paid for it at first:** when 16 of these bonds were sold, up to June 2026, later sites paid nothing extra. By December, each year left to build cost 140 to 226bp on the same bonds.
-- **What it should cost:** a simulation that never looks at bond prices says about 111bp a year. So buyers were paid too little in spring, and are probably paid more than enough now.
+- **What it should cost:** a simulation that never looks at bond prices says about 114bp a year. So buyers were paid too little in spring, and are probably paid more than enough now.
 - **What that cost:** each extra year of building at launch meant about 10 points less return by December.
-- **What fails:** when a site slips, its bond has not fallen the way the model says. And I have no trade that makes money after costs.
+- **A trade that has worked so far:** each month, buy the bonds that pay most for the losses that simulation expects, and sell those that pay least. It won in 8 months out of 8, and made 6.7 points after costs. It is not proven: the real test runs to June 2027.
+- **What fails:** when a site slips, its bond has not fallen the way the model says.
 - **From space:** monthly satellite pictures of ten sites date each roof. A roof is not a finished building: Barber Lake had one by the end of May and is still not fully open.
 - **Who pays if it is late:** three parent companies have promised to finish eight of these projects. TeraWulf's cash alone would not cover an overrun like Barber Lake's at both of its unfinished sites.
-- **What happens next:** prices for 22 bonds and slip chances for nine sites were fixed on 23 December 2026. They get scored in summer 2027.
+- **What happens next:** prices for 22 bonds, slip chances for nine sites and two trades were fixed in December 2026. They get scored in summer 2027.
 
 ```mermaid
 flowchart LR
@@ -82,14 +83,16 @@ This uses the prices investors paid when each bond was first sold, so it does no
 
 I built a second model that never sees a bond's price. It runs 20,000 futures for each site: the tenant fails, the building fails, the tenant walks away because the site is late, or nobody will refinance the bond. Then it asks what spread would just cover the losses.
 
-- **A year of delay should cost about 111bp** if sites run as late as [one industry estimate](https://www.fierce-network.com/cloud/optimism-could-kill-data-center-boom): nine in ten late, by 34% on average.
+- **A year of delay should cost about 114bp** if sites run as late as [one industry estimate](https://www.fierce-network.com/cloud/optimism-could-kill-data-center-boom): nine in ten late, by 34% on average.
 - **Only 16bp** if they slip like the 79 developer promises in my records.
-- **The range is wide:** 34 to 261bp across 32 mixes of my assumptions.
-- **It explains prices it never saw.** Its answers have a 0.74 correlation with what bonds pay, against 0.47 for the tenant's credit alone.
+- **The range is wide:** 36 to 267bp across 32 mixes of my assumptions.
+- **It explains prices it never saw.** Its answers have a 0.75 correlation with what bonds pay, against 0.47 for the tenant's credit alone.
 
 **So how late sites really run decides whether today's price is a bargain.** The nine slip forecasts below are the first test of that.
 
-**The two Nvidia bonds pay for refinancing, not lateness.** They fail to cover a new loan in about half the futures, and covering that uses up most of their spread. Most others pay well above their losses.
+**The two Nvidia bonds pay for refinancing, not lateness.** They fail to cover a new loan in about a third of the futures, and expected losses use up about 60% of their spread. Most others pay well above their losses.
+
+**A correction.** Until 24 December the simulation let in one thing from each bond's price: its own yield, when it came to refinance. Every site now gets the same yield. That moved the answer from 111 to 114bp.
 
 ## One number instead of two
 
@@ -104,18 +107,19 @@ Weighing all eight mixes of tenant, delay and debt by how well they fit, a year 
 - **Is it one owner or tenant?** No. Leaving any one out gives 129 to 182bp.
 - **Is it luck?** Shuffling the finish dates matched the result 1 time in 10,000.
 - **Is it the code?** No. QuantLib, a library banks use, gives the same spread on all 22 bonds to within 0.6bp.
-- **Is it because I tried so many things?** Five of the seven results with a luck test survive a correction for that.
+- **Is it because I tried so many things?** Six of the eight results with a luck test survive a correction for that.
 - **Did I pick a lucky version?** I ran 280. Delay costs money in 277 of them.
 
 ![Trying to break it](charts/12_stress_tests.png)
 
 ## Where could the edge be?
 
-I tested ten ideas. Most fail, and the failures are the useful part.
+I tested eleven ideas. Most fail, and the failures are the useful part.
 
 | Idea | Result |
 |---|---|
-| Avoid the longest builds when a bond is first sold | **Best result so far.** Worth about 10 points a year of building, in one sell-off |
+| Buy the bonds that pay most for their expected losses, sell those that pay least | **Works so far.** +6.7 points in eight months, after costs |
+| Avoid the longest builds when a bond is first sold | **Works so far.** Worth about 10 points a year of building, in one sell-off |
 | Own late bonds and collect the extra yield | **Fails.** Lost 6.2 points in under five months |
 | Sell when a slip is announced | **Fails.** Three slips, and none widened as predicted |
 | Watch each bond as its own dates move | **Not shown.** The answer could be anything from -368 to +72bp a year |
@@ -126,7 +130,7 @@ I tested ten ideas. Most fail, and the failures are the useful part.
 | Compare promised build times with real ones | **Promising.** Few sites open as fast as some of these promise |
 | Know about a slip three months early | **Small.** Worth 1.2 to 2.1 points, before about 1 point of costs |
 
-**Two leads survive.** The first is refusing to buy long builds that pay nothing for the wait. The second is spotting slips early, which is thinner than it sounds. Even perfect warning of a three-month slip would leave about 0.2 to 1.1 points after costs. It would need to be a long slip, or a bond that is cheap to trade.
+**Three leads survive.** The first is the trade below. The second is refusing to buy long builds that pay nothing for the wait. The third is spotting slips early, which is thinner than it sounds. Even perfect warning of a three-month slip would leave about 0.2 to 1.1 points after costs. It would need to be a long slip, or a bond that is cheap to trade.
 
 **Real building times are the best early warning I found.** At 13 months, about 1 in 4 landlord-built sites had power. Abernathy promised to have it by then, and is due on 31 December.
 
@@ -180,11 +184,32 @@ The [pass or fail rule](PREREGISTRATION.md) is already written. If the finding i
 
 **The next bond sales are a test too.** For the next five data-centre bonds sold, I have fixed what each should pay with and without counting lateness, and [how it will be judged](PREREGISTRATION.md).
 
-## The trade: none yet
+## A trade that has worked so far
 
-I tested six ideas and none makes money on average after costs. The closest is Oracle's landlord against CoreWeave's. I would do it if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers and the two trades I withdrew.
+**The idea:** the simulation says what spread would just cover each bond's losses. So each month, buy the third of bonds that pay most for every 1bp of expected loss, and sell the third that pay least.
 
-![The closest trade](charts/07_trade.png)
+![Best third against worst third](charts/21_simulation_trade.png)
+
+**From 31 March to 21 December 2026 it won in all 8 months: +11.6 points before costs, +6.7 after.** I assumed 1 point for each round trip and 0.5% a year to borrow. It would break even at about 2.4 points a round trip.
+
+- **It is not just a bet on falling prices.** It made 5.0 points in the three months when these bonds rose, and 6.6 in the five when they fell.
+- **It is not stale prices.** Using a signal a month old, it won in 7 months out of 7.
+- **It is not simply the luckiest of my tries.** I sorted the bonds nine ways. When I shuffled the bonds, the best of all nine did this well about 1 time in 700.
+- **It works inside a tenant too.** The best bond of each tenant beat that tenant's worst in 7 months of 8.
+
+![Trying to break the trade](charts/22_simulation_checks.png)
+
+**Why it may not last:**
+
+- **The simulation is new.** I built it in December, after this sell-off. It used only what was known each month, but I knew how the story ended.
+- **It leans on refinancing.** Take away the chance that a bond cannot be repaid, and nothing is left after costs. Across 32 mixes of my assumptions it made between -1.1 and +9.0 points, or 4.2 on average.
+- **Nvidia's two landlord bonds matter.** Without them it made 3.8 points, and 0.8 on average across the 32 mixes.
+- **Waiting now costs money.** The bonds to sell pay about 168bp a year more than the bonds to buy.
+- **It assumes you can borrow and sell these bonds,** and it uses fund valuations, not trades.
+
+**What it says now:** buy Core Scientific, ComputeCo, ComputeCo 4, Flash, Cipher, ComputeCo 2 and Raylan. Sell South Valley, Peru Ridge, Galaxy, Yondr, WULF, SE Cosmos and CSDC. The lists and [the pass mark](PREREGISTRATION.md) were fixed on 24 December, and [the score is kept daily](live/track.csv).
+
+[TRADES.md](TRADES.md) has a second trade, a landlord against its own tenant, and the six ideas that did not work.
 
 ## Who else has looked at this
 

@@ -20,6 +20,8 @@ Compared with 2026-12-21, and with 2026-12-21.
 
 **Cheap five against dear five:** -0.79% against -0.69%.
 
+**Two new trades** start at the first prices dated 24 December or later.
+
 Written automatically from one fund's published holdings. Not investment advice.
 
 **Lateness index:** 156bp for each year left to build, from 22 bonds (+7 on the day, +7 since 2026-12-21).

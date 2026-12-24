@@ -1,0 +1,65 @@
+{
+ "about": "What each public contract says happens if the parent company is bought. Read on 24 December 2026. A plain-English reading by a student, not legal advice.",
+ "rule_when_triggered": "Holders can sell the bond back at 101, in all twelve contracts.",
+ "terms": {
+  "full_buyout_exempt": "True if a buyer that ends up with all of the parent, and is not itself controlled by one holder, does not trigger the right to sell at 101.",
+  "also": "Anything else that narrows the right."
+ },
+ "bonds": {
+  "APLD1": {
+   "full_buyout_exempt": true,
+   "source": "https://www.sec.gov/Archives/edgar/data/1144879/000149315225024479/ex4-1.htm"
+  },
+  "APLD2": {
+   "full_buyout_exempt": true,
+   "source": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226009538/ex4-1.htm"
+  },
+  "APLD3": {
+   "full_buyout_exempt": true,
+   "source": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226028899/ex4-1.htm"
+  },
+  "APLD4": {
+   "full_buyout_exempt": true,
+   "also": "Once the site is finished, the rating must fall too.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/ex4-1.htm"
+  },
+  "CIPHER": {
+   "full_buyout_exempt": true,
+   "source": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325014692/dp237330_0401.htm"
+  },
+  "BLACKPEARL": {
+   "full_buyout_exempt": true,
+   "also": "Once the site is finished, a buyer with enough net worth and data-centre experience does not trigger it either, unless the rating falls.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326001966/dp241421_ex0401.htm"
+  },
+  "STINGRAY": {
+   "full_buyout_exempt": true,
+   "also": "Once the site is finished, the rating must fall too, and an experienced operator with enough net worth is exempt.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326008994/dp248453_ex0401.htm"
+  },
+  "WULF": {
+   "full_buyout_exempt": true,
+   "source": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925101866/tm2529300d1_ex4-1.htm"
+  },
+  "FLASH": {
+   "full_buyout_exempt": true,
+   "also": "The test is on the joint venture's holding company. TeraWulf and Fluidstack are exempt.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925124839/tm2534384d1_ex4-1.htm"
+  },
+  "CORZ": {
+   "full_buyout_exempt": true,
+   "also": "Once the sites are finished, a buyer with enough net worth and data-centre experience does not trigger it either, unless the rating falls.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435dex41.htm"
+  },
+  "CSDC": {
+   "full_buyout_exempt": true,
+   "also": "Once the site is finished, the rating must fall too, and an experienced operator with enough net worth is exempt.",
+   "source": "https://www.sec.gov/Archives/edgar/data/827876/000119312526402944/clsk-ex4_1.htm"
+  },
+  "GALAXY": {
+   "full_buyout_exempt": null,
+   "also": "The test is losing operating control of the site, not a sale of the parent, and the rating must fall too.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000079/closing8-kxex41indenture.htm"
+  }
+ }
+}

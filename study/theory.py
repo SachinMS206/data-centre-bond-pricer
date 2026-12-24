@@ -5,7 +5,7 @@ Each path draws a finish date, then lets things go wrong in five ways:
 2. the building fails before it is finished, at Moody's historical rate for project loans
 3. the site is so late that the tenant may leave, and sometimes does and is not replaced
 4. the bond comes due before the site is finished
-5. the bond comes due and rent will not support a new loan at the yields of the day
+5. the bond comes due and rent will not support a new loan, at one yield for every site
 A lost site pays back what its megawatts would sell for, plus any building money not yet spent. Everything is discounted at risk-free rates, so the
 result is the extra coupon that covers expected losses and nothing more. Anything the market pays above it is a premium for risk.
 """
@@ -90,9 +90,31 @@ def fair(x, raw, df, u, extra=0.0, **change):
     return 1e4 * float(risky - safe), {k: float(np.mean(lost & (cause == k))) for k in hit}
 
 
-def inputs():
+def new_loan_yield(day, df):
+    """What a new loan costs, in %: the five-year Treasury yield plus the average spread these bonds had been sold at by that day. The same for every site."""
+    _, raw = table()
+    sold = pd.read_csv(ROOT / "data/launches.csv")
+    sold = sold[sold.priced <= day]
+    n = np.arange(1, 11) / 2
+    treasury = 200 * (1 - df(5.0)) / df(n).sum()
+    over = []
+    for x in sold.itertuples():
+        r = raw[x.bond]
+        b = Bond(r["coupon"], D(r["maturity"]), tuple(r["repay"]), D(r["repay_from"]) if r.get("repay_from") else None, D(r["built"]))
+        t, cash, _ = flows(b, D(x.priced))
+        lo, hi = 0.0, 0.6
+        for _ in range(50):
+            m = (lo + hi) / 2
+            lo, hi = (m, hi) if (cash / (1 + m / 2) ** (2 * t)).sum() > x.price else (lo, m)
+        over.append(100 * lo - x.treasury_5y)
+    return float(treasury + np.mean(over))
+
+
+def inputs(day=TEST, df=None):
     t, raw = table()
-    cover = pd.read_csv(ROOT / "study/cash.csv").set_index("bond").cover
+    df = df or load(extra=True, new=True, clean=True, fixed=True)[1][day]
+    # Never the bond's own yield: that would let its price into a model that is meant not to see it.
+    cover = pd.read_csv(ROOT / "study/cash.csv").set_index("bond").break_even_rate / new_loan_yield(day, df)
     ex = json.loads((ROOT / "data/exits.json").read_text())["leave"]
     sold = pd.read_csv(ROOT / "data/launches.csv").set_index("bond")
     t["cover"] = [cover.get(b, np.nan) for b in t.bond]

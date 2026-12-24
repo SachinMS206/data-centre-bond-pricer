@@ -300,6 +300,38 @@ def main():
     a.legend(loc="lower center", bbox_to_anchor=(.5, -.12), ncol=2, frameon=False)
     save(f, a, "13_forecast", h, left=.31, bottom=.95)
 
+    r, x = pd.read_csv(ROOT / "study/strategy.csv"), load("strategy")
+    h = 4.8
+    f, a = start("The bonds the simulation liked best kept beating the ones it liked least", "Points gained since 31 March 2026, above riskless bonds with the same payments, before costs. Lists rebuilt every month.", h)
+    when = pd.to_datetime([r.date[0], *r.next])
+    for col, c, w, n in (("bought", BLUE, 2.6, "Best third"), ("all_bonds", GREY, 2, "All bonds"), ("sold", ORANGE, 2.6, "Worst third")):
+        y = np.r_[0, r[col].cumsum()]
+        a.plot(when, y, color=c, lw=w, marker="o", ms=5)
+        a.annotate(f"{n}  {y[-1]:+.1f}", (when[-1], y[-1]), xytext=(10, 0), textcoords="offset points", va="center", color=INK)
+    a.axhline(0, color=SOFT, lw=1)
+    a.set_xticks(when, [f"{d:%-d %b}" for d in when])
+    a.set_ylim(-9, 7)
+    a.grid(axis="y")
+    a.grid(False, axis="x")
+    save(f, a, "21_simulation_trade", h, left=.05, right=.85)
+
+    rows = [("As built", x["main"]), ("Signal a month old", x["signal_a_month_old"]), ("Bonds kept longer", x["hold"]), ("Slips like developers' record", x["my_slip_records"]["all"]),
+            ("Without CoreWeave's landlords", x["without_tenant"]["COREWEAVE"]), ("Without Google's landlords", x["without_tenant"]["ALPHABET"]),
+            ("Without Nvidia's landlords", x["without_tenant"]["NVIDIA"]), ("Ignoring refinancing", x["no_refinancing"]["all"])]
+    h = 5.4
+    f, a = start("After costs, the trade works in every check here but one", "Total points gained over eight months (seven for the month-old signal and without Google)", h)
+    for i, (n, v) in enumerate(rows[::-1]):
+        a.barh(i + .19, v["gross"], .36, color=GREY)
+        a.barh(i - .19, v["net"], .36, color=BLUE)
+        a.text(v["gross"] + .15, i + .19, f"{v['gross']:.1f}", va="center", fontsize=9.5)
+        a.text(max(v["net"], 0) + .15, i - .19, f"{v['net']:.1f}", va="center", fontsize=9.5)
+    a.plot([], [], color=GREY, lw=8, label="Before costs")
+    a.plot([], [], color=BLUE, lw=8, label="After costs of 1 point a round trip")
+    a.set_xlim(0, 14.4)
+    a.set_yticks(range(len(rows)), [n for n, _ in rows[::-1]])
+    a.legend(loc="lower right", frameon=False)
+    save(f, a, "22_simulation_checks", h, left=.27)
+
 
 if __name__ == "__main__":
     main()

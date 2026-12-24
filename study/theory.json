@@ -9,78 +9,64 @@
   "fail": 0.014,
   "slips": "industry"
  },
- "cost_of_a_year": 110.85310749554442,
+ "cost_of_a_year": 114.0647716793402,
  "changes": {
   "value": {
-   "7": 122.85910617563283,
-   "13": 94.63358112307067
+   "7": 128.22505110974075,
+   "13": 96.32522789673115
   },
   "half_built": {
-   "0.25": 164.80879047966175,
-   "0.75": 62.68845802663875
+   "0.25": 168.0204546634575,
+   "0.75": 65.90012221043455
   },
   "keep_lease": {
-   "0.75": 111.85585220014634,
-   "0.25": 109.82320696965542
+   "0.75": 115.13489663254387,
+   "0.25": 113.0002329808233
   },
   "leave": {
-   "1.0": 157.17130440486076,
-   "0.0": 72.6854089712089
+   "1.0": 160.45263824466477,
+   "0.0": 75.82818845631658
   },
   "yield_vol": {
-   "0.4": 110.98354079372135,
-   "0.1": 110.17373984980304
+   "0.4": 113.1498063572207,
+   "0.1": 117.05704166462546
   },
   "fail": {
-   "0.042": 121.72935360663573,
-   "0.0": 105.68114152533686
+   "0.042": 125.22235070807545,
+   "0.0": 108.67795728080955
   },
   "slips": {
-   "record": 16.275962496643412
+   "record": 15.612668177015758
   }
  },
  "all_32_combinations": {
-  "low": 33.82231102551649,
-  "high": 261.1114577616151,
-  "above_149": 0.25
+  "low": 35.518173531296405,
+  "high": 267.14486800212063,
+  "above_149": 0.28125
  },
  "average_pays": 499.91434632221683,
- "average_covers": 245.10128598037875,
- "fit_with_market": 0.7415193261581118,
+ "average_covers": 225.2341866681277,
+ "fit_with_market": 0.7505545125580912,
  "same_with_tenant_alone": 0.4665395668821249,
  "market_line": {
-  "extra": 310.84836704956444,
-  "per_bp_of_loss": 0.771378977129429
+  "extra": 285.5246641370028,
+  "per_bp_of_loss": 0.9518523158347502
  },
- "average_covers_record": 146.0099709930523,
+ "average_covers_record": 125.42299400162443,
  "bonds": [
   {
    "bond": "CSDC",
    "years": 1.2758384668035592,
    "pays": 330.55017932188946,
-   "covers_losses": 273.91286821828567,
-   "premium": 56.63731110360379,
-   "chance_of_loss": 0.3967,
+   "covers_losses": 302.53845531148363,
+   "premium": 28.01172401040583,
+   "chance_of_loss": 0.464,
    "tenant defaults": 0.03435,
    "building fails": 0.02325,
    "tenant leaves": 0.11875,
    "due before finished": 0.00105,
-   "cannot refinance": 0.2193,
-   "record": 144.42505016382265
-  },
-  {
-   "bond": "PERURIDGE",
-   "years": 1.3579739904175223,
-   "pays": 725.8882751136085,
-   "covers_losses": 668.8160855004044,
-   "premium": 57.07218961320416,
-   "chance_of_loss": 0.6127,
-   "tenant defaults": 0.0271,
-   "building fails": 0.0279,
-   "tenant leaves": 0.0,
-   "due before finished": 0.0153,
-   "cannot refinance": 0.5424,
-   "record": 655.354736006053
+   "cannot refinance": 0.2866,
+   "record": 174.97339458836635
   },
   {
    "bond": "WULF",
@@ -102,27 +88,13 @@
    "pays": 172.0999661453674,
    "covers_losses": 88.39601293049462,
    "premium": 83.70395321487278,
-   "chance_of_loss": 0.1177,
+   "chance_of_loss": 0.16290000000000002,
    "tenant defaults": 0.0294,
    "building fails": 0.0088,
    "tenant leaves": 0.06915,
    "due before finished": 5e-05,
-   "cannot refinance": 0.0103,
-   "record": 18.53720932187525
-  },
-  {
-   "bond": "SOUTHVALLEY",
-   "years": 1.5249828884325805,
-   "pays": 687.6497190927198,
-   "covers_losses": 587.9815271398346,
-   "premium": 99.6681919528852,
-   "chance_of_loss": 0.60185,
-   "tenant defaults": 0.02585,
-   "building fails": 0.0312,
-   "tenant leaves": 0.0,
-   "due before finished": 0.04205,
-   "cannot refinance": 0.50275,
-   "record": 551.337851840884
+   "cannot refinance": 0.0555,
+   "record": 18.537209321875455
   },
   {
    "bond": "SECOSMOS",
@@ -144,13 +116,13 @@
    "pays": 213.26827038094808,
    "covers_losses": 55.10802925381773,
    "premium": 158.16024112713035,
-   "chance_of_loss": 0.08795,
+   "chance_of_loss": 0.09455,
    "tenant defaults": 0.02815,
    "building fails": 0.0081,
    "tenant leaves": 0.05015,
    "due before finished": 5e-05,
-   "cannot refinance": 0.0015,
-   "record": 16.30244067180535
+   "cannot refinance": 0.0081,
+   "record": 16.302440671805766
   },
   {
    "bond": "STINGRAY",
@@ -158,12 +130,12 @@
    "pays": 241.38853464424415,
    "covers_losses": 75.75549847769133,
    "premium": 165.6330361665528,
-   "chance_of_loss": 0.13525,
+   "chance_of_loss": 0.1978,
    "tenant defaults": 0.03235,
    "building fails": 0.00925,
    "tenant leaves": 0.04945,
    "due before finished": 0.0,
-   "cannot refinance": 0.0442,
+   "cannot refinance": 0.10675,
    "record": 24.699493611865726
   },
   {
@@ -198,71 +170,99 @@
    "bond": "FLASH",
    "years": 0.02737850787132101,
    "pays": 310.0451662488409,
-   "covers_losses": 63.480902629543884,
-   "premium": 246.56426361929704,
-   "chance_of_loss": 0.10540000000000001,
+   "covers_losses": 63.48090262954416,
+   "premium": 246.56426361929675,
+   "chance_of_loss": 0.11275,
    "tenant defaults": 0.02815,
    "building fails": 0.0053,
    "tenant leaves": 0.06615,
    "due before finished": 5e-05,
-   "cannot refinance": 0.00575,
-   "record": 10.753373574295678
+   "cannot refinance": 0.0131,
+   "record": 10.75337357429547
   },
   {
-   "bond": "GALAXY",
-   "years": 1.1909650924024642,
-   "pays": 834.9320890165438,
-   "covers_losses": 558.53849038554,
-   "premium": 276.3935986310039,
-   "chance_of_loss": 0.59455,
-   "tenant defaults": 0.2369,
-   "building fails": 0.0214,
-   "tenant leaves": 0.16645,
-   "due before finished": 0.0013,
-   "cannot refinance": 0.1685,
-   "record": 329.97745826681484
+   "bond": "SOUTHVALLEY",
+   "years": 1.5249828884325805,
+   "pays": 687.6497190927198,
+   "covers_losses": 417.90795213439077,
+   "premium": 269.74176695832904,
+   "chance_of_loss": 0.42345000000000005,
+   "tenant defaults": 0.02585,
+   "building fails": 0.0312,
+   "tenant leaves": 0.0,
+   "due before finished": 0.04205,
+   "cannot refinance": 0.32435,
+   "record": 372.4098188356339
+  },
+  {
+   "bond": "PERURIDGE",
+   "years": 1.3579739904175223,
+   "pays": 725.8882751136085,
+   "covers_losses": 442.150232502504,
+   "premium": 283.7380426111045,
+   "chance_of_loss": 0.40595,
+   "tenant defaults": 0.0271,
+   "building fails": 0.0279,
+   "tenant leaves": 0.0,
+   "due before finished": 0.0153,
+   "cannot refinance": 0.33565,
+   "record": 424.9930439057054
   },
   {
    "bond": "APLD3",
    "years": 0.5229295003422314,
    "pays": 470.8850840120862,
-   "covers_losses": 173.56010750355546,
-   "premium": 297.32497650853077,
-   "chance_of_loss": 0.44645,
+   "covers_losses": 173.56010750355574,
+   "premium": 297.3249765085305,
+   "chance_of_loss": 0.4345,
    "tenant defaults": 0.2468,
    "building fails": 0.01205,
    "tenant leaves": 0.06155,
    "due before finished": 5e-05,
-   "cannot refinance": 0.126,
-   "record": 87.06017459318642
+   "cannot refinance": 0.11405,
+   "record": 87.06017459318628
+  },
+  {
+   "bond": "GALAXY",
+   "years": 1.1909650924024642,
+   "pays": 834.9320890165438,
+   "covers_losses": 512.8618235463234,
+   "premium": 322.0702654702204,
+   "chance_of_loss": 0.48745,
+   "tenant defaults": 0.2369,
+   "building fails": 0.0214,
+   "tenant leaves": 0.16645,
+   "due before finished": 0.0013,
+   "cannot refinance": 0.0614,
+   "record": 279.09102225661576
   },
   {
    "bond": "ELKGROVE",
    "years": 0.0,
    "pays": 539.5861300704028,
-   "covers_losses": 240.71938964346202,
-   "premium": 298.86674042694074,
-   "chance_of_loss": 0.47309999999999997,
+   "covers_losses": 217.4337125233018,
+   "premium": 322.152417547101,
+   "chance_of_loss": 0.42410000000000003,
    "tenant defaults": 0.2616,
    "building fails": 0.0,
    "tenant leaves": 0.0,
    "due before finished": 0.0,
-   "cannot refinance": 0.2115,
-   "record": 240.71938964346202
+   "cannot refinance": 0.1625,
+   "record": 217.4337125233018
   },
   {
    "bond": "APLD2",
    "years": 0.2737850787132101,
    "pays": 458.5282878744981,
-   "covers_losses": 125.32863325447751,
-   "premium": 333.1996546200206,
-   "chance_of_loss": 0.329,
+   "covers_losses": 125.32863325447764,
+   "premium": 333.1996546200205,
+   "chance_of_loss": 0.31955,
    "tenant defaults": 0.112,
    "building fails": 0.00875,
    "tenant leaves": 0.06835,
    "due before finished": 5e-05,
-   "cannot refinance": 0.13985,
-   "record": 38.59438991100091
+   "cannot refinance": 0.1304,
+   "record": 38.594389911001464
   },
   {
    "bond": "EDGED",
@@ -282,15 +282,15 @@
    "bond": "APLD4",
    "years": 0.7748117727583846,
    "pays": 395.70793553514545,
-   "covers_losses": 51.7166089134527,
-   "premium": 343.99132662169274,
-   "chance_of_loss": 0.22490000000000002,
+   "covers_losses": 51.71660891345242,
+   "premium": 343.991326621693,
+   "chance_of_loss": 0.2434,
    "tenant defaults": 0.0379,
    "building fails": 0.01495,
    "tenant leaves": 0.0403,
    "due before finished": 0.0,
-   "cannot refinance": 0.13175,
-   "record": 19.752112454593657
+   "cannot refinance": 0.15025,
+   "record": 19.752112454593796
   },
   {
    "bond": "APLD1",
@@ -298,12 +298,12 @@
    "pays": 376.24819973738806,
    "covers_losses": 0.692004600104032,
    "premium": 375.556195137284,
-   "chance_of_loss": 0.2637,
+   "chance_of_loss": 0.27290000000000003,
    "tenant defaults": 0.2404,
    "building fails": 0.0,
    "tenant leaves": 0.0,
    "due before finished": 0.0,
-   "cannot refinance": 0.0233,
+   "cannot refinance": 0.0325,
    "record": 0.692004600104032
   },
   {
@@ -338,15 +338,15 @@
    "bond": "CORZ",
    "years": 0.5229295003422314,
    "pays": 518.8478002605306,
-   "covers_losses": 23.330909053714404,
-   "premium": 495.5168912068162,
-   "chance_of_loss": 0.31355,
+   "covers_losses": 23.330909053714542,
+   "premium": 495.516891206816,
+   "chance_of_loss": 0.31075,
    "tenant defaults": 0.24565,
    "building fails": 0.0115,
    "tenant leaves": 0.04935,
    "due before finished": 0.0,
-   "cannot refinance": 0.00705,
-   "record": 15.93588825111375
+   "cannot refinance": 0.00425,
+   "record": 15.935888251113264
   },
   {
    "bond": "DDC01",

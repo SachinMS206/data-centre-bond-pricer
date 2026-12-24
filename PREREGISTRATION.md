@@ -157,3 +157,25 @@ Written on 23 December 2026. The last sale I know of is Raylan, 16 December.
 # How late do sites really run?
 
 Written on 23 December 2026. My simulation says a year of delay should cost 111bp if sites slip like the industry estimate, and 16bp if they slip like the 79 promises in my records. On 31 July 2027, count how many of the nine sites above slipped by 30 days or more. **Seven or more** supports the industry estimate, so today's price is close to fair. **Four or fewer** supports my records, so lateness is overpaid. **Five or six** settles nothing.
+
+**Correction, 24 December 2026:** the simulation let one thing from each bond's price in, its own yield when it comes to refinance. With one yield for every site, a year of delay should cost 114bp, not 111bp. The rule above is unchanged.
+
+# The simulation's trade
+
+Written on 24 December 2026. The newest prices I had seen were 22 December. The lists use 21 December's.
+
+**Buy, equal amounts:** Core Scientific, APLD ComputeCo, APLD ComputeCo 4, Flash Compute, Cipher Compute, APLD ComputeCo 2, Raylan.
+
+**Sell, equal amounts:** Fleet South Valley, Fleet Peru Ridge, Galaxy Helios II, Yondr JK 1, WULF Compute, SE Cosmos, CSDC Finance I.
+
+**Where the lists come from:** each bond's spread divided by the spread the simulation says would cover its losses, taking 20bp as the lowest. The top third against the bottom third of 22 bonds (`study/strategy.py`).
+
+**How it is judged,** on the first fund prices dated 30 June 2027 or later:
+1. Start from each bond's first price dated 24 December 2026 or later. Add interest. Nothing is swapped in or out. A bond that is repaid or stops being priced keeps its last price.
+2. **Pass:** the bonds bought beat the bonds sold by more than 2.25 points, which is what trading and borrowing would cost, and random lists of the same size do as well less than 10% of the time. **Right direction, not proof:** ahead, but by less. **Fail:** level or behind.
+
+**What is against it:** the bonds sold pay about 168bp a year more than the bonds bought, so if nothing moves it loses about 0.8 points by June. If these bonds rally hard, the ones sold could bounce most.
+
+**The second trade:** APLD ComputeCo against 0.4 of the same amount in CoreWeave's own 2030 and 2031 bonds, from and to the same dates. **Pass:** ahead by more than 1.6 points, its costs. **Right direction:** ahead by less. **Fail:** level or behind.
+
+`live/track.csv` follows both every weekday.

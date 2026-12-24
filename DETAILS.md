@@ -213,7 +213,7 @@ A completion guarantee means the parent pays if the building company runs out of
 
 So the cost was clear by the end of August, before most of the autumn fall. The early months have only two slow bonds, both Nvidia's, so read them lightly.
 
-**What the free wait was worth.** The 16 bonds have a face value of $36bn. At the 111bp a year the simulation says covers losses, buyers went without about $2.3bn of value at launch. At December's price of delay it is $3.1bn.
+**What the free wait was worth.** The 16 bonds have a face value of $36bn. At the 114bp a year the simulation says covers losses, buyers went without about $2.4bn of value at launch. At December's price of delay it is $3.1bn.
 
 **Why it matters next year.** JPMorgan [expects](https://en.sedaily.com/world/2026/12/22/ai-data-center-bond-sales-set-to-jump-fivefold-in-2027) sales of data-centre and chip bonds to rise from $43bn in 2026 to $225bn in 2027.
 
@@ -225,25 +225,64 @@ So the cost was clear by the end of August, before most of the autumn fall. The 
 2. **The building fails** before it is finished, at 1.4% a year, Moody's record for project loans, recovering at least 70%.
 3. **The tenant leaves** once the site is late enough. I use the real limit where it is public and 270 days elsewhere. Half the time it goes and is not replaced.
 4. **The bond comes due** before the site is finished.
-5. **Nobody refinances it,** because rent would not cover a new loan.
+5. **Nobody refinances it,** because rent would not cover a new loan. Every site gets the same yield: the five-year Treasury plus the average spread these bonds had been sold at by that day.
 
 A lost site is worth $10m a megawatt finished and half that for work in progress, plus building money not yet spent. Everything is discounted at risk-free rates, so the answer is the extra coupon that covers expected losses, with nothing added for taking risk.
 
 | Changing one assumption | Fair cost of a year's delay |
 |---|---|
-| **As built** | **111bp** |
-| A megawatt sells for $7m, or $13m | 123bp, 95bp |
-| Work in progress sells for a quarter, or three quarters | 165bp, 63bp |
-| Tenants always leave when allowed, or never | 157bp, 73bp |
-| Buildings fail three times as often, or never | 122bp, 106bp |
-| A defaulting tenant keeps its lease 75% of the time, or 25% | 112bp, 110bp |
+| **As built** | **114bp** |
+| A megawatt sells for $7m, or $13m | 128bp, 96bp |
+| Work in progress sells for a quarter, or three quarters | 168bp, 66bp |
+| Tenants always leave when allowed, or never | 160bp, 76bp |
+| Buildings fail three times as often, or never | 125bp, 109bp |
+| A defaulting tenant keeps its lease 75% of the time, or 25% | 115bp, 113bp |
 | **Sites slip like the 79 promises in my records** | **16bp** |
-| 32 mixes of the first five | 34 to 261bp |
+| 32 mixes of the first five | 36 to 267bp |
 
 - **The slip record matters most.** The industry figure (nine in ten late, by 34% on average) comes from [Foresight](https://www.fierce-network.com/cloud/optimism-could-kill-data-center-boom), which sells scheduling software and gave no sample size. My own records say 39% slip, typically by 62 days. Those are dates promised close to delivery, so they should slip less.
-- **Pay above expected losses:** bonds pay 500bp on average. The simulation says 245bp covers losses, or 146bp on my records. The rest is pay for risk, for bonds that are hard to sell, or for something I have missed.
-- **It does not make these bonds cheap.** Earlier "cheap" signals here failed, and I have not tested this one on past prices.
-- **Two mistakes I caught:** my first version forgot that unspent building money is still there when a site fails, which gave 171bp instead of 111bp. It also counted being repaid early in full as a loss. A test that a site worth plenty should lose nothing found that one.
+- **Pay above expected losses:** bonds pay 500bp on average. The simulation says 225bp covers losses, or 125bp on my records. The rest is pay for risk, for bonds that are hard to sell, or for something I have missed.
+- **It does not prove these bonds are cheap.** Earlier "cheap" signals here failed. This one has worked on past prices so far (next section).
+- **Three mistakes I caught:** until 24 December the refinancing step used each bond's own yield, so the simulation did see something of its price. One yield for every site moved the answer from 111 to 114bp. My first version also forgot that unspent building money is still there when a site fails, which gave 171bp instead of 111bp. And it counted being repaid early in full as a loss. A test that a site worth plenty should lose nothing found that one.
+
+## A trade from the simulation
+
+`study/strategy.py`. On each month-end the simulation is rerun with what was known that day: finish dates, tenant swaps, Treasury yields and past sale spreads. Each bond's spread is divided by the spread that covers its expected losses. Buy the top third, sell the bottom third, in equal amounts, and hold to the next month-end. Returns are measured above a riskless bond with the same payments, so interest rates do not decide the result. Prices are in `data/history.csv`, mostly the median of many funds.
+
+| From | To | Bonds | Before costs | After costs |
+|---|---|---|---|---|
+| 31 March | 30 April | 7 | +3.6 | +2.5 |
+| 30 April | 31 May | 10 | +0.1 | -0.9 |
+| 31 May | 30 June | 10 | +0.8 | +0.7 |
+| 30 June | 31 July | 14 | +2.3 | +1.7 |
+| 31 July | 31 August | 16 | +0.1 | -0.5 |
+| 31 August | 30 September | 17 | +1.3 | +1.3 |
+| 30 September | 31 October | 18 | +0.2 | -0.4 |
+| 31 October | 21 December | 18 | +3.2 | +2.2 |
+| **All** | | | **+11.6** | **+6.7** |
+
+| Check | Won | Before costs | After costs |
+|---|---|---|---|
+| Keep a bond until it crosses the middle of the list | 6 of 8 | +9.9 | +5.7 |
+| Top and bottom quarter, or half | 6, 7 of 8 | +13.1, +9.1 | +7.8, +4.5 |
+| Signal a month old | 7 of 7 | +10.0 | +5.1 |
+| Without Nvidia's landlords | 7 of 8 | +9.5 | +3.8 |
+| Without CoreWeave's landlords | 8 of 8 | +9.8 | +5.4 |
+| Without Google's landlords | 6 of 7 | +7.8 | +3.5 |
+| Without any one bond, worst case | | +8.6 | +3.7 |
+| Sites slip like the 79 promises | 8 of 8 | +13.2 | +7.0 |
+| No refinancing risk | 5 of 8 | +4.8 | 0.0 |
+| 32 mixes of assumptions, average (range) | | +9.5 (3.9 to 15.0) | +4.2 (-1.1 to 9.0) |
+| The same 32 without Nvidia, average (range) | | +6.7 (-0.9 to 10.4) | +0.8 (-6.8 to 5.2) |
+
+- **How sure is it?** Eight months is short. The average month is 2.9 times its standard error before costs and 1.8 times after, so after costs it is not firm.
+- **Luck.** I sorted the bonds nine ways: by expected loss, pay per loss, extra pay, lateness, debt, tenant, spread, price and last month's move. I then gave bonds each other's returns 20,000 times. The best of the nine matched this trade 0.13% of the time. That does not cover choices I made inside the simulation.
+- **Simpler sorts did well too.** Selling the latest sites made 11.2 points before costs and selling the most indebted 11.9. Without Nvidia, both were close to zero after costs. Sorting by expected loss alone made 13.5.
+- **It does not follow the market.** For each point the average bond moved, the trade moved 0.04.
+- **Shares do not help.** A landlord's share price moves with its bonds in the same month, but last month's share move said almost nothing about the next month's bond return (my own check, with share prices I cannot republish). That makes shares a possible hedge, not a warning.
+- **Buying at launch and selling at month-end** made about 0.7 points on average over 19 sales, or 0.2 after paying half a point to sell. That is too small and too uncertain to count on, and it needs an allocation.
+
+**Early repayment is a small extra.** At 21 December prices, ComputeCo 2 would earn about 17% a year if it were repaid on its first possible date in March 2028, and ComputeCo 3 about 16% in June 2028. But that needs a new loan costing less than their coupons of 6.75% and 7%, and recent sales have cost far more.
 
 ## One estimate from eight models
 
@@ -251,7 +290,7 @@ A lost site is worth $10m a megawatt finished and half that for work in progress
 
 ## Allowing for how much I tried
 
-Seven results here have a luck test. Using the Benjamini and Hochberg method, which allows for trying many ideas, five survive (`study/scorecard.py`): late sites pay more in December, later sites widened more this autumn (two versions), and longer builds had returned less by August and by December. Momentum fails. So does any claim that late sites paid more at launch, which is the point.
+Eight results here have a luck test. Using the Benjamini and Hochberg method, which allows for trying many ideas, six survive (`study/scorecard.py`): the simulation's trade, late sites pay more in December, later sites widened more this autumn (two versions), and longer builds had returned less by August and by December. Momentum fails. So does any claim that late sites paid more at launch, which is the point.
 
 ## Is the pricing code right?
 
@@ -430,9 +469,9 @@ If delay went back to its August price, they would gain $2.0bn.
 
 Data-centre high-yield bonds traded about $92bn from January to September 2026, against $46bn outstanding (Barclays and TRACE figures in the CREFC Data Center Primer, November 2026). That is about 1.1% of the bonds a day. At a tenth of average volume, $10m would take 4 days in ComputeCo 2, 6 in ComputeCo 3 and 2 in Peru Ridge. This is an average across the market in a busy year, not a count for each bond, and volume can vanish under stress.
 
-## The trade: none yet
+## The pair trades that did not work
 
-I tested six ideas, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It can probably be done: funds had lent out 34% of their ComputeCo 3 in August, so the bond can be borrowed. At half my assumed trading costs, the average result runs from +0.3 to -1.1 points, depending on what the site would sell for. That is still not a trade. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
+I tested six pairs, and none makes money on average after trading costs. The closest is Oracle's landlord against CoreWeave's: two Applied Digital bonds that match on almost everything except the tenant, 12bp apart. It can probably be done: funds had lent out 34% of their ComputeCo 3 in August, so the bond can be borrowed. At half my assumed trading costs, the average result runs from +0.3 to -1.1 points, depending on what the site would sell for. That is still not a trade. I would act only if the gap moved about 60bp in its favour. [TRADES.md](TRADES.md) has the numbers, the two trades I withdrew and why.
 
 ## How hard I tried to break the simpler version
 
@@ -586,6 +625,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 - **Tenant risk:** five-year default swaps from public trade reports, or the tenant's own bonds where swaps were missing.
 - **Lending and fund flows:** `data/lending.csv`, from the same SEC filings, May to October 2026. Which funds report changes from month to month.
 - **BB index spread:** only versions 2 and 3 use it. ICE does not allow it to be republished, so it is not here. `data/get_market.py` fetches it with your own free FRED key. Without it, the eight scripts for old versions skip themselves and everything else rebuilds.
+- **Longer price history:** `data/history.csv`, month-ends from November 2025, the median of the funds that reported each bond, then one fund's daily holdings on 21 December.
 - **Satellite pictures:** contain modified Copernicus Sentinel data 2025 to 2026, found through the public [Earth Search](https://earth-search.aws.element84.com/v1) catalogue.
 - **Terms:** `data/bonds*.json` link each source and mark every estimate. Several finish dates are estimates, and the delay number depends on them.
 - **Corrections:** an audit on 22 December fixed two finish dates and two repayment rates (`data/corrections.json`). The delay number moved from 267bp to 257bp.
@@ -596,7 +636,7 @@ Versions 2 and 3 were tested on prices they had not seen, with the rules written
 
 ```
 pip install -r requirements.txt
-for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory bayes timeline scorecard roof_check roofs guarantees page_data charts satellite_charts; do python study/$f.py; done
+for f in run robustness select_model autumn_test sector_model clean_test december_new delay_model implied_dates today power new_deals stress breakeven trades desk cash holders audit ranking record sheet lending prices exits attack rating unseen late second_look forecast slips edges launch theory "strategy mixes" bayes timeline scorecard roof_check roofs guarantees page_data charts satellite_charts; do set -- $f; python study/$1.py $2; done
 python -m pytest
 pip install QuantLib && python study/crosscheck.py   # optional
 ```
